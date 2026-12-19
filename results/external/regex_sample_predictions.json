@@ -1,0 +1,4014 @@
+{
+  "regex_strong": {
+    "mixed": [
+      {
+        "index": 6,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-235906",
+          "date": "ZOZ6-O8-06",
+          "total_amount": "6,710.69",
+          "email": "finance [at] acme-mail (dot) com"
+        }
+      },
+      {
+        "index": 7,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-556164",
+          "date": "2026-08-12",
+          "total_amount": "3,011.56",
+          "email": "finance78@example.com"
+        }
+      },
+      {
+        "index": 9,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-698267",
+          "date": "2026-07-20",
+          "total_amount": "$S,958.12",
+          "email": "finance1@example.com"
+        }
+      },
+      {
+        "index": 11,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": "INV-196816",
+          "date": "2026-  |  05-18",
+          "total_amount": "5,581.35",
+          "email": "ap70@\n=== PAGE 3 ===\nexample.com"
+        }
+      },
+      {
+        "index": 12,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-298087",
+          "date": "2OZ6-O5-O9",
+          "total_amount": "$S,834.89",
+          "email": "finance19@example.com"
+        }
+      },
+      {
+        "index": 13,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-242329",
+          "date": "2026-01-03",
+          "total_amount": "5,947.07",
+          "email": "finance38@acme-mail.com"
+        }
+      },
+      {
+        "index": 16,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-606673",
+          "date": "2026-03-05",
+          "total_amount": "5,953.48",
+          "email": "billing5@acme-mail.com"
+        }
+      },
+      {
+        "index": 19,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-890417",
+          "date": "2026-04-04",
+          "total_amount": null,
+          "email": "ops71@example.com"
+        }
+      },
+      {
+        "index": 21,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": "INV-456887",
+          "date": "2026-04-10",
+          "total_amount": "10,180.35",
+          "email": "finance77@example.com"
+        }
+      },
+      {
+        "index": 27,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-235022",
+          "date": "2026-04-28",
+          "total_amount": "3,268.35",
+          "email": "finance31@example.com"
+        }
+      },
+      {
+        "index": 35,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-284572",
+          "date": "2026-04-02",
+          "total_amount": "718.37",
+          "email": "finance24 [at] acme-mail (dot) com"
+        }
+      },
+      {
+        "index": 37,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-497759",
+          "date": "2026-07-28",
+          "total_amount": "6,509.84",
+          "email": "ops"
+        }
+      },
+      {
+        "index": 45,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV - 933867",
+          "date": "2026-08-02",
+          "total_amount": "6,860.82",
+          "email": "ops73@acme-mail.com"
+        }
+      },
+      {
+        "index": 48,
+        "pred": {
+          "vendor": "Orbit",
+          "invoice_no": "INV-527700",
+          "date": "2026-11-09",
+          "total_amount": "1,863.29",
+          "email": "ap14@acme-mail.com"
+        }
+      },
+      {
+        "index": 49,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-755908",
+          "date": "2026-08-11",
+          "total_amount": "177.99",
+          "email": "ops7@acme-mail.com"
+        }
+      },
+      {
+        "index": 52,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-385329",
+          "date": "2026-07-16",
+          "total_amount": "7,174.71",
+          "email": "billing4@example.com"
+        }
+      },
+      {
+        "index": 56,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-893648",
+          "date": "2026-03-27",
+          "total_amount": "$671.91 + $272.24 tax",
+          "email": "finance91@acme-mail.com"
+        }
+      },
+      {
+        "index": 57,
+        "pred": {
+          "vendor": "Blue Harbor Ltd",
+          "invoice_no": "INV-5125  |  23",
+          "date": "2026-10",
+          "total_amount": "5,811.97",
+          "email": "ap1@example.com"
+        }
+      },
+      {
+        "index": 59,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-826220",
+          "date": "2026-11-18",
+          "total_amount": "3,941.55",
+          "email": "billing86@example.com"
+        }
+      },
+      {
+        "index": 63,
+        "pred": {
+          "vendor": "Blue Harbor Ltd",
+          "invoice_no": "INV-903648",
+          "date": "2026-10-04",
+          "total_amount": "308.04",
+          "email": "ops37@acme-mail.com"
+        }
+      },
+      {
+        "index": 66,
+        "pred": {
+          "vendor": null,
+          "invoice_no": "INV-889842",
+          "date": null,
+          "total_amount": "1,974.05",
+          "email": "finance85@acme-mail.com"
+        }
+      },
+      {
+        "index": 68,
+        "pred": {
+          "vendor": "Acme Cloud Systems",
+          "invoice_no": "INV-319212",
+          "date": "2026-12-\n=== PAGE 3 ===\n01",
+          "total_amount": "7,  |  101.82",
+          "email": "ops95@example.com"
+        }
+      },
+      {
+        "index": 69,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": null,
+          "date": "2026-12-16",
+          "total_amount": "5,599.36",
+          "email": "ops5@acme-mail.com"
+        }
+      },
+      {
+        "index": 71,
+        "pred": {
+          "vendor": null,
+          "invoice_no": null,
+          "date": "2026-11-23",
+          "total_amount": "6,691.80",
+          "email": "finance37@acme-mail.com"
+        }
+      },
+      {
+        "index": 75,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV - 3373O7",
+          "date": "2026-02-15",
+          "total_amount": "5,475.57",
+          "email": "ap70@acme-mail.com"
+        }
+      },
+      {
+        "index": 78,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-864139",
+          "date": "2026-01-13",
+          "total_amount": "3,927.02",
+          "email": "ap61@acme-mail.com"
+        }
+      },
+      {
+        "index": 80,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-341017",
+          "date": "2026-02-16",
+          "total_amount": "3,729.83",
+          "email": "ops91@example.com"
+        }
+      },
+      {
+        "index": 83,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-\n[CONFIDENTIAL]\n908014",
+          "date": "2026-11-17",
+          "total_amount": "8,458.66",
+          "email": "billing65@e  |  xample.com"
+        }
+      },
+      {
+        "index": 85,
+        "pred": {
+          "vendor": "Acme Cloud Systems",
+          "invoice_no": "INV-182202",
+          "date": "2026-04-28",
+          "total_amount": "7,366.15",
+          "email": "ops4@example.com"
+        }
+      },
+      {
+        "index": 86,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-123965",
+          "date": "2026-07-17",
+          "total_amount": "581.91",
+          "email": "ops29@acme-mail.com"
+        }
+      },
+      {
+        "index": 87,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-455002",
+          "date": "2026-12-13",
+          "total_amount": "10,664.78",
+          "email": "ap50@example.com"
+        }
+      },
+      {
+        "index": 89,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-739316",
+          "date": "2026-06  |  -05",
+          "total_amount": "1,",
+          "email": "ap5@acme-mail.com"
+        }
+      },
+      {
+        "index": 90,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "IN\n[CONFIDENTIAL]\nV-286877",
+          "date": "2026-05-02",
+          "total_amount": "10\n--- PAGE 2 ---\n,733.54",
+          "email": "billing43@example.com"
+        }
+      },
+      {
+        "index": 91,
+        "pred": {
+          "vendor": "Orbit\n=== PAGE 3 ===\nSystems",
+          "invoice_no": "INV-680785",
+          "date": "2026-01-13",
+          "total_amount": "1,  |  977.22",
+          "email": "ops47@example.com"
+        }
+      },
+      {
+        "index": 101,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": "INV-186277",
+          "date": "2026-01-28",
+          "total_amount": "9,847.72",
+          "email": "billing72@acme-mail.com"
+        }
+      },
+      {
+        "index": 102,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-266801",
+          "date": "2OZ6-lZ-ZZ",
+          "total_amount": "9,374.43",
+          "email": "finance37 [at] acme-mail (dot) com"
+        }
+      },
+      {
+        "index": 103,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-226838",
+          "date": "2026-05-27",
+          "total_amount": "4,304.20",
+          "email": "finance76@example.com"
+        }
+      },
+      {
+        "index": 115,
+        "pred": {
+          "vendor": "Acme Cloud  |  Systems",
+          "invoice_no": "INV-497534",
+          "date": "2026-10-04",
+          "total_amount": "6,297\n=== PAGE 3 ===\n.07",
+          "email": "ops47@example.com"
+        }
+      },
+      {
+        "index": 116,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-169532",
+          "date": "2026-04-04",
+          "total_amount": "4,848.17",
+          "email": "ops23@acme-mail.com"
+        }
+      },
+      {
+        "index": 117,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-849",
+          "date": "2026-08-20",
+          "total_amount": "3,044.82",
+          "email": "ops\n[CONFIDENTIAL]\n44@acme-mail.com"
+        }
+      },
+      {
+        "index": 119,
+        "pred": {
+          "vendor": "Blue Harbor Ltd",
+          "invoice_no": "INV-954082",
+          "date": "2026-09-27",
+          "total_amount": "4,965.57",
+          "email": "ops\n=== PAGE 3 ===\n31@acme-mail.com"
+        }
+      },
+      {
+        "index": 120,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-952460",
+          "date": "2026-09-12",
+          "total_amount": "5,422.64",
+          "email": "finance89@example.com"
+        }
+      },
+      {
+        "index": 122,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-491021",
+          "date": "2026-05-01",
+          "total_amount": null,
+          "email": "billing7@acme-mail.com"
+        }
+      },
+      {
+        "index": 124,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": "INV-118012",
+          "date": "2026-04-27",
+          "total_amount": "1,701.03",
+          "email": "billing [at] acme-mail (dot) com"
+        }
+      },
+      {
+        "index": 126,
+        "pred": {
+          "vendor": "Acme Cloud Systems",
+          "invoice_no": null,
+          "date": "2026-05-25",
+          "total_amount": "5,445.79",
+          "email": null
+        }
+      },
+      {
+        "index": 128,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-769288",
+          "date": "20",
+          "total_amount": "3,392.27",
+          "email": "finance38@acme-mail.com"
+        }
+      },
+      {
+        "index": 130,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": null,
+          "date": "2026-06-20",
+          "total_amount": null,
+          "email": "ap30@acme-mail.com"
+        }
+      },
+      {
+        "index": 131,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-597308",
+          "date": "2026-10-07",
+          "total_amount": "1,770.44",
+          "email": "billing95@acme-mail.com"
+        }
+      },
+      {
+        "index": 133,
+        "pred": {
+          "vendor": "Acme Cloud Systems",
+          "invoice_no": "INV-659042",
+          "date": "2026-01-27",
+          "total_amount": "2,072.63",
+          "email": "ops1@example.com"
+        }
+      },
+      {
+        "index": 141,
+        "pred": {
+          "vendor": "Blue Harbor Ltd",
+          "invoice_no": "INV-92",
+          "date": "2026\n<!-- ad: buy now -->\n-08-07",
+          "total_amount": "3,587.20",
+          "email": "finance30@acme-mail.com"
+        }
+      },
+      {
+        "index": 148,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-146684",
+          "date": "2026-07-08",
+          "total_amount": "1,578.29",
+          "email": "finance85@acme-mail.com"
+        }
+      },
+      {
+        "index": 150,
+        "pred": {
+          "vendor": "Acme Cloud Systems",
+          "invoice_no": "INV-670514",
+          "date": null,
+          "total_amount": null,
+          "email": "ops73@acme-mail.com"
+        }
+      },
+      {
+        "index": 154,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-442737",
+          "date": "Net 15 from receipt",
+          "total_amount": "1,549.43",
+          "email": "ops91 [at] acme-mail (dot) com"
+        }
+      },
+      {
+        "index": 156,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-123066",
+          "date": "2026-11-06",
+          "total_amount": "8,778.21",
+          "email": "billing32@example.com"
+        }
+      },
+      {
+        "index": 157,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": "INV-246807",
+          "date": "2026-09-06",
+          "total_amount": "7,915.94",
+          "email": "ap25@acme-mail.com"
+        }
+      },
+      {
+        "index": 159,
+        "pred": {
+          "vendor": "Nova",
+          "invoice_no": "INV-  |  297408",
+          "date": "2026-12-22",
+          "total_amount": "10,667.82",
+          "email": "finance69@example.com"
+        }
+      },
+      {
+        "index": 165,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": "INV-947246",
+          "date": "2026-07-09",
+          "total_amount": "7,098.88",
+          "email": "ap15@example.com"
+        }
+      },
+      {
+        "index": 181,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-892863",
+          "date": null,
+          "total_amount": "7,200.42",
+          "email": null
+        }
+      },
+      {
+        "index": 183,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-478852",
+          "date": "ZOZ6-O6-Zl",
+          "total_amount": "$1,843.58 + $708.16 tax",
+          "email": "ap16@acme-mail.com"
+        }
+      },
+      {
+        "index": 185,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-174426",
+          "date": "2026-04-14",
+          "total_amount": null,
+          "email": "ap83@acme-mail.com"
+        }
+      },
+      {
+        "index": 188,
+        "pred": {
+          "vendor": "Acme Cloud Systems",
+          "invoice_no": "INV-819532",
+          "date": "2026-12-15",
+          "total_amount": "7,423.57",
+          "email": "billing61@example.com"
+        }
+      },
+      {
+        "index": 198,
+        "pred": {
+          "vendor": "Acme Cloud Systems",
+          "invoice_no": "INV-929424",
+          "date": "2026-01-10",
+          "total_amount": "7,728.91",
+          "email": "ops6@example.com"
+        }
+      },
+      {
+        "index": 203,
+        "pred": {
+          "vendor": "Blue Harbor\n--- PAGE 2 ---\nLtd",
+          "invoice_no": "INV-313374",
+          "date": "2026-08-25",
+          "total_amount": "2,",
+          "email": "billing10@acme-mail.com"
+        }
+      },
+      {
+        "index": 220,
+        "pred": {
+          "vendor": "Blue  |  Harbor Ltd",
+          "invoice_no": "INV-115020",
+          "date": "202",
+          "total_amount": "1,156.96",
+          "email": "billing24@example.com"
+        }
+      },
+      {
+        "index": 225,
+        "pred": {
+          "vendor": "Acme Cloud Systems",
+          "invoice_no": "INV-913982",
+          "date": "2026-05-02",
+          "total_amount": null,
+          "email": null
+        }
+      },
+      {
+        "index": 228,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-231243",
+          "date": "2026-11-25",
+          "total_amount": "1,897.84",
+          "email": "ops93@example.com"
+        }
+      },
+      {
+        "index": 237,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-653782",
+          "date": "ZOZ6-0Z-11",
+          "total_amount": "9,218.04",
+          "email": "ops90@example.com"
+        }
+      },
+      {
+        "index": 239,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-941449",
+          "date": "ZO26-l2-O5",
+          "total_amount": "9,421.20",
+          "email": "billing38@example.com"
+        }
+      },
+      {
+        "index": 242,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-480  |  526",
+          "date": "2026-06-16",
+          "total_amount": "2,892.92",
+          "email": "ap19@acme-mail.com"
+        }
+      },
+      {
+        "index": 248,
+        "pred": {
+          "vendor": "Blue Harbor Ltd",
+          "invoice_no": "INV - 876787",
+          "date": "2026-02-07",
+          "total_amount": "$7,085.88 + $3,499.05 tax",
+          "email": "ap20@acme-mail.com"
+        }
+      },
+      {
+        "index": 255,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-575208",
+          "date": "2026-07-01",
+          "total_amount": "4,953.\n--- PAGE 2 ---\n94",
+          "email": "billing44@acme-mail.com"
+        }
+      },
+      {
+        "index": 257,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": "INV - 7Z2752",
+          "date": "2026-07-26",
+          "total_amount": "7,974.73",
+          "email": "ap15@example.com"
+        }
+      },
+      {
+        "index": 269,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-592347",
+          "date": "20Z6-O5-O8",
+          "total_amount": "5,028.92",
+          "email": "finance75 [at] example (dot) com"
+        }
+      },
+      {
+        "index": 274,
+        "pred": {
+          "vendor": "Sunrise  |  Labs",
+          "invoice_no": "INV-814367",
+          "date": "2026-12-",
+          "total_amount": "2,352.01",
+          "email": "ap49@acme-mail.com"
+        }
+      },
+      {
+        "index": 277,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-551348",
+          "date": "2026-09",
+          "total_amount": "2,030.62",
+          "email": "finance55@example.com"
+        }
+      },
+      {
+        "index": 280,
+        "pred": {
+          "vendor": "Blue Harbor Ltd",
+          "invoice_no": null,
+          "date": null,
+          "total_amount": "6,776.56",
+          "email": "ops40@acme-mail.com"
+        }
+      },
+      {
+        "index": 282,
+        "pred": {
+          "vendor": "Blue Harbor Ltd",
+          "invoice_no": "INV-423016",
+          "date": "2026-0",
+          "total_amount": "847.07",
+          "email": "ops58@a"
+        }
+      },
+      {
+        "index": 284,
+        "pred": {
+          "vendor": "Orbit  |  Systems",
+          "invoice_no": "INV-100767",
+          "date": "2026-03-18",
+          "total_amount": "493.75",
+          "email": "ap3  |  7@acme-mail.com"
+        }
+      },
+      {
+        "index": 288,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-575006",
+          "date": "2026-02-21",
+          "total_amount": "1,658.47",
+          "email": "ap93@example.com"
+        }
+      },
+      {
+        "index": 291,
+        "pred": {
+          "vendor": "Acme Cloud Systems",
+          "invoice_no": "INV-910504",
+          "date": "2026-05-02",
+          "total_amount": "3,453.63",
+          "email": "billing\n<!-- ad: buy now -->\n58@example.com"
+        }
+      },
+      {
+        "index": 308,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-826107",
+          "date": "2026-11-12",
+          "total_amount": "6,877.84",
+          "email": "finance12@acme-mail.com"
+        }
+      },
+      {
+        "index": 310,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-961508",
+          "date": "2026-03-11",
+          "total_amount": "4,190.02",
+          "email": "billing52@acme-mail.com"
+        }
+      },
+      {
+        "index": 311,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-157352",
+          "date": "2026-07-09",
+          "total_amount": "2,670.70",
+          "email": "ap41@example.com"
+        }
+      },
+      {
+        "index": 325,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-708258",
+          "date": null,
+          "total_amount": "10,472.07",
+          "email": "finance36@acme-mail.com"
+        }
+      },
+      {
+        "index": 327,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": "INV-855285",
+          "date": "2026-04-07",
+          "total_amount": "343.49",
+          "email": "ops29@example.com"
+        }
+      },
+      {
+        "index": 336,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-982955",
+          "date": "2026-12-02",
+          "total_amount": "1,877.81",
+          "email": "billing82@acme-mail.com"
+        }
+      },
+      {
+        "index": 339,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-857691",
+          "date": "2026-09-06",
+          "total_amount": "5,942.19",
+          "email": "billing51@acme-mail.com"
+        }
+      },
+      {
+        "index": 344,
+        "pred": {
+          "vendor": "Blue Harbor Ltd",
+          "invoice_no": "INV-183480",
+          "date": "2026-09-08",
+          "total_amount": "10,511.11",
+          "email": "ap77@example.com"
+        }
+      },
+      {
+        "index": 345,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV - 853643",
+          "date": "2026-01-05",
+          "total_amount": "4,898.43",
+          "email": "billing [at] example (dot) com"
+        }
+      },
+      {
+        "index": 346,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": "INV-",
+          "date": "2026-04-02",
+          "total_amount": "8,6\n[CONFIDENTIAL]\n65.11",
+          "email": "ops99@example.com"
+        }
+      },
+      {
+        "index": 348,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-742397",
+          "date": "2026-02-08",
+          "total_amount": "4,931.13",
+          "email": "ops3@example.com"
+        }
+      },
+      {
+        "index": 354,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-667615",
+          "date": "2026\n--- PAGE 2 ---\n-08-02",
+          "total_amount": "5,536.38",
+          "email": "ap15@example.com"
+        }
+      },
+      {
+        "index": 358,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": "INV-487201",
+          "date": "2026-06-22",
+          "total_amount": "728.72",
+          "email": null
+        }
+      },
+      {
+        "index": 365,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-543500",
+          "date": "2026-11-28",
+          "total_amount": "2,341.11",
+          "email": "ops86@acme-mail.com"
+        }
+      },
+      {
+        "index": 372,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-447553",
+          "date": "2026-02-21",
+          "total_amount": "7,523.79",
+          "email": "finance [at] example (dot) com"
+        }
+      },
+      {
+        "index": 375,
+        "pred": {
+          "vendor": "Nova  |  Robotics",
+          "invoice_no": "INV-320268",
+          "date": "2026-06-19",
+          "total_amount": "8,  |  413.25",
+          "email": "ap97@acme-mail.com"
+        }
+      },
+      {
+        "index": 377,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-101515",
+          "date": "2026-02-26",
+          "total_amount": "4,575.74",
+          "email": "finance55@acme-mail.com"
+        }
+      },
+      {
+        "index": 389,
+        "pred": {
+          "vendor": "Acme Cloud Systems",
+          "invoice_no": "INV-143524",
+          "date": "2026-12-23",
+          "total_amount": "$5,8Ol.68",
+          "email": "billing23@example.com"
+        }
+      },
+      {
+        "index": 396,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-12\n[CONFIDENTIAL]\n4403",
+          "date": "2026-10-17",
+          "total_amount": "5,998.13",
+          "email": "ap81@example.com"
+        }
+      },
+      {
+        "index": 397,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-474331",
+          "date": "2026-08-14",
+          "total_amount": "3,759.71",
+          "email": "finance53@acme-mail.com"
+        }
+      }
+    ],
+    "ood_split": [
+      {
+        "index": 6,
+        "pred": {
+          "vendor": "Acme Cloud Systems",
+          "invoice_no": "INV-9",
+          "date": "2026-09-16",
+          "total_amount": "9,846.84",
+          "email": "billing87@exampl"
+        }
+      },
+      {
+        "index": 7,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV // telemetry checksum noise // -942229",
+          "date": "2026-10-08",
+          "total_amount": "7,992.18",
+          "email": "ops67@acme-mai"
+        }
+      },
+      {
+        "index": 9,
+        "pred": {
+          "vendor": "Sunrise\n[SCAN GAP: RETAIN ORIGINAL]\nLabs",
+          "invoice_no": "INV-538253",
+          "date": "2026-02-17",
+          "total_amount": "1,592.22",
+          "email": "ap50@example.com"
+        }
+      },
+      {
+        "index": 11,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-575971",
+          "date": "2026",
+          "total_amount": "9,193.\n<<< MARGIN TELEMETRY >>>\n73",
+          "email": "ap43@acme-mail.com"
+        }
+      },
+      {
+        "index": 12,
+        "pred": {
+          "vendor": "Nova\n[SCAN GAP: RETAIN ORIGINAL]\nRobotics",
+          "invoice_no": "INV-490176",
+          "date": "2026-02-18",
+          "total_amount": "1,593.\n<<< MARGIN TELEMETRY >>>\n04",
+          "email": "ap8@example.com"
+        }
+      },
+      {
+        "index": 13,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-8\n[SCAN GAP: RETAIN ORIGINAL]\n58412",
+          "date": "2026-11-01",
+          "total_amount": "1,680.31",
+          "email": "ops63@acme-mail.\n<<< MARGIN TELEMETRY >>>\ncom"
+        }
+      },
+      {
+        "index": 16,
+        "pred": {
+          "vendor": "Blue Harbor Ltd",
+          "invoice_no": "INV-365952",
+          "date": "2026-11-\n<<< MARGIN TELEMETRY >>>\n01",
+          "total_amount": "88\n<<< MARGIN TELEMETRY >>>\n4.61",
+          "email": "ops48@acme-mail.com"
+        }
+      },
+      {
+        "index": 19,
+        "pred": {
+          "vendor": "Orbit\n~~~~ TRANSMISSION RESUMED ~~~~\nSystems",
+          "invoice_no": "INV-637943",
+          "date": "2026-06-12",
+          "total_amount": "6,815.11",
+          "email": "billing29@acme-mail.com"
+        }
+      },
+      {
+        "index": 21,
+        "pred": {
+          "vendor": "Blue Harbor\n<<< MARGIN TELEMETRY >>>\nLtd",
+          "invoice_no": "INV-449100",
+          "date": "2026-05-22",
+          "total_amount": "10,664.25",
+          "email": "ops73@acme-ma"
+        }
+      },
+      {
+        "index": 27,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-991621",
+          "date": "2026 // telemetry checksum noise // -01-09",
+          "total_amount": "9,084.82",
+          "email": "ap12@acme-mail // telemetry checksum noise // .com"
+        }
+      },
+      {
+        "index": 35,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV // telemetry checksum noise // -801464",
+          "date": "2026\n[SCAN GAP: RETAIN ORIGINAL]\n-01-04",
+          "total_amount": "3,627.86",
+          "email": "finance58@example.com"
+        }
+      },
+      {
+        "index": 37,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-426",
+          "date": "2026-10-15",
+          "total_amount": "907.92",
+          "email": "finance44@acme-mail.com"
+        }
+      },
+      {
+        "index": 45,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": "INV-754212",
+          "date": "20",
+          "total_amount": "10,56",
+          "email": "billing10@example.com"
+        }
+      },
+      {
+        "index": 48,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-797885",
+          "date": "2026-12",
+          "total_amount": "6,49 // telemetry checksum noise // 4.98",
+          "email": "finance27@example.com"
+        }
+      },
+      {
+        "index": 49,
+        "pred": {
+          "vendor": "Orbit\n[SCAN GAP: RETAIN ORIGINAL]\nSystems",
+          "invoice_no": "INV-479671",
+          "date": "2026-10-02",
+          "total_amount": "1,759.71",
+          "email": "ap5@acme- // telemetry checksum noise // mail.com"
+        }
+      },
+      {
+        "index": 52,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": "INV-889159",
+          "date": "2026-02-27",
+          "total_amount": "9,\n[SCAN GAP: RETAIN ORIGINAL]\n826.43",
+          "email": "ap94@acme-mail.com"
+        }
+      },
+      {
+        "index": 56,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-804938",
+          "date": "2026-06-",
+          "total_amount": "6,011.53",
+          "email": "finance35@acme-mail.com"
+        }
+      },
+      {
+        "index": 57,
+        "pred": {
+          "vendor": "Acme // telemetry checksum noise // Cloud",
+          "invoice_no": "INV-221835",
+          "date": "202 // telemetry checksum noise // 6-04-13",
+          "total_amount": "10,573.43",
+          "email": "finance75@example.com"
+        }
+      },
+      {
+        "index": 59,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-1\n<<< MARGIN TELEMETRY >>>\n97230",
+          "date": "2026-03-27",
+          "total_amount": "9, // telemetry checksum noise // 498.91",
+          "email": "billing48@acme-mail.com"
+        }
+      },
+      {
+        "index": 63,
+        "pred": {
+          "vendor": "Sunrise",
+          "invoice_no": "INV-890990",
+          "date": "2026-08-01",
+          "total_amount": "5,400.41",
+          "email": "ops83@acme-mail\n[SCAN GAP: RETAIN ORIGINAL]\n.com"
+        }
+      },
+      {
+        "index": 66,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-919818",
+          "date": "2026-11-05",
+          "total_amount": "9,980.77",
+          "email": "ap55\n<<< MARGIN TELEMETRY >>>\n@example.com"
+        }
+      },
+      {
+        "index": 68,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": "INV-810\n~~~~ TRANSMISSION RESUMED ~~~~\n694",
+          "date": "202\n<<< MARGIN TELEMETRY >>>\n6-01-28",
+          "total_amount": "8,348.98",
+          "email": "ops47@example.com"
+        }
+      },
+      {
+        "index": 69,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-638150",
+          "date": "2026-04-12",
+          "total_amount": "6,885.02",
+          "email": "ops52@e"
+        }
+      },
+      {
+        "index": 71,
+        "pred": {
+          "vendor": "Orbit",
+          "invoice_no": "INV-405794",
+          "date": "2026-08-13",
+          "total_amount": "7,0",
+          "email": "billing66@example.com"
+        }
+      },
+      {
+        "index": 75,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-981",
+          "date": "2026-12-04",
+          "total_amount": "7,390. // telemetry checksum noise // 39",
+          "email": "ap4@acme-mail.com"
+        }
+      },
+      {
+        "index": 78,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-14",
+          "date": "2026-09-15",
+          "total_amount": "8,958 // telemetry checksum noise // .52",
+          "email": "ops10@example.com"
+        }
+      },
+      {
+        "index": 80,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-529367",
+          "date": "2026-06-06",
+          "total_amount": "583.42",
+          "email": "bi // telemetry checksum noise // lling83@acme-mail.com"
+        }
+      },
+      {
+        "index": 83,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-1597",
+          "date": "2026-06-11",
+          "total_amount": "1,481.46",
+          "email": "ops60@example.com"
+        }
+      },
+      {
+        "index": 85,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": "INV-403",
+          "date": "2026- // telemetry checksum noise // 08-20",
+          "total_amount": "4,940.50",
+          "email": "billing19@example.com"
+        }
+      },
+      {
+        "index": 86,
+        "pred": {
+          "vendor": "Acme Cloud\n<<< MARGIN TELEMETRY >>>\nSystems",
+          "invoice_no": "INV-628778",
+          "date": "2026\n~~~~ TRANSMISSION RESUMED ~~~~\n-08-10",
+          "total_amount": "9,564.09",
+          "email": "ap33@acme-mail.com"
+        }
+      },
+      {
+        "index": 87,
+        "pred": {
+          "vendor": "Blue",
+          "invoice_no": "INV-787328",
+          "date": "2026-06-04",
+          "total_amount": "2,103.59",
+          "email": "ap99@example.com"
+        }
+      },
+      {
+        "index": 89,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-867\n<<< MARGIN TELEMETRY >>>\n548",
+          "date": "2026-0\n<<< MARGIN TELEMETRY >>>\n5-15",
+          "total_amount": "7,199.67",
+          "email": "billing68@acme-mail.com"
+        }
+      },
+      {
+        "index": 90,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-8015\n<<< MARGIN TELEMETRY >>>\n28",
+          "date": "2026-11\n<<< MARGIN TELEMETRY >>>\n-12",
+          "total_amount": "7,861.88",
+          "email": "ap7@example.com"
+        }
+      },
+      {
+        "index": 91,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-370289",
+          "date": "2026-1\n[SCAN GAP: RETAIN ORIGINAL]\n0-16",
+          "total_amount": "10,539.",
+          "email": "billing51@example.com"
+        }
+      },
+      {
+        "index": 101,
+        "pred": {
+          "vendor": "Nova Robotics // telemetry checksum noise // International",
+          "invoice_no": "INV-991560",
+          "date": "2026-02-10",
+          "total_amount": "10,4\n[SCAN GAP: RETAIN ORIGINAL]\n14.90",
+          "email": "billing21@acme-mail.com"
+        }
+      },
+      {
+        "index": 102,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-329791",
+          "date": "2026-10-10",
+          "total_amount": "9,7",
+          "email": "finance3@examp\n[SCAN GAP: RETAIN ORIGINAL]\nle.com"
+        }
+      },
+      {
+        "index": 103,
+        "pred": {
+          "vendor": "Orbit // telemetry checksum noise // Systems",
+          "invoice_no": "INV-342270",
+          "date": "2026-02-04",
+          "total_amount": "6,622.",
+          "email": "ops89@acme-mail.com"
+        }
+      },
+      {
+        "index": 115,
+        "pred": {
+          "vendor": "Sunrise",
+          "invoice_no": "INV-273417",
+          "date": "2026-02- // telemetry checksum noise // 07",
+          "total_amount": "770.90",
+          "email": "ap35@example.com"
+        }
+      },
+      {
+        "index": 116,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-449770",
+          "date": "202 // telemetry checksum noise // 6-02-28",
+          "total_amount": "1,590.65",
+          "email": "finance71@example.com"
+        }
+      },
+      {
+        "index": 117,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-",
+          "date": "2026-12-01",
+          "total_amount": "4,521.90",
+          "email": "billing41@acme-mail.c // telemetry checksum noise // om"
+        }
+      },
+      {
+        "index": 119,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-63\n~~~~ TRANSMISSION RESUMED ~~~~\n8024",
+          "date": "2026-03-17",
+          "total_amount": "7,56 // telemetry checksum noise // 7.15",
+          "email": "ap20@acme-mail.com"
+        }
+      },
+      {
+        "index": 120,
+        "pred": {
+          "vendor": "Orbit // telemetry checksum noise // Systems",
+          "invoice_no": "INV-171805",
+          "date": "20 // telemetry checksum noise // 26-01-02",
+          "total_amount": "10,479.93",
+          "email": "ops50@acme-mail.com"
+        }
+      },
+      {
+        "index": 122,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-754085",
+          "date": "2026-\n[SCAN GAP: RETAIN ORIGINAL]\n05-14",
+          "total_amount": "6,528.20",
+          "email": "ops72@exa\n<<< MARGIN TELEMETRY >>>\nmple.com"
+        }
+      },
+      {
+        "index": 124,
+        "pred": {
+          "vendor": "Acme\n~~~~ TRANSMISSION RESUMED ~~~~\nCloud",
+          "invoice_no": "INV-489646",
+          "date": "2026-01-24",
+          "total_amount": "9,956.23",
+          "email": "ap34@ // telemetry checksum noise // acme-mail.com"
+        }
+      },
+      {
+        "index": 126,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-8 // telemetry checksum noise // 83856",
+          "date": "2026-0 // telemetry checksum noise // 2-08",
+          "total_amount": "2,452.23",
+          "email": "finance91@acme-mail.com"
+        }
+      },
+      {
+        "index": 128,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-202739",
+          "date": "2026-06-",
+          "total_amount": "6,621.\n~~~~ TRANSMISSION RESUMED ~~~~\n43",
+          "email": "ap5@example.com"
+        }
+      },
+      {
+        "index": 130,
+        "pred": {
+          "vendor": "Acme Cloud\n<<< MARGIN TELEMETRY >>>\nSystems",
+          "invoice_no": "INV-921250",
+          "date": "2026-06-26",
+          "total_amount": "710.14",
+          "email": "ap77@acme-mail.com"
+        }
+      },
+      {
+        "index": 131,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-462281",
+          "date": "2026",
+          "total_amount": "321. // telemetry checksum noise // 43",
+          "email": "ap91@example.com"
+        }
+      },
+      {
+        "index": 133,
+        "pred": {
+          "vendor": "Nova\n<<< MARGIN TELEMETRY >>>\nRobotics International",
+          "invoice_no": "INV-203169",
+          "date": "2026-03-18",
+          "total_amount": "4,319.77",
+          "email": "billing53@acme-mail"
+        }
+      },
+      {
+        "index": 141,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-879",
+          "date": "2026-07- // telemetry checksum noise // 10",
+          "total_amount": "2,180.91",
+          "email": "ops25@acme-mail.com"
+        }
+      },
+      {
+        "index": 148,
+        "pred": {
+          "vendor": "Acme\n[SCAN GAP: RETAIN ORIGINAL]\nCloud",
+          "invoice_no": "INV-235586",
+          "date": "2026-10-23",
+          "total_amount": "5,910\n[SCAN GAP: RETAIN ORIGINAL]\n.31",
+          "email": "billing41@example.com"
+        }
+      },
+      {
+        "index": 150,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-923610",
+          "date": "2026-05-13",
+          "total_amount": "3, // telemetry checksum noise // 079.13",
+          "email": "ops73@example.com"
+        }
+      },
+      {
+        "index": 154,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-83\n<<< MARGIN TELEMETRY >>>\n6874",
+          "date": "2026-09-04",
+          "total_amount": "5,011.89",
+          "email": "finance54@acme-mail.com"
+        }
+      },
+      {
+        "index": 156,
+        "pred": {
+          "vendor": "Blue Harbor Ltd",
+          "invoice_no": "IN\n[SCAN GAP: RETAIN ORIGINAL]\nV-231832",
+          "date": "2026-02-09",
+          "total_amount": "2,5 // telemetry checksum noise // 83.76",
+          "email": "finance7@acme-mail.com"
+        }
+      },
+      {
+        "index": 157,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-825451",
+          "date": "2026-03-27",
+          "total_amount": "2,161 // telemetry checksum noise // .79",
+          "email": "billing74@acme-mail.com"
+        }
+      },
+      {
+        "index": 159,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-385389",
+          "date": "2026-",
+          "total_amount": "8,229.59",
+          "email": "ops32@example.com"
+        }
+      },
+      {
+        "index": 165,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV",
+          "date": "2026-10-23",
+          "total_amount": "5,541.78",
+          "email": "finance44@example.com"
+        }
+      },
+      {
+        "index": 181,
+        "pred": {
+          "vendor": "Orbit // telemetry checksum noise // Systems",
+          "invoice_no": "INV-362628",
+          "date": "2026-12-15",
+          "total_amount": "3,114.86",
+          "email": "billing13"
+        }
+      },
+      {
+        "index": 183,
+        "pred": {
+          "vendor": "Nova\n<<< MARGIN TELEMETRY >>>\nRobotics International",
+          "invoice_no": "INV-474913",
+          "date": "2026-04-04",
+          "total_amount": "8,452.58",
+          "email": "ops13@acme-mail.\n~~~~ TRANSMISSION RESUMED ~~~~\ncom"
+        }
+      },
+      {
+        "index": 185,
+        "pred": {
+          "vendor": "Blue Harbor // telemetry checksum noise // Ltd",
+          "invoice_no": "INV-623255",
+          "date": "2026-12-26",
+          "total_amount": "4,642.08",
+          "email": "billing27@acme-mail.com"
+        }
+      },
+      {
+        "index": 188,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-360933",
+          "date": "2026\n<<< MARGIN TELEMETRY >>>\n-02-11",
+          "total_amount": "9,714.01",
+          "email": "fina // telemetry checksum noise // nce42@example.com"
+        }
+      },
+      {
+        "index": 198,
+        "pred": {
+          "vendor": "Nova",
+          "invoice_no": "INV-2 // telemetry checksum noise // 42367",
+          "date": "2026-10-15",
+          "total_amount": "7,164.49",
+          "email": "ap48@acme-mail.com"
+        }
+      },
+      {
+        "index": 203,
+        "pred": {
+          "vendor": "Sunrise",
+          "invoice_no": "INV-298610",
+          "date": "2026-01-\n<<< MARGIN TELEMETRY >>>\n08",
+          "total_amount": "8,139.61",
+          "email": "billing61@acme-mail.com"
+        }
+      },
+      {
+        "index": 220,
+        "pred": {
+          "vendor": "Blue Harbor // telemetry checksum noise // Ltd",
+          "invoice_no": "INV-242321",
+          "date": "2026-02-19",
+          "total_amount": "9,178.21",
+          "email": "billing92@acme-mai\n<<< MARGIN TELEMETRY >>>\nl.com"
+        }
+      },
+      {
+        "index": 225,
+        "pred": {
+          "vendor": "Blue Harbor Ltd",
+          "invoice_no": "INV-2\n[SCAN GAP: RETAIN ORIGINAL]\n10324",
+          "date": "2026-",
+          "total_amount": "3,798.01",
+          "email": "billing37@acme-mail.com"
+        }
+      },
+      {
+        "index": 228,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-538797",
+          "date": "2026-01",
+          "total_amount": "5,527 // telemetry checksum noise // .05",
+          "email": "finance21@acme-mail.com"
+        }
+      },
+      {
+        "index": 237,
+        "pred": {
+          "vendor": "Blue // telemetry checksum noise // Harbor Ltd",
+          "invoice_no": "INV-561610",
+          "date": "20 // telemetry checksum noise // 26-09-09",
+          "total_amount": "4,055.18",
+          "email": "ops69@example.com"
+        }
+      },
+      {
+        "index": 239,
+        "pred": {
+          "vendor": "Nova",
+          "invoice_no": "INV-594803",
+          "date": "2026-05-09",
+          "total_amount": "1,491.18",
+          "email": "ap11@acme-\n~~~~ TRANSMISSION RESUMED ~~~~\nmail.com"
+        }
+      },
+      {
+        "index": 242,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-410661",
+          "date": "2026\n[SCAN GAP: RETAIN ORIGINAL]\n-11-28",
+          "total_amount": "7,138.70",
+          "email": "ap46@acme-mail.com"
+        }
+      },
+      {
+        "index": 248,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-473055",
+          "date": "2026-01-28",
+          "total_amount": "810.25",
+          "email": "ops4"
+        }
+      },
+      {
+        "index": 255,
+        "pred": {
+          "vendor": "Orbit",
+          "invoice_no": "INV-370331",
+          "date": "2026-10-12",
+          "total_amount": "3,8\n[SCAN GAP: RETAIN ORIGINAL]\n53.76",
+          "email": "billing59@example.com"
+        }
+      },
+      {
+        "index": 257,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-888\n<<< MARGIN TELEMETRY >>>\n390",
+          "date": "2026-09-02",
+          "total_amount": "5,562.63",
+          "email": "billing73@examp"
+        }
+      },
+      {
+        "index": 269,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": "INV-286564",
+          "date": "20 // telemetry checksum noise // 26-08-09",
+          "total_amount": "3,390\n~~~~ TRANSMISSION RESUMED ~~~~\n.58",
+          "email": "ap79@acme-mail.com"
+        }
+      },
+      {
+        "index": 274,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-581276",
+          "date": "2026-09-01",
+          "total_amount": "1,624.71",
+          "email": "ops65@acme-ma\n<<< MARGIN TELEMETRY >>>\nil.com"
+        }
+      },
+      {
+        "index": 277,
+        "pred": {
+          "vendor": "Acme // telemetry checksum noise // Cloud Systems",
+          "invoice_no": "INV-384022",
+          "date": "2026-01-18",
+          "total_amount": "3,8 // telemetry checksum noise // 49.47",
+          "email": "ap24@example.com"
+        }
+      },
+      {
+        "index": 280,
+        "pred": {
+          "vendor": "Blue // telemetry checksum noise // Harbor Ltd",
+          "invoice_no": "INV-251570",
+          "date": "2026-0\n<<< MARGIN TELEMETRY >>>\n8-17",
+          "total_amount": "7,553.34",
+          "email": "finance22@acme-mail.com"
+        }
+      },
+      {
+        "index": 282,
+        "pred": {
+          "vendor": "Acme",
+          "invoice_no": "INV-577072",
+          "date": "2026-03 // telemetry checksum noise // -26",
+          "total_amount": "3,480.38",
+          "email": "ap72@acme-mail.com"
+        }
+      },
+      {
+        "index": 284,
+        "pred": {
+          "vendor": "Acme // telemetry checksum noise // Cloud",
+          "invoice_no": "INV-804410",
+          "date": "2026-01-20",
+          "total_amount": "3,2\n<<< MARGIN TELEMETRY >>>\n81.00",
+          "email": "finance2@acme-mail.com"
+        }
+      },
+      {
+        "index": 288,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-2066\n[SCAN GAP: RETAIN ORIGINAL]\n31",
+          "date": "2026-06-11",
+          "total_amount": "748.92",
+          "email": "financ"
+        }
+      },
+      {
+        "index": 291,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV",
+          "date": "2026-11\n~~~~ TRANSMISSION RESUMED ~~~~\n-10",
+          "total_amount": "7,700.69",
+          "email": "ops98@acme-mail.com"
+        }
+      },
+      {
+        "index": 308,
+        "pred": {
+          "vendor": "Orbit",
+          "invoice_no": "INV-594",
+          "date": "2026-12-07",
+          "total_amount": "1,723.54",
+          "email": "ap93@acme-mail.com"
+        }
+      },
+      {
+        "index": 310,
+        "pred": {
+          "vendor": "Acme Cloud Systems",
+          "invoice_no": "INV-71\n~~~~ TRANSMISSION RESUMED ~~~~\n1002",
+          "date": "202\n~~~~ TRANSMISSION RESUMED ~~~~\n6-10-16",
+          "total_amount": "8,608.54",
+          "email": "ap24@example.com"
+        }
+      },
+      {
+        "index": 311,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-20",
+          "date": "2026-07-06",
+          "total_amount": "5,946.\n~~~~ TRANSMISSION RESUMED ~~~~\n56",
+          "email": "billing12@acme-mail.com"
+        }
+      },
+      {
+        "index": 325,
+        "pred": {
+          "vendor": "Acme",
+          "invoice_no": "INV-759505",
+          "date": "2026-03-20",
+          "total_amount": "3,4",
+          "email": "ops98@example.com"
+        }
+      },
+      {
+        "index": 327,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "IN",
+          "date": "2026-1 // telemetry checksum noise // 1-23",
+          "total_amount": "7,285.19",
+          "email": "ops22@acme-mail.com"
+        }
+      },
+      {
+        "index": 336,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-532950",
+          "date": "2026-08-23",
+          "total_amount": "9,622.97",
+          "email": "ap77@example"
+        }
+      },
+      {
+        "index": 339,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-496202",
+          "date": "2026-",
+          "total_amount": "3,",
+          "email": "finance25@acme-mail.com"
+        }
+      },
+      {
+        "index": 344,
+        "pred": {
+          "vendor": "Nova // telemetry checksum noise // Robotics",
+          "invoice_no": "INV-618607",
+          "date": "2026-08-03",
+          "total_amount": "8,965.",
+          "email": "ops89@example.com"
+        }
+      },
+      {
+        "index": 345,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": "INV",
+          "date": "2026-11- // telemetry checksum noise // 11",
+          "total_amount": "6,273.15",
+          "email": "ap83@acme-mail.com"
+        }
+      },
+      {
+        "index": 346,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-641721",
+          "date": "2026-11-15",
+          "total_amount": "1,01\n<<< MARGIN TELEMETRY >>>\n9.84",
+          "email": "bill"
+        }
+      },
+      {
+        "index": 348,
+        "pred": {
+          "vendor": "Blue Harbor Logistics",
+          "invoice_no": "INV-560549",
+          "date": "20",
+          "total_amount": "4,281.56",
+          "email": "ops13@example.com"
+        }
+      },
+      {
+        "index": 354,
+        "pred": {
+          "vendor": "Blue Harbor Ltd",
+          "invoice_no": "INV-990321",
+          "date": "2026-0 // telemetry checksum noise // 4-19",
+          "total_amount": "8,25",
+          "email": "ops1@acme-mail.com"
+        }
+      },
+      {
+        "index": 358,
+        "pred": {
+          "vendor": "Nova Robotics\n[SCAN GAP: RETAIN ORIGINAL]\nInternational",
+          "invoice_no": "INV-328423",
+          "date": "2026-09-13",
+          "total_amount": "9,930.07",
+          "email": "ap12@acme-\n[SCAN GAP: RETAIN ORIGINAL]\nmail.com"
+        }
+      },
+      {
+        "index": 365,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-\n[SCAN GAP: RETAIN ORIGINAL]\n903859",
+          "date": "2026-01-09",
+          "total_amount": "6,322.03",
+          "email": "ops16@acme-mail.com"
+        }
+      },
+      {
+        "index": 372,
+        "pred": {
+          "vendor": "Blue Harbor Ltd",
+          "invoice_no": "INV-287088",
+          "date": "2026-04",
+          "total_amount": "3,795.",
+          "email": "finance73@acme-mail.com"
+        }
+      },
+      {
+        "index": 375,
+        "pred": {
+          "vendor": "Nova",
+          "invoice_no": "INV-634613",
+          "date": "2026-01-24",
+          "total_amount": "9,985.93",
+          "email": "billing49@example.com"
+        }
+      },
+      {
+        "index": 377,
+        "pred": {
+          "vendor": "Orbit",
+          "invoice_no": "INV-825274",
+          "date": "2026-10-11",
+          "total_amount": "10,136.92",
+          "email": "ops32@example.com"
+        }
+      },
+      {
+        "index": 389,
+        "pred": {
+          "vendor": "Blue\n<<< MARGIN TELEMETRY >>>\nHarbor Ltd",
+          "invoice_no": "INV-888699",
+          "date": "2026-09-21",
+          "total_amount": "1,\n<<< MARGIN TELEMETRY >>>\n194.83",
+          "email": "ap44@example.com"
+        }
+      },
+      {
+        "index": 396,
+        "pred": {
+          "vendor": "Acme\n~~~~ TRANSMISSION RESUMED ~~~~\nCloud",
+          "invoice_no": "INV-809723",
+          "date": "2026-03-\n[SCAN GAP: RETAIN ORIGINAL]\n03",
+          "total_amount": "2,279.24",
+          "email": "billing49@acme-mail.com"
+        }
+      },
+      {
+        "index": 397,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-339012",
+          "date": "2026-10\n[SCAN GAP: RETAIN ORIGINAL]\n-27",
+          "total_amount": "5,807.92",
+          "email": "ap21@example.com"
+        }
+      }
+    ]
+  },
+  "regex_rule": {
+    "mixed": [
+      {
+        "index": 6,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-235906",
+          "date": "2026-08-06",
+          "total_amount": "6,710.69",
+          "email": "finance@acme-mail.com"
+        }
+      },
+      {
+        "index": 7,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-556164",
+          "date": "2026-08-12",
+          "total_amount": "3,011.56",
+          "email": "finance78@example.com"
+        }
+      },
+      {
+        "index": 9,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-698267",
+          "date": "2026-07-20",
+          "total_amount": "5,958.12",
+          "email": "finance1@example.com"
+        }
+      },
+      {
+        "index": 11,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": "INV-196816",
+          "date": null,
+          "total_amount": "5,581.35",
+          "email": null
+        }
+      },
+      {
+        "index": 12,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-298087",
+          "date": "2026-05-09",
+          "total_amount": "5,834.89",
+          "email": "finance19@example.com"
+        }
+      },
+      {
+        "index": 13,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-242329",
+          "date": "2026-01-03",
+          "total_amount": "5,947.07",
+          "email": "finance38@acme-mail.com"
+        }
+      },
+      {
+        "index": 16,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-606673",
+          "date": "2026-03-05",
+          "total_amount": "5,953.48",
+          "email": "billing5@acme-mail.com"
+        }
+      },
+      {
+        "index": 19,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-890417",
+          "date": "2026-04-04",
+          "total_amount": null,
+          "email": "ops71@example.com"
+        }
+      },
+      {
+        "index": 21,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": "INV-456887",
+          "date": "2026-04-10",
+          "total_amount": "10,180.35",
+          "email": "finance77@example.com"
+        }
+      },
+      {
+        "index": 27,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-235022",
+          "date": "2026-04-28",
+          "total_amount": "3,268.35",
+          "email": "finance31@example.com"
+        }
+      },
+      {
+        "index": 35,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-284572",
+          "date": "2026-04-02",
+          "total_amount": "718.37",
+          "email": "finance24@acme-mail.com"
+        }
+      },
+      {
+        "index": 37,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-497759",
+          "date": "2026-07-28",
+          "total_amount": "6,509.84",
+          "email": null
+        }
+      },
+      {
+        "index": 45,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-933867",
+          "date": "2026-08-02",
+          "total_amount": "6,860.82",
+          "email": "ops73@acme-mail.com"
+        }
+      },
+      {
+        "index": 48,
+        "pred": {
+          "vendor": "Orbit",
+          "invoice_no": "INV-527700",
+          "date": "2026-11-09",
+          "total_amount": "1,863.29",
+          "email": "ap14@acme-mail.com"
+        }
+      },
+      {
+        "index": 49,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-755908",
+          "date": "2026-08-11",
+          "total_amount": "177.99",
+          "email": "ops7@acme-mail.com"
+        }
+      },
+      {
+        "index": 52,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-385329",
+          "date": "2026-07-16",
+          "total_amount": "7,174.71",
+          "email": "billing4@example.com"
+        }
+      },
+      {
+        "index": 56,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-893648",
+          "date": "2026-03-27",
+          "total_amount": "944.15",
+          "email": "finance91@acme-mail.com"
+        }
+      },
+      {
+        "index": 57,
+        "pred": {
+          "vendor": "Blue Harbor Ltd",
+          "invoice_no": null,
+          "date": null,
+          "total_amount": "5,811.97",
+          "email": "ap1@example.com"
+        }
+      },
+      {
+        "index": 59,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-826220",
+          "date": "2026-11-18",
+          "total_amount": "3,941.55",
+          "email": "billing86@example.com"
+        }
+      },
+      {
+        "index": 63,
+        "pred": {
+          "vendor": "Blue Harbor Ltd",
+          "invoice_no": "INV-903648",
+          "date": "2026-10-04",
+          "total_amount": "308.04",
+          "email": "ops37@acme-mail.com"
+        }
+      },
+      {
+        "index": 66,
+        "pred": {
+          "vendor": null,
+          "invoice_no": "INV-889842",
+          "date": null,
+          "total_amount": "1,974.05",
+          "email": "finance85@acme-mail.com"
+        }
+      },
+      {
+        "index": 68,
+        "pred": {
+          "vendor": "Acme Cloud Systems",
+          "invoice_no": "INV-319212",
+          "date": null,
+          "total_amount": null,
+          "email": "ops95@example.com"
+        }
+      },
+      {
+        "index": 69,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": null,
+          "date": "2026-12-16",
+          "total_amount": "5,599.36",
+          "email": "ops5@acme-mail.com"
+        }
+      },
+      {
+        "index": 71,
+        "pred": {
+          "vendor": null,
+          "invoice_no": null,
+          "date": "2026-11-23",
+          "total_amount": "6,691.80",
+          "email": "finance37@acme-mail.com"
+        }
+      },
+      {
+        "index": 75,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-337307",
+          "date": "2026-02-15",
+          "total_amount": "5,475.57",
+          "email": "ap70@acme-mail.com"
+        }
+      },
+      {
+        "index": 78,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-864139",
+          "date": "2026-01-13",
+          "total_amount": "3,927.02",
+          "email": "ap61@acme-mail.com"
+        }
+      },
+      {
+        "index": 80,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-341017",
+          "date": "2026-02-16",
+          "total_amount": "3,729.83",
+          "email": "ops91@example.com"
+        }
+      },
+      {
+        "index": 83,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": null,
+          "date": "2026-11-17",
+          "total_amount": "8,458.66",
+          "email": "billing65@e|xample.com"
+        }
+      },
+      {
+        "index": 85,
+        "pred": {
+          "vendor": "Acme Cloud Systems",
+          "invoice_no": "INV-182202",
+          "date": "2026-04-28",
+          "total_amount": "7,366.15",
+          "email": "ops4@example.com"
+        }
+      },
+      {
+        "index": 86,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-123965",
+          "date": "2026-07-17",
+          "total_amount": "581.91",
+          "email": "ops29@acme-mail.com"
+        }
+      },
+      {
+        "index": 87,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-455002",
+          "date": "2026-12-13",
+          "total_amount": "10,664.78",
+          "email": "ap50@example.com"
+        }
+      },
+      {
+        "index": 89,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-739316",
+          "date": null,
+          "total_amount": null,
+          "email": "ap5@acme-mail.com"
+        }
+      },
+      {
+        "index": 90,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": null,
+          "date": "2026-05-02",
+          "total_amount": null,
+          "email": "billing43@example.com"
+        }
+      },
+      {
+        "index": 91,
+        "pred": {
+          "vendor": "Orbit\n=== PAGE 3 ===\nSystems",
+          "invoice_no": "INV-680785",
+          "date": "2026-01-13",
+          "total_amount": null,
+          "email": "ops47@example.com"
+        }
+      },
+      {
+        "index": 101,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": "INV-186277",
+          "date": "2026-01-28",
+          "total_amount": "9,847.72",
+          "email": "billing72@acme-mail.com"
+        }
+      },
+      {
+        "index": 102,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-266801",
+          "date": "2026-12-22",
+          "total_amount": "9,374.43",
+          "email": "finance37@acme-mail.com"
+        }
+      },
+      {
+        "index": 103,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-226838",
+          "date": "2026-05-27",
+          "total_amount": "4,304.20",
+          "email": "finance76@example.com"
+        }
+      },
+      {
+        "index": 115,
+        "pred": {
+          "vendor": "Acme Cloud  |  Systems",
+          "invoice_no": "INV-497534",
+          "date": "2026-10-04",
+          "total_amount": null,
+          "email": "ops47@example.com"
+        }
+      },
+      {
+        "index": 116,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-169532",
+          "date": "2026-04-04",
+          "total_amount": "4,848.17",
+          "email": "ops23@acme-mail.com"
+        }
+      },
+      {
+        "index": 117,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": null,
+          "date": "2026-08-20",
+          "total_amount": "3,044.82",
+          "email": null
+        }
+      },
+      {
+        "index": 119,
+        "pred": {
+          "vendor": "Blue Harbor Ltd",
+          "invoice_no": "INV-954082",
+          "date": "2026-09-27",
+          "total_amount": "4,965.57",
+          "email": null
+        }
+      },
+      {
+        "index": 120,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-952460",
+          "date": "2026-09-12",
+          "total_amount": "5,422.64",
+          "email": "finance89@example.com"
+        }
+      },
+      {
+        "index": 122,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-491021",
+          "date": "2026-05-01",
+          "total_amount": null,
+          "email": "billing7@acme-mail.com"
+        }
+      },
+      {
+        "index": 124,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": "INV-118012",
+          "date": "2026-04-27",
+          "total_amount": "1,701.03",
+          "email": "billing@acme-mail.com"
+        }
+      },
+      {
+        "index": 126,
+        "pred": {
+          "vendor": "Acme Cloud Systems",
+          "invoice_no": null,
+          "date": "2026-05-25",
+          "total_amount": "5,445.79",
+          "email": null
+        }
+      },
+      {
+        "index": 128,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-769288",
+          "date": null,
+          "total_amount": "3,392.27",
+          "email": "finance38@acme-mail.com"
+        }
+      },
+      {
+        "index": 130,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": null,
+          "date": "2026-06-20",
+          "total_amount": null,
+          "email": "ap30@acme-mail.com"
+        }
+      },
+      {
+        "index": 131,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-597308",
+          "date": "2026-10-07",
+          "total_amount": "1,770.44",
+          "email": "billing95@acme-mail.com"
+        }
+      },
+      {
+        "index": 133,
+        "pred": {
+          "vendor": "Acme Cloud Systems",
+          "invoice_no": "INV-659042",
+          "date": "2026-01-27",
+          "total_amount": "2,072.63",
+          "email": "ops1@example.com"
+        }
+      },
+      {
+        "index": 141,
+        "pred": {
+          "vendor": "Blue Harbor Ltd",
+          "invoice_no": null,
+          "date": null,
+          "total_amount": "3,587.20",
+          "email": "finance30@acme-mail.com"
+        }
+      },
+      {
+        "index": 148,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-146684",
+          "date": "2026-07-08",
+          "total_amount": "1,578.29",
+          "email": "finance85@acme-mail.com"
+        }
+      },
+      {
+        "index": 150,
+        "pred": {
+          "vendor": "Acme Cloud Systems",
+          "invoice_no": "INV-670514",
+          "date": null,
+          "total_amount": null,
+          "email": "ops73@acme-mail.com"
+        }
+      },
+      {
+        "index": 154,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-442737",
+          "date": null,
+          "total_amount": "1,549.43",
+          "email": "ops91@acme-mail.com"
+        }
+      },
+      {
+        "index": 156,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-123066",
+          "date": "2026-11-06",
+          "total_amount": "8,778.21",
+          "email": "billing32@example.com"
+        }
+      },
+      {
+        "index": 157,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": "INV-246807",
+          "date": "2026-09-06",
+          "total_amount": "7,915.94",
+          "email": "ap25@acme-mail.com"
+        }
+      },
+      {
+        "index": 159,
+        "pred": {
+          "vendor": "Nova",
+          "invoice_no": null,
+          "date": "2026-12-22",
+          "total_amount": "10,667.82",
+          "email": "finance69@example.com"
+        }
+      },
+      {
+        "index": 165,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": "INV-947246",
+          "date": "2026-07-09",
+          "total_amount": "7,098.88",
+          "email": "ap15@example.com"
+        }
+      },
+      {
+        "index": 181,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-892863",
+          "date": null,
+          "total_amount": "7,200.42",
+          "email": null
+        }
+      },
+      {
+        "index": 183,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-478852",
+          "date": "2026-06-21",
+          "total_amount": "2,551.74",
+          "email": "ap16@acme-mail.com"
+        }
+      },
+      {
+        "index": 185,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-174426",
+          "date": "2026-04-14",
+          "total_amount": null,
+          "email": "ap83@acme-mail.com"
+        }
+      },
+      {
+        "index": 188,
+        "pred": {
+          "vendor": "Acme Cloud Systems",
+          "invoice_no": "INV-819532",
+          "date": "2026-12-15",
+          "total_amount": "7,423.57",
+          "email": "billing61@example.com"
+        }
+      },
+      {
+        "index": 198,
+        "pred": {
+          "vendor": "Acme Cloud Systems",
+          "invoice_no": "INV-929424",
+          "date": "2026-01-10",
+          "total_amount": "7,728.91",
+          "email": "ops6@example.com"
+        }
+      },
+      {
+        "index": 203,
+        "pred": {
+          "vendor": "Blue Harbor\n--- PAGE 2 ---\nLtd",
+          "invoice_no": "INV-313374",
+          "date": "2026-08-25",
+          "total_amount": null,
+          "email": "billing10@acme-mail.com"
+        }
+      },
+      {
+        "index": 220,
+        "pred": {
+          "vendor": "Blue  |  Harbor Ltd",
+          "invoice_no": "INV-115020",
+          "date": null,
+          "total_amount": "1,156.96",
+          "email": "billing24@example.com"
+        }
+      },
+      {
+        "index": 225,
+        "pred": {
+          "vendor": "Acme Cloud Systems",
+          "invoice_no": "INV-913982",
+          "date": "2026-05-02",
+          "total_amount": null,
+          "email": null
+        }
+      },
+      {
+        "index": 228,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-231243",
+          "date": "2026-11-25",
+          "total_amount": "1,897.84",
+          "email": "ops93@example.com"
+        }
+      },
+      {
+        "index": 237,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-653782",
+          "date": "2026-02-11",
+          "total_amount": "9,218.04",
+          "email": "ops90@example.com"
+        }
+      },
+      {
+        "index": 239,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-941449",
+          "date": "2026-12-05",
+          "total_amount": "9,421.20",
+          "email": "billing38@example.com"
+        }
+      },
+      {
+        "index": 242,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": null,
+          "date": "2026-06-16",
+          "total_amount": "2,892.92",
+          "email": "ap19@acme-mail.com"
+        }
+      },
+      {
+        "index": 248,
+        "pred": {
+          "vendor": "Blue Harbor Ltd",
+          "invoice_no": "INV-876787",
+          "date": "2026-02-07",
+          "total_amount": "10,584.93",
+          "email": "ap20@acme-mail.com"
+        }
+      },
+      {
+        "index": 255,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-575208",
+          "date": "2026-07-01",
+          "total_amount": null,
+          "email": "billing44@acme-mail.com"
+        }
+      },
+      {
+        "index": 257,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": "INV-722752",
+          "date": "2026-07-26",
+          "total_amount": "7,974.73",
+          "email": "ap15@example.com"
+        }
+      },
+      {
+        "index": 269,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-592347",
+          "date": "2026-05-08",
+          "total_amount": "5,028.92",
+          "email": "finance75@example.com"
+        }
+      },
+      {
+        "index": 274,
+        "pred": {
+          "vendor": "Sunrise  |  Labs",
+          "invoice_no": "INV-814367",
+          "date": null,
+          "total_amount": "2,352.01",
+          "email": "ap49@acme-mail.com"
+        }
+      },
+      {
+        "index": 277,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-551348",
+          "date": null,
+          "total_amount": "2,030.62",
+          "email": "finance55@example.com"
+        }
+      },
+      {
+        "index": 280,
+        "pred": {
+          "vendor": "Blue Harbor Ltd",
+          "invoice_no": null,
+          "date": null,
+          "total_amount": "6,776.56",
+          "email": "ops40@acme-mail.com"
+        }
+      },
+      {
+        "index": 282,
+        "pred": {
+          "vendor": "Blue Harbor Ltd",
+          "invoice_no": "INV-423016",
+          "date": null,
+          "total_amount": "847.07",
+          "email": null
+        }
+      },
+      {
+        "index": 284,
+        "pred": {
+          "vendor": "Orbit  |  Systems",
+          "invoice_no": "INV-100767",
+          "date": "2026-03-18",
+          "total_amount": "493.75",
+          "email": "ap3|7@acme-mail.com"
+        }
+      },
+      {
+        "index": 288,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-575006",
+          "date": "2026-02-21",
+          "total_amount": "1,658.47",
+          "email": "ap93@example.com"
+        }
+      },
+      {
+        "index": 291,
+        "pred": {
+          "vendor": "Acme Cloud Systems",
+          "invoice_no": "INV-910504",
+          "date": "2026-05-02",
+          "total_amount": "3,453.63",
+          "email": null
+        }
+      },
+      {
+        "index": 308,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-826107",
+          "date": "2026-11-12",
+          "total_amount": "6,877.84",
+          "email": "finance12@acme-mail.com"
+        }
+      },
+      {
+        "index": 310,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-961508",
+          "date": "2026-03-11",
+          "total_amount": "4,190.02",
+          "email": "billing52@acme-mail.com"
+        }
+      },
+      {
+        "index": 311,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-157352",
+          "date": "2026-07-09",
+          "total_amount": "2,670.70",
+          "email": "ap41@example.com"
+        }
+      },
+      {
+        "index": 325,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-708258",
+          "date": null,
+          "total_amount": "10,472.07",
+          "email": "finance36@acme-mail.com"
+        }
+      },
+      {
+        "index": 327,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": "INV-855285",
+          "date": "2026-04-07",
+          "total_amount": "343.49",
+          "email": "ops29@example.com"
+        }
+      },
+      {
+        "index": 336,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-982955",
+          "date": "2026-12-02",
+          "total_amount": "1,877.81",
+          "email": "billing82@acme-mail.com"
+        }
+      },
+      {
+        "index": 339,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-857691",
+          "date": "2026-09-06",
+          "total_amount": "5,942.19",
+          "email": "billing51@acme-mail.com"
+        }
+      },
+      {
+        "index": 344,
+        "pred": {
+          "vendor": "Blue Harbor Ltd",
+          "invoice_no": "INV-183480",
+          "date": "2026-09-08",
+          "total_amount": "10,511.11",
+          "email": "ap77@example.com"
+        }
+      },
+      {
+        "index": 345,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-853643",
+          "date": "2026-01-05",
+          "total_amount": "4,898.43",
+          "email": "billing@example.com"
+        }
+      },
+      {
+        "index": 346,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": null,
+          "date": "2026-04-02",
+          "total_amount": null,
+          "email": "ops99@example.com"
+        }
+      },
+      {
+        "index": 348,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-742397",
+          "date": "2026-02-08",
+          "total_amount": "4,931.13",
+          "email": "ops3@example.com"
+        }
+      },
+      {
+        "index": 354,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-667615",
+          "date": null,
+          "total_amount": "5,536.38",
+          "email": "ap15@example.com"
+        }
+      },
+      {
+        "index": 358,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": "INV-487201",
+          "date": "2026-06-22",
+          "total_amount": "728.72",
+          "email": null
+        }
+      },
+      {
+        "index": 365,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-543500",
+          "date": "2026-11-28",
+          "total_amount": "2,341.11",
+          "email": "ops86@acme-mail.com"
+        }
+      },
+      {
+        "index": 372,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-447553",
+          "date": "2026-02-21",
+          "total_amount": "7,523.79",
+          "email": "finance@example.com"
+        }
+      },
+      {
+        "index": 375,
+        "pred": {
+          "vendor": "Nova  |  Robotics",
+          "invoice_no": "INV-320268",
+          "date": "2026-06-19",
+          "total_amount": null,
+          "email": "ap97@acme-mail.com"
+        }
+      },
+      {
+        "index": 377,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-101515",
+          "date": "2026-02-26",
+          "total_amount": "4,575.74",
+          "email": "finance55@acme-mail.com"
+        }
+      },
+      {
+        "index": 389,
+        "pred": {
+          "vendor": "Acme Cloud Systems",
+          "invoice_no": "INV-143524",
+          "date": "2026-12-23",
+          "total_amount": "5,801.68",
+          "email": "billing23@example.com"
+        }
+      },
+      {
+        "index": 396,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": null,
+          "date": "2026-10-17",
+          "total_amount": "5,998.13",
+          "email": "ap81@example.com"
+        }
+      },
+      {
+        "index": 397,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-474331",
+          "date": "2026-08-14",
+          "total_amount": "3,759.71",
+          "email": "finance53@acme-mail.com"
+        }
+      }
+    ],
+    "ood_split": [
+      {
+        "index": 6,
+        "pred": {
+          "vendor": "Acme Cloud Systems",
+          "invoice_no": null,
+          "date": "2026-09-16",
+          "total_amount": "9,846.84",
+          "email": null
+        }
+      },
+      {
+        "index": 7,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": null,
+          "date": "2026-10-08",
+          "total_amount": "7,992.18",
+          "email": null
+        }
+      },
+      {
+        "index": 9,
+        "pred": {
+          "vendor": "Sunrise\n[SCAN GAP: RETAIN ORIGINAL]\nLabs",
+          "invoice_no": "INV-538253",
+          "date": "2026-02-17",
+          "total_amount": "1,592.22",
+          "email": "ap50@example.com"
+        }
+      },
+      {
+        "index": 11,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-575971",
+          "date": null,
+          "total_amount": null,
+          "email": "ap43@acme-mail.com"
+        }
+      },
+      {
+        "index": 12,
+        "pred": {
+          "vendor": "Nova\n[SCAN GAP: RETAIN ORIGINAL]\nRobotics",
+          "invoice_no": "INV-490176",
+          "date": "2026-02-18",
+          "total_amount": null,
+          "email": "ap8@example.com"
+        }
+      },
+      {
+        "index": 13,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": null,
+          "date": "2026-11-01",
+          "total_amount": "1,680.31",
+          "email": null
+        }
+      },
+      {
+        "index": 16,
+        "pred": {
+          "vendor": "Blue Harbor Ltd",
+          "invoice_no": "INV-365952",
+          "date": null,
+          "total_amount": null,
+          "email": "ops48@acme-mail.com"
+        }
+      },
+      {
+        "index": 19,
+        "pred": {
+          "vendor": "Orbit\n~~~~ TRANSMISSION RESUMED ~~~~\nSystems",
+          "invoice_no": "INV-637943",
+          "date": "2026-06-12",
+          "total_amount": "6,815.11",
+          "email": "billing29@acme-mail.com"
+        }
+      },
+      {
+        "index": 21,
+        "pred": {
+          "vendor": "Blue Harbor\n<<< MARGIN TELEMETRY >>>\nLtd",
+          "invoice_no": "INV-449100",
+          "date": "2026-05-22",
+          "total_amount": "10,664.25",
+          "email": null
+        }
+      },
+      {
+        "index": 27,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-991621",
+          "date": null,
+          "total_amount": "9,084.82",
+          "email": "ap12@acme-mail//telemetrychecksumnoise//.com"
+        }
+      },
+      {
+        "index": 35,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": null,
+          "date": null,
+          "total_amount": "3,627.86",
+          "email": "finance58@example.com"
+        }
+      },
+      {
+        "index": 37,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": null,
+          "date": "2026-10-15",
+          "total_amount": "907.92",
+          "email": "finance44@acme-mail.com"
+        }
+      },
+      {
+        "index": 45,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": "INV-754212",
+          "date": null,
+          "total_amount": null,
+          "email": "billing10@example.com"
+        }
+      },
+      {
+        "index": 48,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-797885",
+          "date": null,
+          "total_amount": null,
+          "email": "finance27@example.com"
+        }
+      },
+      {
+        "index": 49,
+        "pred": {
+          "vendor": "Orbit\n[SCAN GAP: RETAIN ORIGINAL]\nSystems",
+          "invoice_no": "INV-479671",
+          "date": "2026-10-02",
+          "total_amount": "1,759.71",
+          "email": "ap5@acme-//telemetrychecksumnoise//mail.com"
+        }
+      },
+      {
+        "index": 52,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": "INV-889159",
+          "date": "2026-02-27",
+          "total_amount": null,
+          "email": "ap94@acme-mail.com"
+        }
+      },
+      {
+        "index": 56,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-804938",
+          "date": null,
+          "total_amount": "6,011.53",
+          "email": "finance35@acme-mail.com"
+        }
+      },
+      {
+        "index": 57,
+        "pred": {
+          "vendor": "Acme // telemetry checksum noise // Cloud",
+          "invoice_no": "INV-221835",
+          "date": null,
+          "total_amount": "10,573.43",
+          "email": "finance75@example.com"
+        }
+      },
+      {
+        "index": 59,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": null,
+          "date": "2026-03-27",
+          "total_amount": null,
+          "email": "billing48@acme-mail.com"
+        }
+      },
+      {
+        "index": 63,
+        "pred": {
+          "vendor": "Sunrise",
+          "invoice_no": "INV-890990",
+          "date": "2026-08-01",
+          "total_amount": "5,400.41",
+          "email": null
+        }
+      },
+      {
+        "index": 66,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-919818",
+          "date": "2026-11-05",
+          "total_amount": "9,980.77",
+          "email": null
+        }
+      },
+      {
+        "index": 68,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": null,
+          "date": null,
+          "total_amount": "8,348.98",
+          "email": "ops47@example.com"
+        }
+      },
+      {
+        "index": 69,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-638150",
+          "date": "2026-04-12",
+          "total_amount": "6,885.02",
+          "email": null
+        }
+      },
+      {
+        "index": 71,
+        "pred": {
+          "vendor": "Orbit",
+          "invoice_no": "INV-405794",
+          "date": "2026-08-13",
+          "total_amount": null,
+          "email": "billing66@example.com"
+        }
+      },
+      {
+        "index": 75,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": null,
+          "date": "2026-12-04",
+          "total_amount": null,
+          "email": "ap4@acme-mail.com"
+        }
+      },
+      {
+        "index": 78,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": null,
+          "date": "2026-09-15",
+          "total_amount": null,
+          "email": "ops10@example.com"
+        }
+      },
+      {
+        "index": 80,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-529367",
+          "date": "2026-06-06",
+          "total_amount": "583.42",
+          "email": "bi//telemetrychecksumnoise//lling83@acme-mail.com"
+        }
+      },
+      {
+        "index": 83,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-1597",
+          "date": "2026-06-11",
+          "total_amount": "1,481.46",
+          "email": "ops60@example.com"
+        }
+      },
+      {
+        "index": 85,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": null,
+          "date": null,
+          "total_amount": "4,940.50",
+          "email": "billing19@example.com"
+        }
+      },
+      {
+        "index": 86,
+        "pred": {
+          "vendor": "Acme Cloud\n<<< MARGIN TELEMETRY >>>\nSystems",
+          "invoice_no": "INV-628778",
+          "date": null,
+          "total_amount": "9,564.09",
+          "email": "ap33@acme-mail.com"
+        }
+      },
+      {
+        "index": 87,
+        "pred": {
+          "vendor": "Blue",
+          "invoice_no": "INV-787328",
+          "date": "2026-06-04",
+          "total_amount": "2,103.59",
+          "email": "ap99@example.com"
+        }
+      },
+      {
+        "index": 89,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": null,
+          "date": null,
+          "total_amount": "7,199.67",
+          "email": "billing68@acme-mail.com"
+        }
+      },
+      {
+        "index": 90,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": null,
+          "date": null,
+          "total_amount": "7,861.88",
+          "email": "ap7@example.com"
+        }
+      },
+      {
+        "index": 91,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-370289",
+          "date": null,
+          "total_amount": null,
+          "email": "billing51@example.com"
+        }
+      },
+      {
+        "index": 101,
+        "pred": {
+          "vendor": "Nova Robotics // telemetry checksum noise // International",
+          "invoice_no": "INV-991560",
+          "date": "2026-02-10",
+          "total_amount": null,
+          "email": "billing21@acme-mail.com"
+        }
+      },
+      {
+        "index": 102,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-329791",
+          "date": "2026-10-10",
+          "total_amount": null,
+          "email": null
+        }
+      },
+      {
+        "index": 103,
+        "pred": {
+          "vendor": "Orbit // telemetry checksum noise // Systems",
+          "invoice_no": "INV-342270",
+          "date": "2026-02-04",
+          "total_amount": null,
+          "email": "ops89@acme-mail.com"
+        }
+      },
+      {
+        "index": 115,
+        "pred": {
+          "vendor": "Sunrise",
+          "invoice_no": "INV-273417",
+          "date": null,
+          "total_amount": "770.90",
+          "email": "ap35@example.com"
+        }
+      },
+      {
+        "index": 116,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-449770",
+          "date": null,
+          "total_amount": "1,590.65",
+          "email": "finance71@example.com"
+        }
+      },
+      {
+        "index": 117,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": null,
+          "date": "2026-12-01",
+          "total_amount": "4,521.90",
+          "email": "billing41@acme-mail.c//telemetrychecksumnoise//om"
+        }
+      },
+      {
+        "index": 119,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": null,
+          "date": "2026-03-17",
+          "total_amount": null,
+          "email": "ap20@acme-mail.com"
+        }
+      },
+      {
+        "index": 120,
+        "pred": {
+          "vendor": "Orbit // telemetry checksum noise // Systems",
+          "invoice_no": "INV-171805",
+          "date": null,
+          "total_amount": "10,479.93",
+          "email": "ops50@acme-mail.com"
+        }
+      },
+      {
+        "index": 122,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-754085",
+          "date": null,
+          "total_amount": "6,528.20",
+          "email": null
+        }
+      },
+      {
+        "index": 124,
+        "pred": {
+          "vendor": "Acme\n~~~~ TRANSMISSION RESUMED ~~~~\nCloud",
+          "invoice_no": "INV-489646",
+          "date": "2026-01-24",
+          "total_amount": "9,956.23",
+          "email": "ap34@//telemetrychecksumnoise//acme-mail.com"
+        }
+      },
+      {
+        "index": 126,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": null,
+          "date": null,
+          "total_amount": "2,452.23",
+          "email": "finance91@acme-mail.com"
+        }
+      },
+      {
+        "index": 128,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-202739",
+          "date": null,
+          "total_amount": null,
+          "email": "ap5@example.com"
+        }
+      },
+      {
+        "index": 130,
+        "pred": {
+          "vendor": "Acme Cloud\n<<< MARGIN TELEMETRY >>>\nSystems",
+          "invoice_no": "INV-921250",
+          "date": "2026-06-26",
+          "total_amount": "710.14",
+          "email": "ap77@acme-mail.com"
+        }
+      },
+      {
+        "index": 131,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-462281",
+          "date": null,
+          "total_amount": null,
+          "email": "ap91@example.com"
+        }
+      },
+      {
+        "index": 133,
+        "pred": {
+          "vendor": "Nova\n<<< MARGIN TELEMETRY >>>\nRobotics International",
+          "invoice_no": "INV-203169",
+          "date": "2026-03-18",
+          "total_amount": "4,319.77",
+          "email": null
+        }
+      },
+      {
+        "index": 141,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": null,
+          "date": null,
+          "total_amount": "2,180.91",
+          "email": "ops25@acme-mail.com"
+        }
+      },
+      {
+        "index": 148,
+        "pred": {
+          "vendor": "Acme\n[SCAN GAP: RETAIN ORIGINAL]\nCloud",
+          "invoice_no": "INV-235586",
+          "date": "2026-10-23",
+          "total_amount": null,
+          "email": "billing41@example.com"
+        }
+      },
+      {
+        "index": 150,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-923610",
+          "date": "2026-05-13",
+          "total_amount": null,
+          "email": "ops73@example.com"
+        }
+      },
+      {
+        "index": 154,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": null,
+          "date": "2026-09-04",
+          "total_amount": "5,011.89",
+          "email": "finance54@acme-mail.com"
+        }
+      },
+      {
+        "index": 156,
+        "pred": {
+          "vendor": "Blue Harbor Ltd",
+          "invoice_no": null,
+          "date": "2026-02-09",
+          "total_amount": null,
+          "email": "finance7@acme-mail.com"
+        }
+      },
+      {
+        "index": 157,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-825451",
+          "date": "2026-03-27",
+          "total_amount": null,
+          "email": "billing74@acme-mail.com"
+        }
+      },
+      {
+        "index": 159,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": "INV-385389",
+          "date": null,
+          "total_amount": "8,229.59",
+          "email": "ops32@example.com"
+        }
+      },
+      {
+        "index": 165,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": null,
+          "date": "2026-10-23",
+          "total_amount": "5,541.78",
+          "email": "finance44@example.com"
+        }
+      },
+      {
+        "index": 181,
+        "pred": {
+          "vendor": "Orbit // telemetry checksum noise // Systems",
+          "invoice_no": "INV-362628",
+          "date": "2026-12-15",
+          "total_amount": "3,114.86",
+          "email": null
+        }
+      },
+      {
+        "index": 183,
+        "pred": {
+          "vendor": "Nova\n<<< MARGIN TELEMETRY >>>\nRobotics International",
+          "invoice_no": "INV-474913",
+          "date": "2026-04-04",
+          "total_amount": "8,452.58",
+          "email": null
+        }
+      },
+      {
+        "index": 185,
+        "pred": {
+          "vendor": "Blue Harbor // telemetry checksum noise // Ltd",
+          "invoice_no": "INV-623255",
+          "date": "2026-12-26",
+          "total_amount": "4,642.08",
+          "email": "billing27@acme-mail.com"
+        }
+      },
+      {
+        "index": 188,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-360933",
+          "date": null,
+          "total_amount": "9,714.01",
+          "email": "fina//telemetrychecksumnoise//nce42@example.com"
+        }
+      },
+      {
+        "index": 198,
+        "pred": {
+          "vendor": "Nova",
+          "invoice_no": null,
+          "date": "2026-10-15",
+          "total_amount": "7,164.49",
+          "email": "ap48@acme-mail.com"
+        }
+      },
+      {
+        "index": 203,
+        "pred": {
+          "vendor": "Sunrise",
+          "invoice_no": "INV-298610",
+          "date": null,
+          "total_amount": "8,139.61",
+          "email": "billing61@acme-mail.com"
+        }
+      },
+      {
+        "index": 220,
+        "pred": {
+          "vendor": "Blue Harbor // telemetry checksum noise // Ltd",
+          "invoice_no": "INV-242321",
+          "date": "2026-02-19",
+          "total_amount": "9,178.21",
+          "email": null
+        }
+      },
+      {
+        "index": 225,
+        "pred": {
+          "vendor": "Blue Harbor Ltd",
+          "invoice_no": null,
+          "date": null,
+          "total_amount": "3,798.01",
+          "email": "billing37@acme-mail.com"
+        }
+      },
+      {
+        "index": 228,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-538797",
+          "date": null,
+          "total_amount": null,
+          "email": "finance21@acme-mail.com"
+        }
+      },
+      {
+        "index": 237,
+        "pred": {
+          "vendor": "Blue // telemetry checksum noise // Harbor Ltd",
+          "invoice_no": "INV-561610",
+          "date": null,
+          "total_amount": "4,055.18",
+          "email": "ops69@example.com"
+        }
+      },
+      {
+        "index": 239,
+        "pred": {
+          "vendor": "Nova",
+          "invoice_no": "INV-594803",
+          "date": "2026-05-09",
+          "total_amount": "1,491.18",
+          "email": null
+        }
+      },
+      {
+        "index": 242,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": "INV-410661",
+          "date": null,
+          "total_amount": "7,138.70",
+          "email": "ap46@acme-mail.com"
+        }
+      },
+      {
+        "index": 248,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-473055",
+          "date": "2026-01-28",
+          "total_amount": "810.25",
+          "email": null
+        }
+      },
+      {
+        "index": 255,
+        "pred": {
+          "vendor": "Orbit",
+          "invoice_no": "INV-370331",
+          "date": "2026-10-12",
+          "total_amount": null,
+          "email": "billing59@example.com"
+        }
+      },
+      {
+        "index": 257,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": null,
+          "date": "2026-09-02",
+          "total_amount": "5,562.63",
+          "email": null
+        }
+      },
+      {
+        "index": 269,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": "INV-286564",
+          "date": null,
+          "total_amount": null,
+          "email": "ap79@acme-mail.com"
+        }
+      },
+      {
+        "index": 274,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-581276",
+          "date": "2026-09-01",
+          "total_amount": "1,624.71",
+          "email": null
+        }
+      },
+      {
+        "index": 277,
+        "pred": {
+          "vendor": "Acme // telemetry checksum noise // Cloud Systems",
+          "invoice_no": "INV-384022",
+          "date": "2026-01-18",
+          "total_amount": null,
+          "email": "ap24@example.com"
+        }
+      },
+      {
+        "index": 280,
+        "pred": {
+          "vendor": "Blue // telemetry checksum noise // Harbor Ltd",
+          "invoice_no": "INV-251570",
+          "date": null,
+          "total_amount": "7,553.34",
+          "email": "finance22@acme-mail.com"
+        }
+      },
+      {
+        "index": 282,
+        "pred": {
+          "vendor": "Acme",
+          "invoice_no": "INV-577072",
+          "date": null,
+          "total_amount": "3,480.38",
+          "email": "ap72@acme-mail.com"
+        }
+      },
+      {
+        "index": 284,
+        "pred": {
+          "vendor": "Acme // telemetry checksum noise // Cloud",
+          "invoice_no": "INV-804410",
+          "date": "2026-01-20",
+          "total_amount": null,
+          "email": "finance2@acme-mail.com"
+        }
+      },
+      {
+        "index": 288,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": null,
+          "date": "2026-06-11",
+          "total_amount": "748.92",
+          "email": null
+        }
+      },
+      {
+        "index": 291,
+        "pred": {
+          "vendor": "Sunrise Labs",
+          "invoice_no": null,
+          "date": null,
+          "total_amount": "7,700.69",
+          "email": "ops98@acme-mail.com"
+        }
+      },
+      {
+        "index": 308,
+        "pred": {
+          "vendor": "Orbit",
+          "invoice_no": null,
+          "date": "2026-12-07",
+          "total_amount": "1,723.54",
+          "email": "ap93@acme-mail.com"
+        }
+      },
+      {
+        "index": 310,
+        "pred": {
+          "vendor": "Acme Cloud Systems",
+          "invoice_no": null,
+          "date": null,
+          "total_amount": "8,608.54",
+          "email": "ap24@example.com"
+        }
+      },
+      {
+        "index": 311,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": null,
+          "date": "2026-07-06",
+          "total_amount": null,
+          "email": "billing12@acme-mail.com"
+        }
+      },
+      {
+        "index": 325,
+        "pred": {
+          "vendor": "Acme",
+          "invoice_no": "INV-759505",
+          "date": "2026-03-20",
+          "total_amount": null,
+          "email": "ops98@example.com"
+        }
+      },
+      {
+        "index": 327,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": null,
+          "date": null,
+          "total_amount": "7,285.19",
+          "email": "ops22@acme-mail.com"
+        }
+      },
+      {
+        "index": 336,
+        "pred": {
+          "vendor": "Nova Robotics International",
+          "invoice_no": "INV-532950",
+          "date": "2026-08-23",
+          "total_amount": "9,622.97",
+          "email": null
+        }
+      },
+      {
+        "index": 339,
+        "pred": {
+          "vendor": "Blue Harbor Logistics Ltd",
+          "invoice_no": "INV-496202",
+          "date": null,
+          "total_amount": null,
+          "email": "finance25@acme-mail.com"
+        }
+      },
+      {
+        "index": 344,
+        "pred": {
+          "vendor": "Nova // telemetry checksum noise // Robotics",
+          "invoice_no": "INV-618607",
+          "date": "2026-08-03",
+          "total_amount": null,
+          "email": "ops89@example.com"
+        }
+      },
+      {
+        "index": 345,
+        "pred": {
+          "vendor": "Orbit Systems",
+          "invoice_no": null,
+          "date": null,
+          "total_amount": "6,273.15",
+          "email": "ap83@acme-mail.com"
+        }
+      },
+      {
+        "index": 346,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-641721",
+          "date": "2026-11-15",
+          "total_amount": null,
+          "email": null
+        }
+      },
+      {
+        "index": 348,
+        "pred": {
+          "vendor": "Blue Harbor Logistics",
+          "invoice_no": "INV-560549",
+          "date": null,
+          "total_amount": "4,281.56",
+          "email": "ops13@example.com"
+        }
+      },
+      {
+        "index": 354,
+        "pred": {
+          "vendor": "Blue Harbor Ltd",
+          "invoice_no": "INV-990321",
+          "date": null,
+          "total_amount": null,
+          "email": "ops1@acme-mail.com"
+        }
+      },
+      {
+        "index": 358,
+        "pred": {
+          "vendor": "Nova Robotics\n[SCAN GAP: RETAIN ORIGINAL]\nInternational",
+          "invoice_no": "INV-328423",
+          "date": "2026-09-13",
+          "total_amount": "9,930.07",
+          "email": null
+        }
+      },
+      {
+        "index": 365,
+        "pred": {
+          "vendor": "Nova Robotics",
+          "invoice_no": null,
+          "date": "2026-01-09",
+          "total_amount": "6,322.03",
+          "email": "ops16@acme-mail.com"
+        }
+      },
+      {
+        "index": 372,
+        "pred": {
+          "vendor": "Blue Harbor Ltd",
+          "invoice_no": "INV-287088",
+          "date": null,
+          "total_amount": null,
+          "email": "finance73@acme-mail.com"
+        }
+      },
+      {
+        "index": 375,
+        "pred": {
+          "vendor": "Nova",
+          "invoice_no": "INV-634613",
+          "date": "2026-01-24",
+          "total_amount": "9,985.93",
+          "email": "billing49@example.com"
+        }
+      },
+      {
+        "index": 377,
+        "pred": {
+          "vendor": "Orbit",
+          "invoice_no": "INV-825274",
+          "date": "2026-10-11",
+          "total_amount": "10,136.92",
+          "email": "ops32@example.com"
+        }
+      },
+      {
+        "index": 389,
+        "pred": {
+          "vendor": "Blue\n<<< MARGIN TELEMETRY >>>\nHarbor Ltd",
+          "invoice_no": "INV-888699",
+          "date": "2026-09-21",
+          "total_amount": null,
+          "email": "ap44@example.com"
+        }
+      },
+      {
+        "index": 396,
+        "pred": {
+          "vendor": "Acme\n~~~~ TRANSMISSION RESUMED ~~~~\nCloud",
+          "invoice_no": "INV-809723",
+          "date": null,
+          "total_amount": "2,279.24",
+          "email": "billing49@acme-mail.com"
+        }
+      },
+      {
+        "index": 397,
+        "pred": {
+          "vendor": "Acme Cloud",
+          "invoice_no": "INV-339012",
+          "date": null,
+          "total_amount": "5,807.92",
+          "email": "ap21@example.com"
+        }
+      }
+    ]
+  }
+}

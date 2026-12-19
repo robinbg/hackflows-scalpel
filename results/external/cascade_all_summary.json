@@ -1,0 +1,345 @@
+{
+  "meta": {
+    "provider": "deepseek",
+    "model": "deepseek-chat",
+    "model_display": "DeepSeek-V4.1-Flash (deepseek-chat)",
+    "base_url": "https://api.deepseek.com/v1",
+    "engine": "numpy+c-gru",
+    "weights_bytes": 325279,
+    "sample_seed": null,
+    "sample_size": 400,
+    "started_at": "2026-12-19 16:42:57",
+    "finished_at": "2026-12-19 16:50:57",
+    "wall_seconds": 480.4
+  },
+  "config": {
+    "price_input_cny_per_m": 2.0,
+    "price_output_cny_per_m": 8.0,
+    "price_note": "DeepSeek ?? list price????????????? ?2/M??? ?8/M???? ?1/?4?????? DeepSeek ?????"
+  },
+  "summary": {
+    "by_suite": {
+      "clean": {
+        "tier0": {
+          "n": 400,
+          "field_success": 1.0,
+          "exact_all_fields": 1.0,
+          "per_field_success": {
+            "vendor": 1.0,
+            "invoice_no": 1.0,
+            "date": 1.0,
+            "total_amount": 1.0,
+            "email": 1.0
+          }
+        },
+        "tier0_rule": {
+          "n": 400,
+          "field_success": 1.0,
+          "exact_all_fields": 1.0,
+          "per_field_success": {
+            "vendor": 1.0,
+            "invoice_no": 1.0,
+            "date": 1.0,
+            "total_amount": 1.0,
+            "email": 1.0
+          }
+        },
+        "cascade": {
+          "n": 400,
+          "field_success": 1.0,
+          "exact_all_fields": 1.0,
+          "per_field_success": {
+            "vendor": 1.0,
+            "invoice_no": 1.0,
+            "date": 1.0,
+            "total_amount": 1.0,
+            "email": 1.0
+          }
+        },
+        "n": 400
+      },
+      "split": {
+        "tier0": {
+          "n": 400,
+          "field_success": 1.0,
+          "exact_all_fields": 1.0,
+          "per_field_success": {
+            "vendor": 1.0,
+            "invoice_no": 1.0,
+            "date": 1.0,
+            "total_amount": 1.0,
+            "email": 1.0
+          }
+        },
+        "tier0_rule": {
+          "n": 400,
+          "field_success": 1.0,
+          "exact_all_fields": 1.0,
+          "per_field_success": {
+            "vendor": 1.0,
+            "invoice_no": 1.0,
+            "date": 1.0,
+            "total_amount": 1.0,
+            "email": 1.0
+          }
+        },
+        "cascade": {
+          "n": 400,
+          "field_success": 1.0,
+          "exact_all_fields": 1.0,
+          "per_field_success": {
+            "vendor": 1.0,
+            "invoice_no": 1.0,
+            "date": 1.0,
+            "total_amount": 1.0,
+            "email": 1.0
+          }
+        },
+        "n": 400
+      },
+      "dirty": {
+        "tier0": {
+          "n": 400,
+          "field_success": 0.7255,
+          "exact_all_fields": 0.0525,
+          "per_field_success": {
+            "vendor": 1.0,
+            "invoice_no": 0.7325,
+            "date": 0.6175,
+            "total_amount": 0.6625,
+            "email": 0.615
+          }
+        },
+        "tier0_rule": {
+          "n": 400,
+          "field_success": 0.9245,
+          "exact_all_fields": 0.6425,
+          "per_field_success": {
+            "vendor": 1.0,
+            "invoice_no": 1.0,
+            "date": 0.8325,
+            "total_amount": 1.0,
+            "email": 0.79
+          }
+        },
+        "cascade": {
+          "n": 400,
+          "field_success": 0.9245,
+          "exact_all_fields": 0.6425,
+          "per_field_success": {
+            "vendor": 1.0,
+            "invoice_no": 1.0,
+            "date": 0.8325,
+            "total_amount": 1.0,
+            "email": 0.79
+          }
+        },
+        "n": 400
+      },
+      "null": {
+        "tier0": {
+          "n": 400,
+          "field_success": 1.0,
+          "exact_all_fields": 1.0,
+          "per_field_success": {
+            "vendor": 1.0,
+            "invoice_no": 1.0,
+            "date": 1.0,
+            "total_amount": 1.0,
+            "email": 1.0
+          }
+        },
+        "tier0_rule": {
+          "n": 400,
+          "field_success": 1.0,
+          "exact_all_fields": 1.0,
+          "per_field_success": {
+            "vendor": 1.0,
+            "invoice_no": 1.0,
+            "date": 1.0,
+            "total_amount": 1.0,
+            "email": 1.0
+          }
+        },
+        "cascade": {
+          "n": 400,
+          "field_success": 1.0,
+          "exact_all_fields": 1.0,
+          "per_field_success": {
+            "vendor": 1.0,
+            "invoice_no": 1.0,
+            "date": 1.0,
+            "total_amount": 1.0,
+            "email": 1.0
+          }
+        },
+        "n": 400
+      },
+      "mixed": {
+        "tier0": {
+          "n": 400,
+          "field_success": 0.9295,
+          "exact_all_fields": 0.7675,
+          "per_field_success": {
+            "vendor": 1.0,
+            "invoice_no": 0.9275,
+            "date": 0.9,
+            "total_amount": 0.9125,
+            "email": 0.9075
+          }
+        },
+        "tier0_rule": {
+          "n": 400,
+          "field_success": 0.982,
+          "exact_all_fields": 0.915,
+          "per_field_success": {
+            "vendor": 1.0,
+            "invoice_no": 1.0,
+            "date": 0.96,
+            "total_amount": 1.0,
+            "email": 0.95
+          }
+        },
+        "cascade": {
+          "n": 400,
+          "field_success": 0.982,
+          "exact_all_fields": 0.915,
+          "per_field_success": {
+            "vendor": 1.0,
+            "invoice_no": 1.0,
+            "date": 0.96,
+            "total_amount": 1.0,
+            "email": 0.95
+          }
+        },
+        "n": 400
+      },
+      "ood_split": {
+        "tier0": {
+          "n": 400,
+          "field_success": 0.9305,
+          "exact_all_fields": 0.68,
+          "per_field_success": {
+            "vendor": 0.9125,
+            "invoice_no": 0.92,
+            "date": 0.9425,
+            "total_amount": 0.94,
+            "email": 0.9375
+          }
+        },
+        "tier0_rule": {
+          "n": 400,
+          "field_success": 0.9305,
+          "exact_all_fields": 0.68,
+          "per_field_success": {
+            "vendor": 0.9125,
+            "invoice_no": 0.92,
+            "date": 0.9425,
+            "total_amount": 0.94,
+            "email": 0.9375
+          }
+        },
+        "cascade": {
+          "n": 400,
+          "field_success": 0.9305,
+          "exact_all_fields": 0.68,
+          "per_field_success": {
+            "vendor": 0.9125,
+            "invoice_no": 0.92,
+            "date": 0.9425,
+            "total_amount": 0.94,
+            "email": 0.9375
+          }
+        },
+        "n": 400
+      }
+    },
+    "overall": {
+      "tier0": {
+        "n": 2400,
+        "field_success": 0.9309,
+        "exact_all_fields": 0.75,
+        "per_field_success": {
+          "vendor": 0.9854,
+          "invoice_no": 0.93,
+          "date": 0.91,
+          "total_amount": 0.9192,
+          "email": 0.91
+        }
+      },
+      "tier0_rule": {
+        "n": 2400,
+        "field_success": 0.9728,
+        "exact_all_fields": 0.8729,
+        "per_field_success": {
+          "vendor": 0.9854,
+          "invoice_no": 0.9867,
+          "date": 0.9558,
+          "total_amount": 0.99,
+          "email": 0.9463
+        }
+      },
+      "cascade": {
+        "n": 2400,
+        "field_success": 0.9728,
+        "exact_all_fields": 0.8729,
+        "per_field_success": {
+          "vendor": 0.9854,
+          "invoice_no": 0.9867,
+          "date": 0.9558,
+          "total_amount": 0.99,
+          "email": 0.9463
+        }
+      },
+      "n": 2400
+    },
+    "latency_tokens": {
+      "cascade": {
+        "e2e_latency": {
+          "n": 2400,
+          "mean_ms": 20.26,
+          "p50_ms": 5.67,
+          "p95_ms": 12.39,
+          "min_ms": 4.7,
+          "max_ms": 870.93
+        },
+        "engine_latency": {
+          "n": 2400,
+          "mean_ms": 6.09,
+          "p50_ms": 5.59,
+          "p95_ms": 8.91,
+          "min_ms": 4.68,
+          "max_ms": 21.79
+        },
+        "engine_reported_latency": {
+          "n": 2400,
+          "mean_ms": 5.68,
+          "p50_ms": 5.25,
+          "p95_ms": 7.92,
+          "min_ms": 4.57,
+          "max_ms": 21.61
+        },
+        "e2e_latency_with_live_call": {
+          "n": 83,
+          "mean_ms": 414.5,
+          "p50_ms": 378.81,
+          "p95_ms": 725.67,
+          "min_ms": 222.97,
+          "max_ms": 870.93
+        },
+        "docs_zero_llm_calls": 2317,
+        "docs_zero_llm_rate": 0.9654,
+        "docs_with_live_call": 83,
+        "live_api_calls_total": 83,
+        "live_success_calls_total": 0,
+        "live_errors_total": 83,
+        "mean_tokens_total": 4.36,
+        "mean_prompt_tokens": 4.19,
+        "mean_completion_tokens": 0.17,
+        "total_cost_cny": 0.023428,
+        "mean_cost_cny": 9.76e-06,
+        "est_cost_cny_per_10k": 0.0976
+      }
+    }
+  }
+}

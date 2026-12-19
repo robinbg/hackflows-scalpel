@@ -137,3 +137,23 @@
 4. **OOD split 的边界**：使用训练中未出现的 boilerplate 串和包装形式，但其中的词仍可能出现在随机增强噪声中；这是泛化测试，不是封闭词表测试。
 5. **训练轮次留档**：仓库保留三轮的 `metrics.json` / `report.md` / `chart.svg`；第 2 轮与第 3 轮的增强实现差异未在 `metrics.json` 中记录，仓库只包含最终版训练脚本。
 6. **参数与文件大小**：`weights/scalpel_v2.pt` 为 352,885 字节（含元数据）；`scalpel/scalpel_v2.npz` 为 325,279 字节（= 317.66 KiB ≈ 318 KiB）；21 个张量逐元素一致。
+
+## 7. 外部基线对比（2026-12-20 补测）
+
+完整方法、实现细节、6 × 400 全套件表、校准、同节点延迟、失败分类与复现命令见 **[EXTERNAL_BASELINES.md](EXTERNAL_BASELINES.md)**；原始数据在 [`results/external/`](results/external/)，汇总在 [`results/external/external_summary.csv`](results/external/external_summary.csv)。
+
+同一批 200 篇（100 `mixed` + 100 `ood_split`，canonical normalized-value 口径）：
+
+| 方法 | mixed field / exact | ood_split field / exact | overall field / exact | 延迟 | Token / 篇 | 成本 / 万篇 |
+| --- | ---: | ---: | ---: | --- | ---: | ---: |
+| 强手工正则 + rule_demo | 0.8960 / 0.6700 | 0.6400 / 0.0000 | 0.7680 / 0.3350 | 0.37 ms（均值） | 0 | ¥0 |
+| BiGRU-BIO 85,883 + rule_demo | 0.9900 / 0.9500 | 0.9580 / 0.8200 | **0.9740 / 0.8850** | PyTorch CPU 31.0 ms（512 字符前向） | 0 | ¥0 |
+| 整篇 Live LLM（deepseek-chat） | 0.9740 / 0.8700 | 0.9500 / 0.7600 | 0.9620 / 0.8150 | 458.31 ms（P50） | 305.21 | ¥8.6759 |
+| Scalpel v2 三层级联 | 0.9900 / 0.9500 | 0.9240 / 0.6600 | 0.9570 / 0.8050 | **6.87 ms（P50）** | **0.64** | **¥0.0142** |
+
+**核心结论（与主结果一起引用）**
+
+- **正则**：`clean` / `null` 1.0000、0.345 ms/doc，但 `split` 整单精确率 0.0075、`ood_split` 整单 0.0000、`mixed` 整单 0.5225（加 rule_demo 0.6700）——模板干净时可以正则，撕裂/脏数据不行。
+- **BiGRU-BIO 是强基线**：完整 400 篇 `mixed` 上 BIO+rule 0.9815/0.9125 与 Scalpel 级联 0.9820/0.9150 打平；`ood_split` 上 BIO+rule **0.9505/0.7975 高于** Scalpel 的 0.9305/0.6800。Scalpel 的优势是 mixed ECE **0.0010 vs 0.0181**、显式路由/病灶 span 和纯 C/NumPy CPU 部署；**不能宣称架构在抽取准确率上全面击败 BIO**（OOD 上 BIO 的 ECE 0.0435 与选择性风险也更低）。
+- **整篇 Live LLM vs 级联**：accuracy 打平（0.962/0.815 vs 0.957/0.805；mixed 上级联更高，ood 上 LLM 更高），但级联 Token **−99.79%**、成本 **−99.84%**、P50 **66.7×**、P95 **137.2×** 更快；199/200 篇零 LLM 调用。
+- **Tier-2 口径**：合成 dirty 相对日期无 reference date，完整 2,400 篇上 83 次 Tier-2 尝试均未能补出合法值（0 成功）；合成集上的省 token 主要来自 `rule_demo` 与绝大多数文档无需 LLM。Demo 中带 reference date 的 `Net 15` 用例可正常由 Tier-2 解出（137 tok → `2026-04-08`）。

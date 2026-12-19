@@ -12,3 +12,7 @@ scalpel/*.dylib
 scalpel_live.json
 *.log
 out/
+
+work/
+baselines/suites_*.json
+baselines/*job*.json

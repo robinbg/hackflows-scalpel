@@ -29,6 +29,26 @@
 
 ![数值实验对比图](results/comparison.svg)
 
+## 外部基线对比（2026-12-20）
+
+在 **100 篇 `mixed` + 100 篇 `ood_split`** 的同一批样本上补齐了三个必做外部基线（统一 canonical normalized-value 评分；详见 [EXTERNAL_BASELINES.md](EXTERNAL_BASELINES.md)）：
+
+| 方法 | 体积 / 依赖 | overall field / exact | 延迟 | Token / 篇 | 成本 / 万篇 |
+| --- | --- | ---: | --- | ---: | ---: |
+| 强手工正则 + rule_demo | 0 KB / Python | 0.7680 / 0.3350 | 0.37 ms（均值） | 0 | ¥0 |
+| BiGRU-BIO 85,883 + rule_demo | 341 KiB / PyTorch | **0.9740 / 0.8850** | PyTorch CPU 31.0 ms（512 字符前向） | 0 | ¥0 |
+| 整篇 Live LLM（deepseek-chat） | 云端 API | 0.9620 / 0.8150 | 458.31 ms（P50；P95 1454.44 ms） | 305.21 | ¥8.6759 |
+| Scalpel v2 三层级联 | 318 KiB / NumPy+C GRU | 0.9570 / 0.8050 | **6.87 ms（P50；P95 10.60 ms）** | **0.64** | **¥0.0142** |
+
+**诚实结论**
+
+- **正则**在 `clean`/`null` 上 1.0000、0.345 ms/doc，但 `split` 整单精确率 0.0075、`ood_split` 整单 0.0000、`mixed` 整单 0.5225（加规则 0.6700）——“为什么不用正则”的回答是：干净模板可以，撕裂/脏数据不行。
+- **经典 BiGRU-BIO 是强对手，不是稻草人**：同参数（85,883）、同 16,000 篇毒化数据、同 1,800 步训练后，完整 400 篇 `mixed` 上 BIO+rule 0.9815/0.9125 与 Scalpel 级联 0.9820/0.9150 打平；`ood_split` 上 BIO+rule **0.9505/0.7975 反而高于** Scalpel 的 0.9305/0.6800。Scalpel 的相对优势是 mixed ECE **0.0010 vs 0.0181**、显式 `CLEAN/DIRTY_PATCH/NULL` 路由与病灶 span、以及纯 C/NumPy CPU 部署（6.87 ms e2e）；**不能宣称架构在准确率上全面碾压 BIO**。
+- **真实 Live LLM vs 三层级联**：200 篇 overall 准确率几乎打平（LLM 0.962/0.815 vs 级联 0.957/0.805；mixed 上级联更高，ood 上 LLM 更高），但级联 Token **−99.79%**（305.21→0.64/篇）、成本 **¥8.6759→¥0.0142/万篇（−99.84%）**、P50 **66.7×** / P95 **137.2×** 更快；199/200 篇零 LLM 调用，唯一一次 Tier-2 调用因合成文档无 reference date 失败。
+- **Tier-2 口径**：合成 dirty 相对日期没有 reference date，完整 2,400 篇上 83 次 Tier-2 尝试全部失败；省 token 主要来自 `rule_demo` 与绝大多数文档无需 LLM（完整记录与局限见 [EXTERNAL_BASELINES.md](EXTERNAL_BASELINES.md)）。
+
+![外部基线对比图](results/external/external_comparison.svg)
+
 ## 模型结构（86,404 参数）
 
 ```text
@@ -60,20 +80,29 @@
 .
 ├─ app.py                          # 独立 FastAPI 服务：/scalpel + /api/scalpel/*
 ├─ requirements.txt
+├─ EXTERNAL_BASELINES.md           # 外部基线对比：强正则 / BiGRU-BIO / 真实 Live LLM vs 三层级联
 ├─ training/
 │  ├─ scalpel_v2_train.py          # 数据生成 + 模型 + 训练 + 评测 + 报告/图表（单文件可复现）
 │  └─ export_npz.py                # PyTorch checkpoint → NumPy .npz
 ├─ scalpel/
 │  ├─ scalpel_engine.py            # 纯 NumPy 推理（+ 可选 C GRU 加速）
 │  ├─ scalpel_fast.c               # C 版 GRU 前向；build_fast.sh 编译为 scalpel_fast.so
+│  ├─ rules.py                     # 纯标准库 Tier-1 rule_demo（OCR 数字/算式/混淆邮箱修复）
 │  ├─ scalpel_backend.py           # FastAPI 路由：SSE 演示 / 同步抽取 / 批量基准 / Live 级联
 │  ├─ scalpel_v2.npz               # 86K 推理权重（325,279 字节）
 │  └─ static/scalpel-demo.html     # 单文件中文 X-Ray 前端（7 个可切换测试用例）
-├─ weights/                        # PyTorch 权重：scalpel_v2.pt / v1_warmup.pt
+├─ baselines/
+│  ├─ eval_common.py               # 确定性测试集生成 + canonical 评分器
+│  ├─ regex_baseline.py            # 强手工正则（+ rule_demo 变体）
+│  ├─ bigru_bio_train.py           # 85,883 参数 BiGRU-BIO 训练/评测 + 同节点延迟对比
+│  ├─ evaluate_cascade_live.py     # 容器内真实 Live LLM 整篇 vs Scalpel 三级级联
+│  └─ build_external_report.py     # 汇总 external_summary.{json,csv} + 对比 SVG
+├─ weights/                        # PyTorch 权重：scalpel_v2.pt / v1_warmup.pt / bigru_bio_86k.pt
 ├─ results/
 │  ├─ runs/01_v2_no_aug/           # 第 1 轮：无噪声增强
 │  ├─ runs/02_v2_aug/              # 第 2 轮：首次噪声增强
 │  ├─ runs/03_v2_aug2_final/       # 第 3 轮：最终版（= 线上模型），含 predictions_mixed.json
+│  ├─ external/                    # 外部基线原始结果、external_summary.{json,csv}、external_comparison.svg
 │  ├─ summary.csv                  # 脚本从 metrics.json 汇总的对比表
 │  └─ comparison.svg               # 消融 + 多轮 OOD 对比图
 ├─ docs/
@@ -81,7 +110,7 @@
 │  └─ screenshot-live-desktop.png
 ├─ scripts/build_results.py        # 由 results/runs/*/metrics.json 重建 summary.csv + comparison.svg
 ├─ examples/quickstart.py          # 5 行代码调用 NumPy 引擎
-└─ tests/                          # 14 个 unittest（引擎 7 用例 + API）
+└─ tests/                          # 17 个 unittest（引擎 8 + API 6 + rules 3）
 ```
 
 ## 快速开始
@@ -177,6 +206,7 @@ python scripts/build_results.py
 - **OOD 仍过度自信**：最终版在未见撕裂噪声上字段成功率 0.9305、整单精确率 0.6800，但平均置信度 0.9989、ECE 0.0684。后续可继续加噪声多样性或做 OOD 温度缩放。
 - **OOD 不是封闭词表测试**：OOD 使用训练中未出现的 boilerplate 串和包装形式，但其中的词仍可能出现在随机增强噪声里。
 - **v1 的结构性上限**：v1 没有 NULL 头、不能镂空，split/dirty/null 失败是预期行为；它只作为热启动基线和消融对照。
+- **外部基线结论（2026-12-20）**：强 BiGRU-BIO 在 mixed 上与 Scalpel 打平、在 OOD split 上更好；Scalpel 的优势主要是 mixed ECE、显式路由/病灶 span 与纯 C/NumPy CPU 运行。详见 [EXTERNAL_BASELINES.md](EXTERNAL_BASELINES.md)。
 - **延迟口径不同**：`RESULTS.md` 的毫秒/吞吐是训练节点上 PyTorch 前向的实测；Demo 的 6–8 ms 是部署容器里 NumPy + C GRU 的端到端 pass-1，两者不要混用。
 
 ## License

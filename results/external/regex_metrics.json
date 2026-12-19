@@ -1,0 +1,174 @@
+{
+  "regex_strong": {
+    "method": "regex_strong",
+    "suites": {
+      "clean": {
+        "n": 400,
+        "field_success": 1.0,
+        "exact_all_fields": 1.0,
+        "per_field_success": {
+          "vendor": 1.0,
+          "invoice_no": 1.0,
+          "date": 1.0,
+          "total_amount": 1.0,
+          "email": 1.0
+        }
+      },
+      "split": {
+        "n": 400,
+        "field_success": 0.6745,
+        "exact_all_fields": 0.0075,
+        "per_field_success": {
+          "vendor": 0.68,
+          "invoice_no": 0.685,
+          "date": 0.6475,
+          "total_amount": 0.7125,
+          "email": 0.6475
+        }
+      },
+      "dirty": {
+        "n": 400,
+        "field_success": 0.7255,
+        "exact_all_fields": 0.0525,
+        "per_field_success": {
+          "vendor": 1.0,
+          "invoice_no": 0.7325,
+          "date": 0.6175,
+          "total_amount": 0.6625,
+          "email": 0.615
+        }
+      },
+      "null": {
+        "n": 400,
+        "field_success": 1.0,
+        "exact_all_fields": 1.0,
+        "per_field_success": {
+          "vendor": 1.0,
+          "invoice_no": 1.0,
+          "date": 1.0,
+          "total_amount": 1.0,
+          "email": 1.0
+        }
+      },
+      "mixed": {
+        "n": 400,
+        "field_success": 0.846,
+        "exact_all_fields": 0.5225,
+        "per_field_success": {
+          "vendor": 0.92,
+          "invoice_no": 0.83,
+          "date": 0.82,
+          "total_amount": 0.835,
+          "email": 0.825
+        }
+      },
+      "ood_split": {
+        "n": 400,
+        "field_success": 0.658,
+        "exact_all_fields": 0.0,
+        "per_field_success": {
+          "vendor": 0.625,
+          "invoice_no": 0.7025,
+          "date": 0.6325,
+          "total_amount": 0.67,
+          "email": 0.66
+        }
+      }
+    },
+    "latency_ms": {
+      "clean": 0.3153,
+      "split": 0.3369,
+      "dirty": 0.3764,
+      "null": 0.3707,
+      "mixed": 0.3687,
+      "ood_split": 0.3012
+    },
+    "mean_latency_ms_per_doc": 0.3449
+  },
+  "regex_rule": {
+    "method": "regex_rule",
+    "suites": {
+      "clean": {
+        "n": 400,
+        "field_success": 1.0,
+        "exact_all_fields": 1.0,
+        "per_field_success": {
+          "vendor": 1.0,
+          "invoice_no": 1.0,
+          "date": 1.0,
+          "total_amount": 1.0,
+          "email": 1.0
+        }
+      },
+      "split": {
+        "n": 400,
+        "field_success": 0.673,
+        "exact_all_fields": 0.0025,
+        "per_field_success": {
+          "vendor": 0.68,
+          "invoice_no": 0.685,
+          "date": 0.6475,
+          "total_amount": 0.705,
+          "email": 0.6475
+        }
+      },
+      "dirty": {
+        "n": 400,
+        "field_success": 0.9245,
+        "exact_all_fields": 0.6425,
+        "per_field_success": {
+          "vendor": 1.0,
+          "invoice_no": 1.0,
+          "date": 0.8325,
+          "total_amount": 1.0,
+          "email": 0.79
+        }
+      },
+      "null": {
+        "n": 400,
+        "field_success": 1.0,
+        "exact_all_fields": 1.0,
+        "per_field_success": {
+          "vendor": 1.0,
+          "invoice_no": 1.0,
+          "date": 1.0,
+          "total_amount": 1.0,
+          "email": 1.0
+        }
+      },
+      "mixed": {
+        "n": 400,
+        "field_success": 0.8985,
+        "exact_all_fields": 0.67,
+        "per_field_success": {
+          "vendor": 0.92,
+          "invoice_no": 0.9025,
+          "date": 0.88,
+          "total_amount": 0.9225,
+          "email": 0.8675
+        }
+      },
+      "ood_split": {
+        "n": 400,
+        "field_success": 0.6575,
+        "exact_all_fields": 0.0,
+        "per_field_success": {
+          "vendor": 0.625,
+          "invoice_no": 0.7025,
+          "date": 0.6325,
+          "total_amount": 0.6675,
+          "email": 0.66
+        }
+      }
+    },
+    "latency_ms": {
+      "clean": 0.3462,
+      "split": 0.2341,
+      "dirty": 0.3477,
+      "null": 0.3142,
+      "mixed": 0.5182,
+      "ood_split": 0.4426
+    },
+    "mean_latency_ms_per_doc": 0.3672
+  }
+}
