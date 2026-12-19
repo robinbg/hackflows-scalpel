@@ -1,8 +1,9 @@
 """Standalone FastAPI server for the Scalpel v2 X-Ray demo.
 
 Usage:
-    python app.py                      # http://127.0.0.1:8787/scalpel
+    python app.py                      # http://127.0.0.1:8787/scalpel (HOST/PORT overridable)
     PORT=9000 python app.py
+In containers (Zeabur etc.) the Dockerfile binds 0.0.0.0:$PORT via uvicorn.
 """
 from __future__ import annotations
 
@@ -23,5 +24,10 @@ def root():
     return RedirectResponse("/scalpel")
 
 
+@app.get("/healthz")
+def healthz():
+    return {"ok": True}
+
+
 if __name__ == "__main__":
-    uvicorn.run(app, host=os.getenv("HOST", "127.0.0.1"), port=int(os.getenv("PORT", "8787")))
+    uvicorn.run(app, host=os.getenv("HOST", "0.0.0.0"), port=int(os.getenv("PORT", "8787")))

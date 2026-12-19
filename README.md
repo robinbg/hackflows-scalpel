@@ -4,6 +4,15 @@
 
 > 所有训练与评测数据均为**合成 ASCII 英文发票**；这是架构与训练链路验证，不代表真实发票/真实 OCR 的生产准确率。
 
+## 在线 Demo（Zeabur 临时部署）
+
+- 入口：**https://scalpel-v2.zeabur.app/scalpel**
+- 健康检查：https://scalpel-v2.zeabur.app/api/scalpel/health
+- 部署：Zeabur 项目 `hackflows-scalpel` / 服务 `scalpel-v2`（Hetzner Nuremberg 区域），由仓库根目录 [`Dockerfile`](Dockerfile) 构建：`python:3.11-slim` + [`requirements-demo.txt`](requirements-demo.txt) + 编译 C GRU，无 PyTorch / GPU 依赖。
+- Live 级联：通过 Zeabur 服务环境变量 `SCALPEL_LIVE_BASE_URL` / `SCALPEL_LIVE_API_KEY` / `SCALPEL_LIVE_MODEL` 启用（密钥只保存在服务环境变量，不入库）。
+- Zeabur 实测：`engine=numpy+c-gru`，启动 bench 约 6.6 ms；70 篇混合批量 7.42 ms/篇（134.8 篇/秒）；`Net 15 from receipt` Live 补丁 137 tok → `2026-04-08`。
+- 临时部署可能随时下线；本地运行方式见下文「快速开始」。
+
 ![Scalpel v2 中文 X-Ray Demo 截图](docs/screenshot-live-desktop.png)
 
 ## 结果速览（合成数据，每套 400 篇）

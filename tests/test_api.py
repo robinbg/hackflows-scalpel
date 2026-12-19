@@ -22,6 +22,7 @@ class ScalpelApiTest(unittest.TestCase):
         cls.boot = boot
 
     def test_health_and_bootstrap(self):
+        self.assertEqual(self.client.get("/healthz").json(), {"ok": True})
         health = self.client.get("/api/scalpel/health").json()
         self.assertTrue(health["ok"])
         self.assertEqual(health["params"], 86404)

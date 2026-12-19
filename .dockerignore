@@ -1,0 +1,17 @@
+.git
+.gitignore
+work
+weights
+results
+training
+docs
+baselines
+tests
+examples
+scripts
+**/__pycache__
+*.pyc
+*.pyo
+*.pt
+*.png
+*.log
