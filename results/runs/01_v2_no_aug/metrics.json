@@ -1,0 +1,1268 @@
+{
+  "config": {
+    "out": "/root/hfpool-agent/jobs/job_bbfbfe36c11cd29a/outputs",
+    "train_size": 16000,
+    "eval_size": 400,
+    "warmup_train_size": 6000,
+    "warmup_steps": 500,
+    "warmup_eval_every": 100,
+    "warmup_lr": 0.002,
+    "steps": 1800,
+    "batch": 48,
+    "lr": 0.0015,
+    "base_lr_scale": 0.7,
+    "eval_every": 200,
+    "eval_batch": 128,
+    "keep_weight": 1.0,
+    "route_weight": 1.0,
+    "cal_weight": 0.5,
+    "keep_pos_weight": 0.4,
+    "route_dirty_weight": 2.5,
+    "route_null_weight": 2.5,
+    "seed": 1,
+    "skip_latency": false
+  },
+  "device": "NVIDIA RTX PRO 6000 Blackwell Server Edition",
+  "param_count_v1": 72576,
+  "param_count_v2": 86404,
+  "warmup": {
+    "best_field_success": 1.0,
+    "history": [
+      {
+        "step": 1,
+        "loss": 11.6012,
+        "n": 400,
+        "field_success": 0.0,
+        "exact_all_fields": 0.0,
+        "per_kind_success": {
+          "clean": 0.0
+        }
+      },
+      {
+        "step": 100,
+        "loss": 0.0488,
+        "n": 400,
+        "field_success": 1.0,
+        "exact_all_fields": 1.0,
+        "per_kind_success": {
+          "clean": 1.0
+        }
+      },
+      {
+        "step": 200,
+        "loss": 0.0015,
+        "n": 400,
+        "field_success": 1.0,
+        "exact_all_fields": 1.0,
+        "per_kind_success": {
+          "clean": 1.0
+        }
+      },
+      {
+        "step": 300,
+        "loss": 0.001,
+        "n": 400,
+        "field_success": 1.0,
+        "exact_all_fields": 1.0,
+        "per_kind_success": {
+          "clean": 1.0
+        }
+      },
+      {
+        "step": 400,
+        "loss": 0.0008,
+        "n": 400,
+        "field_success": 1.0,
+        "exact_all_fields": 1.0,
+        "per_kind_success": {
+          "clean": 1.0
+        }
+      },
+      {
+        "step": 500,
+        "loss": 0.0007,
+        "n": 400,
+        "field_success": 1.0,
+        "exact_all_fields": 1.0,
+        "per_kind_success": {
+          "clean": 1.0
+        }
+      }
+    ]
+  },
+  "v1_warmup_eval": {
+    "clean": {
+      "n": 400,
+      "field_success": 1.0,
+      "exact_all_fields": 1.0,
+      "per_kind_success": {
+        "clean": 1.0
+      }
+    },
+    "split": {
+      "n": 400,
+      "field_success": 0.6725,
+      "exact_all_fields": 0.0,
+      "per_kind_success": {
+        "clean": 1.0,
+        "split": 0.0
+      }
+    },
+    "dirty": {
+      "n": 400,
+      "field_success": 0.6995,
+      "exact_all_fields": 0.0075,
+      "per_kind_success": {
+        "clean": 0.9993,
+        "dirty": 0.0164
+      }
+    },
+    "null": {
+      "n": 400,
+      "field_success": 0.6975,
+      "exact_all_fields": 0.0,
+      "per_kind_success": {
+        "clean": 1.0,
+        "null": 0.0
+      }
+    },
+    "mixed": {
+      "n": 400,
+      "field_success": 0.801,
+      "exact_all_fields": 0.365,
+      "per_kind_success": {
+        "clean": 0.9994,
+        "null": 0.0,
+        "dirty": 0.0309,
+        "split": 0.0
+      }
+    },
+    "ood_split": {
+      "n": 400,
+      "field_success": 0.665,
+      "exact_all_fields": 0.0,
+      "per_kind_success": {
+        "clean": 1.0,
+        "split": 0.0
+      }
+    }
+  },
+  "warmon_keys_loaded": [
+    "emb.weight",
+    "gru.weight_ih_l0",
+    "gru.weight_hh_l0",
+    "gru.bias_ih_l0",
+    "gru.bias_hh_l0",
+    "gru.weight_ih_l0_reverse",
+    "gru.weight_hh_l0_reverse",
+    "gru.bias_ih_l0_reverse",
+    "gru.bias_hh_l0_reverse",
+    "proj.0.weight",
+    "proj.0.bias",
+    "proj.2.weight",
+    "proj.2.bias",
+    "q_start",
+    "q_end"
+  ],
+  "v2_history": [
+    {
+      "step": 1,
+      "loss": 2.2577,
+      "start": 0.2629,
+      "end": 0.2233,
+      "keep": 0.3078,
+      "route": 1.3861,
+      "brier": 0.1551,
+      "val_field_success": 0.171,
+      "val_route_acc": 0.8715,
+      "val_ece": 0.0759
+    },
+    {
+      "step": 200,
+      "loss": 0.2299,
+      "start": 0.0046,
+      "end": 0.0137,
+      "keep": 0.0328,
+      "route": 0.1396,
+      "brier": 0.0784,
+      "val_field_success": 0.908,
+      "val_route_acc": 0.9495,
+      "val_ece": 0.0105
+    },
+    {
+      "step": 400,
+      "loss": 0.0032,
+      "start": 0.0004,
+      "end": 0.0005,
+      "keep": 0.0009,
+      "route": 0.0014,
+      "brier": 0.0,
+      "val_field_success": 0.996,
+      "val_route_acc": 1.0,
+      "val_ece": 0.0031
+    },
+    {
+      "step": 600,
+      "loss": 0.0006,
+      "start": 0.0001,
+      "end": 0.0002,
+      "keep": 0.0003,
+      "route": 0.0,
+      "brier": 0.0,
+      "val_field_success": 1.0,
+      "val_route_acc": 1.0,
+      "val_ece": 0.0007
+    },
+    {
+      "step": 800,
+      "loss": 0.0003,
+      "start": 0.0001,
+      "end": 0.0001,
+      "keep": 0.0002,
+      "route": 0.0,
+      "brier": 0.0,
+      "val_field_success": 1.0,
+      "val_route_acc": 1.0,
+      "val_ece": 0.0005
+    },
+    {
+      "step": 1000,
+      "loss": 0.0003,
+      "start": 0.0,
+      "end": 0.0001,
+      "keep": 0.0001,
+      "route": 0.0,
+      "brier": 0.0,
+      "val_field_success": 1.0,
+      "val_route_acc": 1.0,
+      "val_ece": 0.0004
+    },
+    {
+      "step": 1200,
+      "loss": 0.0002,
+      "start": 0.0,
+      "end": 0.0001,
+      "keep": 0.0001,
+      "route": 0.0,
+      "brier": 0.0,
+      "val_field_success": 1.0,
+      "val_route_acc": 1.0,
+      "val_ece": 0.0003
+    },
+    {
+      "step": 1400,
+      "loss": 0.0002,
+      "start": 0.0,
+      "end": 0.0,
+      "keep": 0.0001,
+      "route": 0.0,
+      "brier": 0.0,
+      "val_field_success": 1.0,
+      "val_route_acc": 1.0,
+      "val_ece": 0.0003
+    },
+    {
+      "step": 1600,
+      "loss": 0.0001,
+      "start": 0.0,
+      "end": 0.0,
+      "keep": 0.0001,
+      "route": 0.0,
+      "brier": 0.0,
+      "val_field_success": 1.0,
+      "val_route_acc": 1.0,
+      "val_ece": 0.0004
+    },
+    {
+      "step": 1800,
+      "loss": 0.0001,
+      "start": 0.0,
+      "end": 0.0,
+      "keep": 0.0,
+      "route": 0.0,
+      "brier": 0.0,
+      "val_field_success": 1.0,
+      "val_route_acc": 1.0,
+      "val_ece": 0.0003
+    }
+  ],
+  "v2_full_eval": {
+    "clean": {
+      "n": 400,
+      "carve": true,
+      "field_success": 1.0,
+      "exact_all_fields": 1.0,
+      "route_accuracy": 1.0,
+      "route_confusion_rows_gt_cols_pred": [
+        [
+          2000,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "per_kind": {
+        "clean": {
+          "n": 2000,
+          "success": 1.0,
+          "route_ok": 1.0,
+          "value_ok": 1.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": null
+        },
+        "split": {
+          "n": 0,
+          "success": 0.0,
+          "route_ok": 0.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": 0.0
+        },
+        "dirty": {
+          "n": 0,
+          "success": 0.0,
+          "route_ok": 0.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": 0.0,
+          "fragmented": null
+        },
+        "null": {
+          "n": 0,
+          "success": 0.0,
+          "route_ok": 0.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": null
+        }
+      },
+      "calibration_ece": 0.0003,
+      "brier": 0.0,
+      "mean_confidence": 0.9997,
+      "high_conf_90": {
+        "coverage": 1.0,
+        "success": 1.0
+      },
+      "selective_80": {
+        "coverage": 0.8,
+        "risk": 0.0
+      },
+      "selective_90": {
+        "coverage": 0.9,
+        "risk": 0.0
+      }
+    },
+    "split": {
+      "n": 400,
+      "carve": true,
+      "field_success": 1.0,
+      "exact_all_fields": 1.0,
+      "route_accuracy": 1.0,
+      "route_confusion_rows_gt_cols_pred": [
+        [
+          2000,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "per_kind": {
+        "clean": {
+          "n": 1345,
+          "success": 1.0,
+          "route_ok": 1.0,
+          "value_ok": 1.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": null
+        },
+        "split": {
+          "n": 655,
+          "success": 1.0,
+          "route_ok": 1.0,
+          "value_ok": 1.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": 1.0
+        },
+        "dirty": {
+          "n": 0,
+          "success": 0.0,
+          "route_ok": 0.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": 0.0,
+          "fragmented": null
+        },
+        "null": {
+          "n": 0,
+          "success": 0.0,
+          "route_ok": 0.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": null
+        }
+      },
+      "calibration_ece": 0.0003,
+      "brier": 0.0,
+      "mean_confidence": 0.9997,
+      "high_conf_90": {
+        "coverage": 1.0,
+        "success": 1.0
+      },
+      "selective_80": {
+        "coverage": 0.8,
+        "risk": 0.0
+      },
+      "selective_90": {
+        "coverage": 0.9,
+        "risk": 0.0
+      }
+    },
+    "dirty": {
+      "n": 400,
+      "carve": true,
+      "field_success": 1.0,
+      "exact_all_fields": 1.0,
+      "route_accuracy": 1.0,
+      "route_confusion_rows_gt_cols_pred": [
+        [
+          1390,
+          0,
+          0
+        ],
+        [
+          0,
+          610,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "per_kind": {
+        "clean": {
+          "n": 1390,
+          "success": 1.0,
+          "route_ok": 1.0,
+          "value_ok": 1.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": null
+        },
+        "split": {
+          "n": 0,
+          "success": 0.0,
+          "route_ok": 0.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": 0.0
+        },
+        "dirty": {
+          "n": 610,
+          "success": 1.0,
+          "route_ok": 1.0,
+          "value_ok": 1.0,
+          "loc_ok": 1.0,
+          "iou_mean": 1.0,
+          "fragmented": null
+        },
+        "null": {
+          "n": 0,
+          "success": 0.0,
+          "route_ok": 0.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": null
+        }
+      },
+      "calibration_ece": 0.0003,
+      "brier": 0.0,
+      "mean_confidence": 0.9997,
+      "high_conf_90": {
+        "coverage": 1.0,
+        "success": 1.0
+      },
+      "selective_80": {
+        "coverage": 0.8,
+        "risk": 0.0
+      },
+      "selective_90": {
+        "coverage": 0.9,
+        "risk": 0.0
+      }
+    },
+    "null": {
+      "n": 400,
+      "carve": true,
+      "field_success": 1.0,
+      "exact_all_fields": 1.0,
+      "route_accuracy": 1.0,
+      "route_confusion_rows_gt_cols_pred": [
+        [
+          1395,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          605
+        ]
+      ],
+      "per_kind": {
+        "clean": {
+          "n": 1395,
+          "success": 1.0,
+          "route_ok": 1.0,
+          "value_ok": 1.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": null
+        },
+        "split": {
+          "n": 0,
+          "success": 0.0,
+          "route_ok": 0.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": 0.0
+        },
+        "dirty": {
+          "n": 0,
+          "success": 0.0,
+          "route_ok": 0.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": 0.0,
+          "fragmented": null
+        },
+        "null": {
+          "n": 605,
+          "success": 1.0,
+          "route_ok": 1.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": null
+        }
+      },
+      "calibration_ece": 0.0005,
+      "brier": 0.0,
+      "mean_confidence": 0.9995,
+      "high_conf_90": {
+        "coverage": 1.0,
+        "success": 1.0
+      },
+      "selective_80": {
+        "coverage": 0.8,
+        "risk": 0.0
+      },
+      "selective_90": {
+        "coverage": 0.9,
+        "risk": 0.0
+      }
+    },
+    "mixed": {
+      "n": 400,
+      "carve": true,
+      "field_success": 1.0,
+      "exact_all_fields": 1.0,
+      "route_accuracy": 1.0,
+      "route_confusion_rows_gt_cols_pred": [
+        [
+          1765,
+          0,
+          0
+        ],
+        [
+          0,
+          162,
+          0
+        ],
+        [
+          0,
+          0,
+          73
+        ]
+      ],
+      "per_kind": {
+        "clean": {
+          "n": 1598,
+          "success": 1.0,
+          "route_ok": 1.0,
+          "value_ok": 1.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": null
+        },
+        "split": {
+          "n": 167,
+          "success": 1.0,
+          "route_ok": 1.0,
+          "value_ok": 1.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": 1.0
+        },
+        "dirty": {
+          "n": 162,
+          "success": 1.0,
+          "route_ok": 1.0,
+          "value_ok": 1.0,
+          "loc_ok": 1.0,
+          "iou_mean": 1.0,
+          "fragmented": null
+        },
+        "null": {
+          "n": 73,
+          "success": 1.0,
+          "route_ok": 1.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": null
+        }
+      },
+      "calibration_ece": 0.0003,
+      "brier": 0.0,
+      "mean_confidence": 0.9997,
+      "high_conf_90": {
+        "coverage": 1.0,
+        "success": 1.0
+      },
+      "selective_80": {
+        "coverage": 0.8,
+        "risk": 0.0
+      },
+      "selective_90": {
+        "coverage": 0.9,
+        "risk": 0.0
+      }
+    },
+    "ood_split": {
+      "n": 400,
+      "carve": true,
+      "field_success": 0.818,
+      "exact_all_fields": 0.2775,
+      "route_accuracy": 1.0,
+      "route_confusion_rows_gt_cols_pred": [
+        [
+          2000,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "per_kind": {
+        "clean": {
+          "n": 1330,
+          "success": 1.0,
+          "route_ok": 1.0,
+          "value_ok": 1.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": null
+        },
+        "split": {
+          "n": 670,
+          "success": 0.4567,
+          "route_ok": 1.0,
+          "value_ok": 0.4567,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": 0.9672
+        },
+        "dirty": {
+          "n": 0,
+          "success": 0.0,
+          "route_ok": 0.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": 0.0,
+          "fragmented": null
+        },
+        "null": {
+          "n": 0,
+          "success": 0.0,
+          "route_ok": 0.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": null
+        }
+      },
+      "calibration_ece": 0.1817,
+      "brier": 0.1819,
+      "mean_confidence": 0.9997,
+      "high_conf_90": {
+        "coverage": 1.0,
+        "success": 0.818
+      },
+      "selective_80": {
+        "coverage": 0.8,
+        "risk": 0.1406
+      },
+      "selective_90": {
+        "coverage": 0.9,
+        "risk": 0.155
+      }
+    }
+  },
+  "v2_no_carve_eval": {
+    "clean": {
+      "n": 400,
+      "carve": false,
+      "field_success": 1.0,
+      "exact_all_fields": 1.0,
+      "route_accuracy": 1.0,
+      "route_confusion_rows_gt_cols_pred": [
+        [
+          2000,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "per_kind": {
+        "clean": {
+          "n": 2000,
+          "success": 1.0,
+          "route_ok": 1.0,
+          "value_ok": 1.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": null
+        },
+        "split": {
+          "n": 0,
+          "success": 0.0,
+          "route_ok": 0.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": 0.0
+        },
+        "dirty": {
+          "n": 0,
+          "success": 0.0,
+          "route_ok": 0.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": 0.0,
+          "fragmented": null
+        },
+        "null": {
+          "n": 0,
+          "success": 0.0,
+          "route_ok": 0.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": null
+        }
+      },
+      "calibration_ece": 0.0003,
+      "brier": 0.0,
+      "mean_confidence": 0.9997,
+      "high_conf_90": {
+        "coverage": 1.0,
+        "success": 1.0
+      },
+      "selective_80": {
+        "coverage": 0.8,
+        "risk": 0.0
+      },
+      "selective_90": {
+        "coverage": 0.9,
+        "risk": 0.0
+      }
+    },
+    "split": {
+      "n": 400,
+      "carve": false,
+      "field_success": 0.6725,
+      "exact_all_fields": 0.0,
+      "route_accuracy": 1.0,
+      "route_confusion_rows_gt_cols_pred": [
+        [
+          2000,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "per_kind": {
+        "clean": {
+          "n": 1345,
+          "success": 1.0,
+          "route_ok": 1.0,
+          "value_ok": 1.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": null
+        },
+        "split": {
+          "n": 655,
+          "success": 0.0,
+          "route_ok": 1.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": 0.0
+        },
+        "dirty": {
+          "n": 0,
+          "success": 0.0,
+          "route_ok": 0.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": 0.0,
+          "fragmented": null
+        },
+        "null": {
+          "n": 0,
+          "success": 0.0,
+          "route_ok": 0.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": null
+        }
+      },
+      "calibration_ece": 0.3272,
+      "brier": 0.3273,
+      "mean_confidence": 0.9997,
+      "high_conf_90": {
+        "coverage": 1.0,
+        "success": 0.6725
+      },
+      "selective_80": {
+        "coverage": 0.8,
+        "risk": 0.3281
+      },
+      "selective_90": {
+        "coverage": 0.9,
+        "risk": 0.325
+      }
+    },
+    "dirty": {
+      "n": 400,
+      "carve": false,
+      "field_success": 1.0,
+      "exact_all_fields": 1.0,
+      "route_accuracy": 1.0,
+      "route_confusion_rows_gt_cols_pred": [
+        [
+          1390,
+          0,
+          0
+        ],
+        [
+          0,
+          610,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "per_kind": {
+        "clean": {
+          "n": 1390,
+          "success": 1.0,
+          "route_ok": 1.0,
+          "value_ok": 1.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": null
+        },
+        "split": {
+          "n": 0,
+          "success": 0.0,
+          "route_ok": 0.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": 0.0
+        },
+        "dirty": {
+          "n": 610,
+          "success": 1.0,
+          "route_ok": 1.0,
+          "value_ok": 1.0,
+          "loc_ok": 1.0,
+          "iou_mean": 1.0,
+          "fragmented": null
+        },
+        "null": {
+          "n": 0,
+          "success": 0.0,
+          "route_ok": 0.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": null
+        }
+      },
+      "calibration_ece": 0.0003,
+      "brier": 0.0,
+      "mean_confidence": 0.9997,
+      "high_conf_90": {
+        "coverage": 1.0,
+        "success": 1.0
+      },
+      "selective_80": {
+        "coverage": 0.8,
+        "risk": 0.0
+      },
+      "selective_90": {
+        "coverage": 0.9,
+        "risk": 0.0
+      }
+    },
+    "null": {
+      "n": 400,
+      "carve": false,
+      "field_success": 1.0,
+      "exact_all_fields": 1.0,
+      "route_accuracy": 1.0,
+      "route_confusion_rows_gt_cols_pred": [
+        [
+          1395,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          605
+        ]
+      ],
+      "per_kind": {
+        "clean": {
+          "n": 1395,
+          "success": 1.0,
+          "route_ok": 1.0,
+          "value_ok": 1.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": null
+        },
+        "split": {
+          "n": 0,
+          "success": 0.0,
+          "route_ok": 0.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": 0.0
+        },
+        "dirty": {
+          "n": 0,
+          "success": 0.0,
+          "route_ok": 0.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": 0.0,
+          "fragmented": null
+        },
+        "null": {
+          "n": 605,
+          "success": 1.0,
+          "route_ok": 1.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": null
+        }
+      },
+      "calibration_ece": 0.0005,
+      "brier": 0.0,
+      "mean_confidence": 0.9995,
+      "high_conf_90": {
+        "coverage": 1.0,
+        "success": 1.0
+      },
+      "selective_80": {
+        "coverage": 0.8,
+        "risk": 0.0
+      },
+      "selective_90": {
+        "coverage": 0.9,
+        "risk": 0.0
+      }
+    },
+    "mixed": {
+      "n": 400,
+      "carve": false,
+      "field_success": 0.9165,
+      "exact_all_fields": 0.755,
+      "route_accuracy": 1.0,
+      "route_confusion_rows_gt_cols_pred": [
+        [
+          1765,
+          0,
+          0
+        ],
+        [
+          0,
+          162,
+          0
+        ],
+        [
+          0,
+          0,
+          73
+        ]
+      ],
+      "per_kind": {
+        "clean": {
+          "n": 1598,
+          "success": 1.0,
+          "route_ok": 1.0,
+          "value_ok": 1.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": null
+        },
+        "split": {
+          "n": 167,
+          "success": 0.0,
+          "route_ok": 1.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": 0.0
+        },
+        "dirty": {
+          "n": 162,
+          "success": 1.0,
+          "route_ok": 1.0,
+          "value_ok": 1.0,
+          "loc_ok": 1.0,
+          "iou_mean": 1.0,
+          "fragmented": null
+        },
+        "null": {
+          "n": 73,
+          "success": 1.0,
+          "route_ok": 1.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": null
+        }
+      },
+      "calibration_ece": 0.0832,
+      "brier": 0.0835,
+      "mean_confidence": 0.9997,
+      "high_conf_90": {
+        "coverage": 1.0,
+        "success": 0.9165
+      },
+      "selective_80": {
+        "coverage": 0.8,
+        "risk": 0.0856
+      },
+      "selective_90": {
+        "coverage": 0.9,
+        "risk": 0.0856
+      }
+    },
+    "ood_split": {
+      "n": 400,
+      "carve": false,
+      "field_success": 0.665,
+      "exact_all_fields": 0.0,
+      "route_accuracy": 1.0,
+      "route_confusion_rows_gt_cols_pred": [
+        [
+          2000,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0
+        ]
+      ],
+      "per_kind": {
+        "clean": {
+          "n": 1330,
+          "success": 1.0,
+          "route_ok": 1.0,
+          "value_ok": 1.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": null
+        },
+        "split": {
+          "n": 670,
+          "success": 0.0,
+          "route_ok": 1.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": 0.0
+        },
+        "dirty": {
+          "n": 0,
+          "success": 0.0,
+          "route_ok": 0.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": 0.0,
+          "fragmented": null
+        },
+        "null": {
+          "n": 0,
+          "success": 0.0,
+          "route_ok": 0.0,
+          "value_ok": 0.0,
+          "loc_ok": 0.0,
+          "iou_mean": null,
+          "fragmented": null
+        }
+      },
+      "calibration_ece": 0.3347,
+      "brier": 0.3348,
+      "mean_confidence": 0.9997,
+      "high_conf_90": {
+        "coverage": 1.0,
+        "success": 0.665
+      },
+      "selective_80": {
+        "coverage": 0.8,
+        "risk": 0.3306
+      },
+      "selective_90": {
+        "coverage": 0.9,
+        "risk": 0.325
+      }
+    }
+  },
+  "latency": {
+    "cuda": [
+      {
+        "input_chars": 128,
+        "forward_ms": 0.6704
+      },
+      {
+        "input_chars": 256,
+        "forward_ms": 0.6967
+      },
+      {
+        "input_chars": 512,
+        "forward_ms": 0.6816
+      },
+      {
+        "input_chars": 1024,
+        "forward_ms": 0.9137
+      }
+    ],
+    "cuda_throughput": {
+      "batch": 64,
+      "length": 512,
+      "batch_ms": 0.776,
+      "docs_per_sec": 82489.4
+    },
+    "cpu": [
+      {
+        "input_chars": 128,
+        "forward_ms": 5.6702
+      },
+      {
+        "input_chars": 256,
+        "forward_ms": 10.9627
+      },
+      {
+        "input_chars": 512,
+        "forward_ms": 20.0508
+      },
+      {
+        "input_chars": 1024,
+        "forward_ms": 35.763
+      }
+    ],
+    "cpu_throughput": {
+      "batch": 32,
+      "length": 512,
+      "batch_ms": 59.812,
+      "docs_per_sec": 535.0
+    }
+  },
+  "total_seconds": 93.98
+}

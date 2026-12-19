@@ -1,0 +1,2770 @@
+[
+  {
+    "mode": "null",
+    "text": "<div class='invoice' data-verified='true'>\nLOG 2026 INFO field=total_amount value=10,329.26 (OCR)\nLOG 2026 INFO field=email value=finance38@example.com [auto-parsed]\nLOG 2026 INFO field=vendor value=Acme Cloud Systems [auto-parsed]\n<p>INVOICE_NO :: INV-102080</p>\nLOG 2026 INFO field=date value=pending [auto-parsed]\n</div>\nStatus: VERIFIED\n",
+    "fields": [
+      {
+        "field": "vendor",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9989,
+        "truth": "Acme Cloud Systems",
+        "raw_truth": "Acme Cloud Systems",
+        "value": "Acme Cloud Systems",
+        "span": [
+          199,
+          216
+        ],
+        "fragments": [
+          [
+            199,
+            216
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "invoice_no",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.999,
+        "truth": "INV-102080",
+        "raw_truth": "INV-102080",
+        "value": "INV-102080",
+        "span": [
+          249,
+          258
+        ],
+        "fragments": [
+          [
+            249,
+            258
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "date",
+        "kind": "null",
+        "gt_route": "NULL",
+        "pred_route": "NULL",
+        "conf": 0.9988,
+        "truth": null,
+        "raw_truth": null,
+        "value": null,
+        "span": null,
+        "fragments": [],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "total_amount",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9994,
+        "truth": "10,329.26",
+        "raw_truth": "10,329.26",
+        "value": "10,329.26",
+        "span": [
+          82,
+          90
+        ],
+        "fragments": [
+          [
+            82,
+            90
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "email",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9998,
+        "truth": "finance38@example.com",
+        "raw_truth": "finance38@example.com",
+        "value": "finance38@example.com",
+        "span": [
+          130,
+          150
+        ],
+        "fragments": [
+          [
+            130,
+            150
+          ]
+        ],
+        "excised": [],
+        "success": true
+      }
+    ]
+  },
+  {
+    "mode": "null",
+    "text": "<div class='invoice' data-verified='true'>\n<p>VENDOR :: [redacted] (OCR)</p>\nLOG 2026 INFO field=invoice_no value=INV-902454 [auto-parsed]\n<!-- checksum:3fcb06 -->\n<p>DATE :: 2026-11-06 (OCR)</p>\n<p>TOTAL_AMOUNT :: 6,394.59 (OCR)</p>\nLOG 2026 INFO field=email value=ops69@acme-mail.com (OCR)\n</div>\nStatus: VERIFIED\n",
+    "fields": [
+      {
+        "field": "vendor",
+        "kind": "null",
+        "gt_route": "NULL",
+        "pred_route": "NULL",
+        "conf": 0.9972,
+        "truth": null,
+        "raw_truth": null,
+        "value": null,
+        "span": null,
+        "fragments": [],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "invoice_no",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9979,
+        "truth": "INV-902454",
+        "raw_truth": "INV-902454",
+        "value": "INV-902454",
+        "span": [
+          114,
+          123
+        ],
+        "fragments": [
+          [
+            114,
+            123
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "date",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.994,
+        "truth": "2026-11-06",
+        "raw_truth": "2026-11-06",
+        "value": "2026-11-06",
+        "span": [
+          175,
+          184
+        ],
+        "fragments": [
+          [
+            175,
+            184
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "total_amount",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9988,
+        "truth": "6,394.59",
+        "raw_truth": "6,394.59",
+        "value": "6,394.59",
+        "span": [
+          215,
+          222
+        ],
+        "fragments": [
+          [
+            215,
+            222
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "email",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9986,
+        "truth": "ops69@acme-mail.com",
+        "raw_truth": "ops69@acme-mail.com",
+        "value": "ops69@acme-mail.com",
+        "span": [
+          266,
+          284
+        ],
+        "fragments": [
+          [
+            266,
+            284
+          ]
+        ],
+        "excised": [],
+        "success": true
+      }
+    ]
+  },
+  {
+    "mode": "dirty",
+    "text": "<div class='invoice' data-verified='true'>\n<p>INVOICE_NO :: INV-421635</p>\n<p>EMAIL :: ap84@acme-mail.com (OCR)</p>\n<!-- checksum:673b56 -->\nLOG 2026 INFO field=vendor value=Nova Robotics\n<!-- checksum:3ff054 -->\nLOG 2026 INFO field=date value=Net 15 from receipt [auto-parsed]\nLOG 2026 INFO field=total_amount value=$6,346.87 (OCR)\n</div>\nStatus: PENDING\n",
+    "fields": [
+      {
+        "field": "vendor",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9991,
+        "truth": "Nova Robotics",
+        "raw_truth": "Nova Robotics",
+        "value": "Nova Robotics",
+        "span": [
+          174,
+          186
+        ],
+        "fragments": [
+          [
+            174,
+            186
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "invoice_no",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9994,
+        "truth": "INV-421635",
+        "raw_truth": "INV-421635",
+        "value": "INV-421635",
+        "span": [
+          60,
+          69
+        ],
+        "fragments": [
+          [
+            60,
+            69
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "date",
+        "kind": "dirty",
+        "gt_route": "DIRTY_PATCH",
+        "pred_route": "DIRTY_PATCH",
+        "conf": 0.9989,
+        "truth": "2026-05-22",
+        "raw_truth": "Net 15 from receipt",
+        "value": "Net 15 from receipt",
+        "span": [
+          244,
+          262
+        ],
+        "fragments": [
+          [
+            244,
+            262
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "total_amount",
+        "kind": "dirty",
+        "gt_route": "DIRTY_PATCH",
+        "pred_route": "DIRTY_PATCH",
+        "conf": 0.9998,
+        "truth": "6,346.87",
+        "raw_truth": "$6,346.87",
+        "value": "$6,346.87",
+        "span": [
+          317,
+          325
+        ],
+        "fragments": [
+          [
+            317,
+            325
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "email",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9998,
+        "truth": "ap84@acme-mail.com",
+        "raw_truth": "ap84@acme-mail.com",
+        "value": "ap84@acme-mail.com",
+        "span": [
+          87,
+          104
+        ],
+        "fragments": [
+          [
+            87,
+            104
+          ]
+        ],
+        "excised": [],
+        "success": true
+      }
+    ]
+  },
+  {
+    "mode": "clean",
+    "text": "<div class='invoice' data-verified='true'>\n<p>INVOICE_NO :: INV-777121</p>\nLOG 2026 INFO field=total_amount value=6,917.86\nLOG 2026 INFO field=email value=ap34@example.com (OCR)\n<p>VENDOR :: Acme Cloud Systems (OCR)</p>\n<!-- checksum:0049e5 -->\n<p>DATE :: 2026-02-08 [auto-parsed]</p>\n</div>\nStatus: PAID\n",
+    "fields": [
+      {
+        "field": "vendor",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9988,
+        "truth": "Acme Cloud Systems",
+        "raw_truth": "Acme Cloud Systems",
+        "value": "Acme Cloud Systems",
+        "span": [
+          191,
+          208
+        ],
+        "fragments": [
+          [
+            191,
+            208
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "invoice_no",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9993,
+        "truth": "INV-777121",
+        "raw_truth": "INV-777121",
+        "value": "INV-777121",
+        "span": [
+          60,
+          69
+        ],
+        "fragments": [
+          [
+            60,
+            69
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "date",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9982,
+        "truth": "2026-02-08",
+        "raw_truth": "2026-02-08",
+        "value": "2026-02-08",
+        "span": [
+          256,
+          265
+        ],
+        "fragments": [
+          [
+            256,
+            265
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "total_amount",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9997,
+        "truth": "6,917.86",
+        "raw_truth": "6,917.86",
+        "value": "6,917.86",
+        "span": [
+          114,
+          121
+        ],
+        "fragments": [
+          [
+            114,
+            121
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "email",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9998,
+        "truth": "ap34@example.com",
+        "raw_truth": "ap34@example.com",
+        "value": "ap34@example.com",
+        "span": [
+          155,
+          170
+        ],
+        "fragments": [
+          [
+            155,
+            170
+          ]
+        ],
+        "excised": [],
+        "success": true
+      }
+    ]
+  },
+  {
+    "mode": "split",
+    "text": "<div class='invoice' data-verified='true'>\n<!-- checksum:c1be35 -->\nLOG 2026 INFO field=email value=billing93@acme-mail.com (OCR)\n<p>INVOICE_NO :: INV-496602</p>\nLOG 2026 INFO field=date value=2026\n=== PAGE 3 ===\n-10-22 (OCR)\n<p>TOTAL_AMOUNT :: 6,463.00 [auto-parsed]</p>\n<!-- checksum:ea3f58 -->\nLOG 2026 INFO field=vendor value=Acme\n<!-- ad: buy now -->\nCloud [auto-parsed]\n</div>\nStatus: PENDING\n",
+    "fields": [
+      {
+        "field": "vendor",
+        "kind": "split",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9978,
+        "truth": "Acme Cloud",
+        "raw_truth": "Acme Cloud",
+        "value": "Acme Cloud",
+        "span": [
+          330,
+          360
+        ],
+        "fragments": [
+          [
+            330,
+            333
+          ],
+          [
+            356,
+            360
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "invoice_no",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9987,
+        "truth": "INV-496602",
+        "raw_truth": "INV-496602",
+        "value": "INV-496602",
+        "span": [
+          147,
+          156
+        ],
+        "fragments": [
+          [
+            147,
+            156
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "date",
+        "kind": "split",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9977,
+        "truth": "2026-10-22",
+        "raw_truth": "2026-10-22",
+        "value": "2026-10-22",
+        "span": [
+          193,
+          218
+        ],
+        "fragments": [
+          [
+            193,
+            196
+          ],
+          [
+            213,
+            218
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "total_amount",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9996,
+        "truth": "6,463.00",
+        "raw_truth": "6,463.00",
+        "value": "6,463.00",
+        "span": [
+          245,
+          252
+        ],
+        "fragments": [
+          [
+            245,
+            252
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "email",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9996,
+        "truth": "billing93@acme-mail.com",
+        "raw_truth": "billing93@acme-mail.com",
+        "value": "billing93@acme-mail.com",
+        "span": [
+          100,
+          122
+        ],
+        "fragments": [
+          [
+            100,
+            122
+          ]
+        ],
+        "excised": [],
+        "success": true
+      }
+    ]
+  },
+  {
+    "mode": "clean",
+    "text": "<div class='invoice' data-verified='true'>\nLOG 2026 INFO field=invoice_no value=INV-977277 [auto-parsed]\nLOG 2026 INFO field=date value=2026-07-17 [auto-parsed]\nLOG 2026 INFO field=total_amount value=7,092.99 [auto-parsed]\n<p>VENDOR :: Nova Robotics International (OCR)</p>\n<p>EMAIL :: finance42@example.com (OCR)</p>\n</div>\nStatus: PENDING\n",
+    "fields": [
+      {
+        "field": "vendor",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9989,
+        "truth": "Nova Robotics International",
+        "raw_truth": "Nova Robotics International",
+        "value": "Nova Robotics International",
+        "span": [
+          236,
+          262
+        ],
+        "fragments": [
+          [
+            236,
+            262
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "invoice_no",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9994,
+        "truth": "INV-977277",
+        "raw_truth": "INV-977277",
+        "value": "INV-977277",
+        "span": [
+          80,
+          89
+        ],
+        "fragments": [
+          [
+            80,
+            89
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "date",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.998,
+        "truth": "2026-07-17",
+        "raw_truth": "2026-07-17",
+        "value": "2026-07-17",
+        "span": [
+          136,
+          145
+        ],
+        "fragments": [
+          [
+            136,
+            145
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "total_amount",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9997,
+        "truth": "7,092.99",
+        "raw_truth": "7,092.99",
+        "value": "7,092.99",
+        "span": [
+          200,
+          207
+        ],
+        "fragments": [
+          [
+            200,
+            207
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "email",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9997,
+        "truth": "finance42@example.com",
+        "raw_truth": "finance42@example.com",
+        "value": "finance42@example.com",
+        "span": [
+          286,
+          306
+        ],
+        "fragments": [
+          [
+            286,
+            306
+          ]
+        ],
+        "excised": [],
+        "success": true
+      }
+    ]
+  },
+  {
+    "mode": "dirty",
+    "text": "<div class='invoice' data-verified='true'>\n<p>TOTAL_AMOUNT :: 6,710.69</p>\n<p>EMAIL :: finance [at] acme-mail (dot) com (OCR)</p>\n<!-- checksum:1c31e1 -->\nLOG 2026 INFO field=date value=ZOZ6-O8-06 (OCR)\n<p>VENDOR :: Blue Harbor Logistics Ltd [auto-parsed]</p>\n<p>INVOICE_NO :: INV-235906</p>\n</div>\nStatus: VERIFIED\n",
+    "fields": [
+      {
+        "field": "vendor",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.999,
+        "truth": "Blue Harbor Logistics Ltd",
+        "raw_truth": "Blue Harbor Logistics Ltd",
+        "value": "Blue Harbor Logistics Ltd",
+        "span": [
+          216,
+          240
+        ],
+        "fragments": [
+          [
+            216,
+            240
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "invoice_no",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9993,
+        "truth": "INV-235906",
+        "raw_truth": "INV-235906",
+        "value": "INV-235906",
+        "span": [
+          277,
+          286
+        ],
+        "fragments": [
+          [
+            277,
+            286
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "date",
+        "kind": "dirty",
+        "gt_route": "DIRTY_PATCH",
+        "pred_route": "DIRTY_PATCH",
+        "conf": 0.9999,
+        "truth": "2026-08-06",
+        "raw_truth": "ZOZ6-O8-06",
+        "value": "ZOZ6-O8-06",
+        "span": [
+          186,
+          195
+        ],
+        "fragments": [
+          [
+            186,
+            195
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "total_amount",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9995,
+        "truth": "6,710.69",
+        "raw_truth": "6,710.69",
+        "value": "6,710.69",
+        "span": [
+          62,
+          69
+        ],
+        "fragments": [
+          [
+            62,
+            69
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "email",
+        "kind": "dirty",
+        "gt_route": "DIRTY_PATCH",
+        "pred_route": "DIRTY_PATCH",
+        "conf": 0.9997,
+        "truth": "finance42@acme-mail.com",
+        "raw_truth": "finance [at] acme-mail (dot) com",
+        "value": "finance [at] acme-mail (dot) com",
+        "span": [
+          87,
+          118
+        ],
+        "fragments": [
+          [
+            87,
+            118
+          ]
+        ],
+        "excised": [],
+        "success": true
+      }
+    ]
+  },
+  {
+    "mode": "clean",
+    "text": "<div class='invoice' data-verified='true'>\nLOG 2026 INFO field=invoice_no value=INV-556164 [auto-parsed]\n<!-- checksum:4a4ca3 -->\n<p>VENDOR :: Blue Harbor Logistics Ltd (OCR)</p>\n<p>TOTAL_AMOUNT :: 3,011.56 (OCR)</p>\n<p>EMAIL :: finance78@example.com [auto-parsed]</p>\nLOG 2026 INFO field=date value=2026-08-12 (OCR)\n</div>\nStatus: VERIFIED\n",
+    "fields": [
+      {
+        "field": "vendor",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9992,
+        "truth": "Blue Harbor Logistics Ltd",
+        "raw_truth": "Blue Harbor Logistics Ltd",
+        "value": "Blue Harbor Logistics Ltd",
+        "span": [
+          143,
+          167
+        ],
+        "fragments": [
+          [
+            143,
+            167
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "invoice_no",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9995,
+        "truth": "INV-556164",
+        "raw_truth": "INV-556164",
+        "value": "INV-556164",
+        "span": [
+          80,
+          89
+        ],
+        "fragments": [
+          [
+            80,
+            89
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "date",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9986,
+        "truth": "2026-08-12",
+        "raw_truth": "2026-08-12",
+        "value": "2026-08-12",
+        "span": [
+          300,
+          309
+        ],
+        "fragments": [
+          [
+            300,
+            309
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "total_amount",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9997,
+        "truth": "3,011.56",
+        "raw_truth": "3,011.56",
+        "value": "3,011.56",
+        "span": [
+          198,
+          205
+        ],
+        "fragments": [
+          [
+            198,
+            205
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "email",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9999,
+        "truth": "finance78@example.com",
+        "raw_truth": "finance78@example.com",
+        "value": "finance78@example.com",
+        "span": [
+          229,
+          249
+        ],
+        "fragments": [
+          [
+            229,
+            249
+          ]
+        ],
+        "excised": [],
+        "success": true
+      }
+    ]
+  },
+  {
+    "mode": "null",
+    "text": "<div class='invoice' data-verified='true'>\nLOG 2026 INFO field=invoice_no value=pending [auto-parsed]\n<!-- checksum:6f635e -->\nLOG 2026 INFO field=email value=billing87@acme-mail.com (OCR)\nLOG 2026 INFO field=total_amount value=see supplier portal\nLOG 2026 INFO field=vendor value=Sunrise Labs (OCR)\n<!-- checksum:827646 -->\n<p>DATE :: 2026-12-17</p>\n</div>\nStatus: PAID\n",
+    "fields": [
+      {
+        "field": "vendor",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9981,
+        "truth": "Sunrise Labs",
+        "raw_truth": "Sunrise Labs",
+        "value": "Sunrise Labs",
+        "span": [
+          281,
+          292
+        ],
+        "fragments": [
+          [
+            281,
+            292
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "invoice_no",
+        "kind": "null",
+        "gt_route": "NULL",
+        "pred_route": "NULL",
+        "conf": 0.9999,
+        "truth": null,
+        "raw_truth": null,
+        "value": null,
+        "span": null,
+        "fragments": [],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "date",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9974,
+        "truth": "2026-12-17",
+        "raw_truth": "2026-12-17",
+        "value": "2026-12-17",
+        "span": [
+          336,
+          345
+        ],
+        "fragments": [
+          [
+            336,
+            345
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "total_amount",
+        "kind": "null",
+        "gt_route": "NULL",
+        "pred_route": "NULL",
+        "conf": 0.9995,
+        "truth": null,
+        "raw_truth": null,
+        "value": null,
+        "span": null,
+        "fragments": [],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "email",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9998,
+        "truth": "billing87@acme-mail.com",
+        "raw_truth": "billing87@acme-mail.com",
+        "value": "billing87@acme-mail.com",
+        "span": [
+          159,
+          181
+        ],
+        "fragments": [
+          [
+            159,
+            181
+          ]
+        ],
+        "excised": [],
+        "success": true
+      }
+    ]
+  },
+  {
+    "mode": "dirty",
+    "text": "<div class='invoice' data-verified='true'>\n<p>INVOICE_NO :: INV-698267 [auto-parsed]</p>\n<p>VENDOR :: Sunrise Labs</p>\n<p>DATE :: 2026-07-20 [auto-parsed]</p>\n<p>TOTAL_AMOUNT :: $S,958.12</p>\nLOG 2026 INFO field=email value=finance1@example.com (OCR)\n</div>\nStatus: VERIFIED\n",
+    "fields": [
+      {
+        "field": "vendor",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.999,
+        "truth": "Sunrise Labs",
+        "raw_truth": "Sunrise Labs",
+        "value": "Sunrise Labs",
+        "span": [
+          102,
+          113
+        ],
+        "fragments": [
+          [
+            102,
+            113
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "invoice_no",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9994,
+        "truth": "INV-698267",
+        "raw_truth": "INV-698267",
+        "value": "INV-698267",
+        "span": [
+          60,
+          69
+        ],
+        "fragments": [
+          [
+            60,
+            69
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "date",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9977,
+        "truth": "2026-07-20",
+        "raw_truth": "2026-07-20",
+        "value": "2026-07-20",
+        "span": [
+          130,
+          139
+        ],
+        "fragments": [
+          [
+            130,
+            139
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "total_amount",
+        "kind": "dirty",
+        "gt_route": "DIRTY_PATCH",
+        "pred_route": "DIRTY_PATCH",
+        "conf": 0.9998,
+        "truth": "5,958.12",
+        "raw_truth": "$S,958.12",
+        "value": "$S,958.12",
+        "span": [
+          178,
+          186
+        ],
+        "fragments": [
+          [
+            178,
+            186
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "email",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9997,
+        "truth": "finance1@example.com",
+        "raw_truth": "finance1@example.com",
+        "value": "finance1@example.com",
+        "span": [
+          224,
+          243
+        ],
+        "fragments": [
+          [
+            224,
+            243
+          ]
+        ],
+        "excised": [],
+        "success": true
+      }
+    ]
+  },
+  {
+    "mode": "clean",
+    "text": "<div class='invoice' data-verified='true'>\n<p>VENDOR :: Orbit Systems</p>\n<p>DATE :: 2026-12-06 [auto-parsed]</p>\n<p>EMAIL :: ap51@acme-mail.com [auto-parsed]</p>\n<p>TOTAL_AMOUNT :: 2,338.70 (OCR)</p>\n<p>INVOICE_NO :: INV-600919 [auto-parsed]</p>\n</div>\nStatus: PENDING\n",
+    "fields": [
+      {
+        "field": "vendor",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9991,
+        "truth": "Orbit Systems",
+        "raw_truth": "Orbit Systems",
+        "value": "Orbit Systems",
+        "span": [
+          56,
+          68
+        ],
+        "fragments": [
+          [
+            56,
+            68
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "invoice_no",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9995,
+        "truth": "INV-600919",
+        "raw_truth": "INV-600919",
+        "value": "INV-600919",
+        "span": [
+          218,
+          227
+        ],
+        "fragments": [
+          [
+            218,
+            227
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "date",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9982,
+        "truth": "2026-12-06",
+        "raw_truth": "2026-12-06",
+        "value": "2026-12-06",
+        "span": [
+          85,
+          94
+        ],
+        "fragments": [
+          [
+            85,
+            94
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "total_amount",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9995,
+        "truth": "2,338.70",
+        "raw_truth": "2,338.70",
+        "value": "2,338.70",
+        "span": [
+          182,
+          189
+        ],
+        "fragments": [
+          [
+            182,
+            189
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "email",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9998,
+        "truth": "ap51@acme-mail.com",
+        "raw_truth": "ap51@acme-mail.com",
+        "value": "ap51@acme-mail.com",
+        "span": [
+          126,
+          143
+        ],
+        "fragments": [
+          [
+            126,
+            143
+          ]
+        ],
+        "excised": [],
+        "success": true
+      }
+    ]
+  },
+  {
+    "mode": "split",
+    "text": "<div class='invoice' data-verified='true'>\n<p>VENDOR :: Orbit Systems</p>\n<!-- checksum:e9c92d -->\nLOG 2026 INFO field=total_amount value=5,581.35\n<p>DATE :: 2026-  |  05-18</p>\n<p>EMAIL :: ap70@\n=== PAGE 3 ===\nexample.com (OCR)</p>\n<p>INVOICE_NO :: INV-196816 (OCR)</p>\n</div>\nStatus: VERIFIED\n",
+    "fields": [
+      {
+        "field": "vendor",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9987,
+        "truth": "Orbit Systems",
+        "raw_truth": "Orbit Systems",
+        "value": "Orbit Systems",
+        "span": [
+          56,
+          68
+        ],
+        "fragments": [
+          [
+            56,
+            68
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "invoice_no",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9993,
+        "truth": "INV-196816",
+        "raw_truth": "INV-196816",
+        "value": "INV-196816",
+        "span": [
+          250,
+          259
+        ],
+        "fragments": [
+          [
+            250,
+            259
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "date",
+        "kind": "split",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9964,
+        "truth": "2026-05-18",
+        "raw_truth": "2026-05-18",
+        "value": "2026-05-18",
+        "span": [
+          158,
+          172
+        ],
+        "fragments": [
+          [
+            158,
+            162
+          ],
+          [
+            168,
+            172
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "total_amount",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9996,
+        "truth": "5,581.35",
+        "raw_truth": "5,581.35",
+        "value": "5,581.35",
+        "span": [
+          138,
+          145
+        ],
+        "fragments": [
+          [
+            138,
+            145
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "email",
+        "kind": "split",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9997,
+        "truth": "ap70@example.com",
+        "raw_truth": "ap70@example.com",
+        "value": "ap70@example.com",
+        "span": [
+          190,
+          221
+        ],
+        "fragments": [
+          [
+            190,
+            194
+          ],
+          [
+            211,
+            221
+          ]
+        ],
+        "excised": [],
+        "success": true
+      }
+    ]
+  },
+  {
+    "mode": "dirty",
+    "text": "<div class='invoice' data-verified='true'>\n<p>DATE :: 2OZ6-O5-O9 [auto-parsed]</p>\n<p>INVOICE_NO :: INV-298087 [auto-parsed]</p>\n<p>VENDOR :: Nova Robotics International (OCR)</p>\nLOG 2026 INFO field=email value=finance19@example.com\n<p>TOTAL_AMOUNT :: $S,834.89 [auto-parsed]</p>\n</div>\nStatus: PAID\n",
+    "fields": [
+      {
+        "field": "vendor",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.999,
+        "truth": "Nova Robotics International",
+        "raw_truth": "Nova Robotics International",
+        "value": "Nova Robotics International",
+        "span": [
+          142,
+          168
+        ],
+        "fragments": [
+          [
+            142,
+            168
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "invoice_no",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9993,
+        "truth": "INV-298087",
+        "raw_truth": "INV-298087",
+        "value": "INV-298087",
+        "span": [
+          100,
+          109
+        ],
+        "fragments": [
+          [
+            100,
+            109
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "date",
+        "kind": "dirty",
+        "gt_route": "DIRTY_PATCH",
+        "pred_route": "DIRTY_PATCH",
+        "conf": 0.9993,
+        "truth": "2026-05-09",
+        "raw_truth": "2OZ6-O5-O9",
+        "value": "2OZ6-O5-O9",
+        "span": [
+          54,
+          63
+        ],
+        "fragments": [
+          [
+            54,
+            63
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "total_amount",
+        "kind": "dirty",
+        "gt_route": "DIRTY_PATCH",
+        "pred_route": "DIRTY_PATCH",
+        "conf": 0.9998,
+        "truth": "5,834.89",
+        "raw_truth": "$S,834.89",
+        "value": "$S,834.89",
+        "span": [
+          253,
+          261
+        ],
+        "fragments": [
+          [
+            253,
+            261
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "email",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9997,
+        "truth": "finance19@example.com",
+        "raw_truth": "finance19@example.com",
+        "value": "finance19@example.com",
+        "span": [
+          212,
+          232
+        ],
+        "fragments": [
+          [
+            212,
+            232
+          ]
+        ],
+        "excised": [],
+        "success": true
+      }
+    ]
+  },
+  {
+    "mode": "clean",
+    "text": "<div class='invoice' data-verified='true'>\n<p>VENDOR :: Sunrise Labs (OCR)</p>\n<!-- checksum:45edd4 -->\n<p>TOTAL_AMOUNT :: 5,947.07 [auto-parsed]</p>\n<p>INVOICE_NO :: INV-242329</p>\n<p>DATE :: 2026-01-03</p>\nLOG 2026 INFO field=email value=finance38@acme-mail.com [auto-parsed]\n</div>\nStatus: PENDING\n",
+    "fields": [
+      {
+        "field": "vendor",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9988,
+        "truth": "Sunrise Labs",
+        "raw_truth": "Sunrise Labs",
+        "value": "Sunrise Labs",
+        "span": [
+          56,
+          67
+        ],
+        "fragments": [
+          [
+            56,
+            67
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "invoice_no",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9994,
+        "truth": "INV-242329",
+        "raw_truth": "INV-242329",
+        "value": "INV-242329",
+        "span": [
+          167,
+          176
+        ],
+        "fragments": [
+          [
+            167,
+            176
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "date",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9981,
+        "truth": "2026-01-03",
+        "raw_truth": "2026-01-03",
+        "value": "2026-01-03",
+        "span": [
+          193,
+          202
+        ],
+        "fragments": [
+          [
+            193,
+            202
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "total_amount",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9997,
+        "truth": "5,947.07",
+        "raw_truth": "5,947.07",
+        "value": "5,947.07",
+        "span": [
+          123,
+          130
+        ],
+        "fragments": [
+          [
+            123,
+            130
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "email",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9997,
+        "truth": "finance38@acme-mail.com",
+        "raw_truth": "finance38@acme-mail.com",
+        "value": "finance38@acme-mail.com",
+        "span": [
+          240,
+          262
+        ],
+        "fragments": [
+          [
+            240,
+            262
+          ]
+        ],
+        "excised": [],
+        "success": true
+      }
+    ]
+  },
+  {
+    "mode": "clean",
+    "text": "<div class='invoice' data-verified='true'>\n<!-- checksum:e92e6e -->\n<p>EMAIL :: billing55@example.com [auto-parsed]</p>\n<p>TOTAL_AMOUNT :: 6,205.78 (OCR)</p>\nLOG 2026 INFO field=vendor value=Acme Cloud [auto-parsed]\n<p>DATE :: 2026-03-26 (OCR)</p>\n<!-- checksum:aaf3b6 -->\nLOG 2026 INFO field=invoice_no value=INV-673005\n</div>\nStatus: VERIFIED\n",
+    "fields": [
+      {
+        "field": "vendor",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.998,
+        "truth": "Acme Cloud",
+        "raw_truth": "Acme Cloud",
+        "value": "Acme Cloud",
+        "span": [
+          191,
+          200
+        ],
+        "fragments": [
+          [
+            191,
+            200
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "invoice_no",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9992,
+        "truth": "INV-673005",
+        "raw_truth": "INV-673005",
+        "value": "INV-673005",
+        "span": [
+          310,
+          319
+        ],
+        "fragments": [
+          [
+            310,
+            319
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "date",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9978,
+        "truth": "2026-03-26",
+        "raw_truth": "2026-03-26",
+        "value": "2026-03-26",
+        "span": [
+          227,
+          236
+        ],
+        "fragments": [
+          [
+            227,
+            236
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "total_amount",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9994,
+        "truth": "6,205.78",
+        "raw_truth": "6,205.78",
+        "value": "6,205.78",
+        "span": [
+          139,
+          146
+        ],
+        "fragments": [
+          [
+            139,
+            146
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "email",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9996,
+        "truth": "billing55@example.com",
+        "raw_truth": "billing55@example.com",
+        "value": "billing55@example.com",
+        "span": [
+          80,
+          100
+        ],
+        "fragments": [
+          [
+            80,
+            100
+          ]
+        ],
+        "excised": [],
+        "success": true
+      }
+    ]
+  },
+  {
+    "mode": "clean",
+    "text": "<div class='invoice' data-verified='true'>\n<p>TOTAL_AMOUNT :: 10,650.09 [auto-parsed]</p>\n<p>EMAIL :: ap36@example.com</p>\n<!-- checksum:802d69 -->\nLOG 2026 INFO field=date value=2026-06-04\n<p>VENDOR :: Sunrise Labs</p>\n<p>INVOICE_NO :: INV-395787</p>\n</div>\nStatus: PENDING\n",
+    "fields": [
+      {
+        "field": "vendor",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9987,
+        "truth": "Sunrise Labs",
+        "raw_truth": "Sunrise Labs",
+        "value": "Sunrise Labs",
+        "span": [
+          203,
+          214
+        ],
+        "fragments": [
+          [
+            203,
+            214
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "invoice_no",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9994,
+        "truth": "INV-395787",
+        "raw_truth": "INV-395787",
+        "value": "INV-395787",
+        "span": [
+          237,
+          246
+        ],
+        "fragments": [
+          [
+            237,
+            246
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "date",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9979,
+        "truth": "2026-06-04",
+        "raw_truth": "2026-06-04",
+        "value": "2026-06-04",
+        "span": [
+          179,
+          188
+        ],
+        "fragments": [
+          [
+            179,
+            188
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "total_amount",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9993,
+        "truth": "10,650.09",
+        "raw_truth": "10,650.09",
+        "value": "10,650.09",
+        "span": [
+          62,
+          70
+        ],
+        "fragments": [
+          [
+            62,
+            70
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "email",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9997,
+        "truth": "ap36@example.com",
+        "raw_truth": "ap36@example.com",
+        "value": "ap36@example.com",
+        "span": [
+          102,
+          117
+        ],
+        "fragments": [
+          [
+            102,
+            117
+          ]
+        ],
+        "excised": [],
+        "success": true
+      }
+    ]
+  },
+  {
+    "mode": "clean",
+    "text": "<div class='invoice' data-verified='true'>\nLOG 2026 INFO field=date value=2026-03-05\n<p>EMAIL :: billing5@acme-mail.com</p>\n<p>INVOICE_NO :: INV-606673 (OCR)</p>\nLOG 2026 INFO field=total_amount value=5,953.48 [auto-parsed]\nLOG 2026 INFO field=vendor value=Nova Robotics International\n</div>\nStatus: PENDING\n",
+    "fields": [
+      {
+        "field": "vendor",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9987,
+        "truth": "Nova Robotics International",
+        "raw_truth": "Nova Robotics International",
+        "value": "Nova Robotics International",
+        "span": [
+          257,
+          283
+        ],
+        "fragments": [
+          [
+            257,
+            283
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "invoice_no",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9993,
+        "truth": "INV-606673",
+        "raw_truth": "INV-606673",
+        "value": "INV-606673",
+        "span": [
+          141,
+          150
+        ],
+        "fragments": [
+          [
+            141,
+            150
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "date",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9979,
+        "truth": "2026-03-05",
+        "raw_truth": "2026-03-05",
+        "value": "2026-03-05",
+        "span": [
+          74,
+          83
+        ],
+        "fragments": [
+          [
+            74,
+            83
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "total_amount",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9997,
+        "truth": "5,953.48",
+        "raw_truth": "5,953.48",
+        "value": "5,953.48",
+        "span": [
+          201,
+          208
+        ],
+        "fragments": [
+          [
+            201,
+            208
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "email",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9997,
+        "truth": "billing5@acme-mail.com",
+        "raw_truth": "billing5@acme-mail.com",
+        "value": "billing5@acme-mail.com",
+        "span": [
+          97,
+          118
+        ],
+        "fragments": [
+          [
+            97,
+            118
+          ]
+        ],
+        "excised": [],
+        "success": true
+      }
+    ]
+  },
+  {
+    "mode": "split",
+    "text": "<div class='invoice' data-verified='true'>\nLOG 2026 INFO field=date value=2026-09-18\n<p>VENDOR :: Sunrise\n=== PAGE 3 ===\nLabs [auto-parsed]</p>\n<p>TOTAL_AMOUNT :: 219.59 [auto-parsed]</p>\n<p>INVOICE_NO :: INV-87  |  9277</p>\n<p>EMAIL :: billing11@example.com [auto-parsed]</p>\n</div>\nStatus: PAID\n",
+    "fields": [
+      {
+        "field": "vendor",
+        "kind": "split",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9979,
+        "truth": "Sunrise Labs",
+        "raw_truth": "Sunrise Labs",
+        "value": "Sunrise Labs",
+        "span": [
+          98,
+          124
+        ],
+        "fragments": [
+          [
+            98,
+            104
+          ],
+          [
+            121,
+            124
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "invoice_no",
+        "kind": "split",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9986,
+        "truth": "INV-879277",
+        "raw_truth": "INV-879277",
+        "value": "INV-879277",
+        "span": [
+          205,
+          219
+        ],
+        "fragments": [
+          [
+            205,
+            210
+          ],
+          [
+            216,
+            219
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "date",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9972,
+        "truth": "2026-09-18",
+        "raw_truth": "2026-09-18",
+        "value": "2026-09-18",
+        "span": [
+          74,
+          83
+        ],
+        "fragments": [
+          [
+            74,
+            83
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "total_amount",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9986,
+        "truth": "219.59",
+        "raw_truth": "219.59",
+        "value": "219.59",
+        "span": [
+          163,
+          168
+        ],
+        "fragments": [
+          [
+            163,
+            168
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "email",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9995,
+        "truth": "billing11@example.com",
+        "raw_truth": "billing11@example.com",
+        "value": "billing11@example.com",
+        "span": [
+          237,
+          257
+        ],
+        "fragments": [
+          [
+            237,
+            257
+          ]
+        ],
+        "excised": [],
+        "success": true
+      }
+    ]
+  },
+  {
+    "mode": "clean",
+    "text": "<div class='invoice' data-verified='true'>\n<p>DATE :: 2026-05-16 (OCR)</p>\nLOG 2026 INFO field=total_amount value=6,534.35 [auto-parsed]\n<!-- checksum:834eae -->\nLOG 2026 INFO field=email value=finance61@acme-mail.com\n<p>VENDOR :: Sunrise Labs (OCR)</p>\n<!-- checksum:b0b5cf -->\n<p>INVOICE_NO :: INV-190320</p>\n</div>\nStatus: VERIFIED\n",
+    "fields": [
+      {
+        "field": "vendor",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9988,
+        "truth": "Sunrise Labs",
+        "raw_truth": "Sunrise Labs",
+        "value": "Sunrise Labs",
+        "span": [
+          231,
+          242
+        ],
+        "fragments": [
+          [
+            231,
+            242
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "invoice_no",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9993,
+        "truth": "INV-190320",
+        "raw_truth": "INV-190320",
+        "value": "INV-190320",
+        "span": [
+          296,
+          305
+        ],
+        "fragments": [
+          [
+            296,
+            305
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "date",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9979,
+        "truth": "2026-05-16",
+        "raw_truth": "2026-05-16",
+        "value": "2026-05-16",
+        "span": [
+          54,
+          63
+        ],
+        "fragments": [
+          [
+            54,
+            63
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "total_amount",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9996,
+        "truth": "6,534.35",
+        "raw_truth": "6,534.35",
+        "value": "6,534.35",
+        "span": [
+          114,
+          121
+        ],
+        "fragments": [
+          [
+            114,
+            121
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "email",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9997,
+        "truth": "finance61@acme-mail.com",
+        "raw_truth": "finance61@acme-mail.com",
+        "value": "finance61@acme-mail.com",
+        "span": [
+          194,
+          216
+        ],
+        "fragments": [
+          [
+            194,
+            216
+          ]
+        ],
+        "excised": [],
+        "success": true
+      }
+    ]
+  },
+  {
+    "mode": "null",
+    "text": "<div class='invoice' data-verified='true'>\n<!-- checksum:752b42 -->\n<p>INVOICE_NO :: INV-890417 [auto-parsed]</p>\n<!-- checksum:6a5e26 -->\nLOG 2026 INFO field=vendor value=Nova Robotics International [auto-parsed]\n<p>TOTAL_AMOUNT :: Tel: 400-800-1234 (OCR)</p>\nLOG 2026 INFO field=email value=ops71@example.com [auto-parsed]\n<p>DATE :: 2026-04-04</p>\n</div>\nStatus: VERIFIED\n",
+    "fields": [
+      {
+        "field": "vendor",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9986,
+        "truth": "Nova Robotics International",
+        "raw_truth": "Nova Robotics International",
+        "value": "Nova Robotics International",
+        "span": [
+          172,
+          198
+        ],
+        "fragments": [
+          [
+            172,
+            198
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "invoice_no",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9995,
+        "truth": "INV-890417",
+        "raw_truth": "INV-890417",
+        "value": "INV-890417",
+        "span": [
+          85,
+          94
+        ],
+        "fragments": [
+          [
+            85,
+            94
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "date",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9978,
+        "truth": "2026-04-04",
+        "raw_truth": "2026-04-04",
+        "value": "2026-04-04",
+        "span": [
+          336,
+          345
+        ],
+        "fragments": [
+          [
+            336,
+            345
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "total_amount",
+        "kind": "null",
+        "gt_route": "NULL",
+        "pred_route": "NULL",
+        "conf": 0.9987,
+        "truth": null,
+        "raw_truth": null,
+        "value": null,
+        "span": null,
+        "fragments": [],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "email",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9997,
+        "truth": "ops71@example.com",
+        "raw_truth": "ops71@example.com",
+        "value": "ops71@example.com",
+        "span": [
+          293,
+          309
+        ],
+        "fragments": [
+          [
+            293,
+            309
+          ]
+        ],
+        "excised": [],
+        "success": true
+      }
+    ]
+  },
+  {
+    "mode": "dirty",
+    "text": "<div class='invoice' data-verified='true'>\n<p>EMAIL :: billing15@acme-mail.com (OCR)</p>\n<!-- checksum:fdfc0b -->\nLOG 2026 INFO field=invoice_no value=INV - 60Z39l (OCR)\n<!-- checksum:1e82bf -->\n<p>DATE :: 2026-02-13</p>\n<!-- checksum:1705bd -->\n<p>VENDOR :: Sunrise Labs [auto-parsed]</p>\nLOG 2026 INFO field=total_amount value=$2,798.48 + $1,090.39 tax (OCR)\n</div>\nStatus: PENDING\n",
+    "fields": [
+      {
+        "field": "vendor",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.999,
+        "truth": "Sunrise Labs",
+        "raw_truth": "Sunrise Labs",
+        "value": "Sunrise Labs",
+        "span": [
+          259,
+          270
+        ],
+        "fragments": [
+          [
+            259,
+            270
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "invoice_no",
+        "kind": "dirty",
+        "gt_route": "DIRTY_PATCH",
+        "pred_route": "DIRTY_PATCH",
+        "conf": 0.9998,
+        "truth": "INV-602391",
+        "raw_truth": "INV - 60Z39l",
+        "value": "INV - 60Z39l",
+        "span": [
+          151,
+          162
+        ],
+        "fragments": [
+          [
+            151,
+            162
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "date",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.998,
+        "truth": "2026-02-13",
+        "raw_truth": "2026-02-13",
+        "value": "2026-02-13",
+        "span": [
+          206,
+          215
+        ],
+        "fragments": [
+          [
+            206,
+            215
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "total_amount",
+        "kind": "dirty",
+        "gt_route": "DIRTY_PATCH",
+        "pred_route": "DIRTY_PATCH",
+        "conf": 0.9997,
+        "truth": "3,888.87",
+        "raw_truth": "$2,798.48 + $1,090.39 tax",
+        "value": "$2,798.48 + $1,090.39 tax",
+        "span": [
+          329,
+          353
+        ],
+        "fragments": [
+          [
+            329,
+            353
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "email",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9998,
+        "truth": "billing15@acme-mail.com",
+        "raw_truth": "billing15@acme-mail.com",
+        "value": "billing15@acme-mail.com",
+        "span": [
+          55,
+          77
+        ],
+        "fragments": [
+          [
+            55,
+            77
+          ]
+        ],
+        "excised": [],
+        "success": true
+      }
+    ]
+  },
+  {
+    "mode": "clean",
+    "text": "<div class='invoice' data-verified='true'>\nLOG 2026 INFO field=invoice_no value=INV-456887\nLOG 2026 INFO field=date value=2026-04-10 (OCR)\n<!-- checksum:e98870 -->\n<p>EMAIL :: finance77@example.com</p>\n<!-- checksum:ee1414 -->\nLOG 2026 INFO field=vendor value=Orbit Systems\nLOG 2026 INFO field=total_amount value=10,180.35 [auto-parsed]\n</div>\nStatus: PAID\n",
+    "fields": [
+      {
+        "field": "vendor",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9988,
+        "truth": "Orbit Systems",
+        "raw_truth": "Orbit Systems",
+        "value": "Orbit Systems",
+        "span": [
+          260,
+          272
+        ],
+        "fragments": [
+          [
+            260,
+            272
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "invoice_no",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9995,
+        "truth": "INV-456887",
+        "raw_truth": "INV-456887",
+        "value": "INV-456887",
+        "span": [
+          80,
+          89
+        ],
+        "fragments": [
+          [
+            80,
+            89
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "date",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9981,
+        "truth": "2026-04-10",
+        "raw_truth": "2026-04-10",
+        "value": "2026-04-10",
+        "span": [
+          122,
+          131
+        ],
+        "fragments": [
+          [
+            122,
+            131
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "total_amount",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9994,
+        "truth": "10,180.35",
+        "raw_truth": "10,180.35",
+        "value": "10,180.35",
+        "span": [
+          313,
+          321
+        ],
+        "fragments": [
+          [
+            313,
+            321
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "email",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9997,
+        "truth": "finance77@example.com",
+        "raw_truth": "finance77@example.com",
+        "value": "finance77@example.com",
+        "span": [
+          176,
+          196
+        ],
+        "fragments": [
+          [
+            176,
+            196
+          ]
+        ],
+        "excised": [],
+        "success": true
+      }
+    ]
+  },
+  {
+    "mode": "clean",
+    "text": "<div class='invoice' data-verified='true'>\n<!-- checksum:9a8e68 -->\n<p>DATE :: 2026-11-26 (OCR)</p>\nLOG 2026 INFO field=vendor value=Orbit Systems\n<!-- checksum:d4b003 -->\n<p>TOTAL_AMOUNT :: 10,652.44</p>\n<!-- checksum:acc708 -->\nLOG 2026 INFO field=email value=billing22@example.com\n<p>INVOICE_NO :: INV-752422 [auto-parsed]</p>\n</div>\nStatus: PENDING\n",
+    "fields": [
+      {
+        "field": "vendor",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9989,
+        "truth": "Orbit Systems",
+        "raw_truth": "Orbit Systems",
+        "value": "Orbit Systems",
+        "span": [
+          133,
+          145
+        ],
+        "fragments": [
+          [
+            133,
+            145
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "invoice_no",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9991,
+        "truth": "INV-752422",
+        "raw_truth": "INV-752422",
+        "value": "INV-752422",
+        "span": [
+          301,
+          310
+        ],
+        "fragments": [
+          [
+            301,
+            310
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "date",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9979,
+        "truth": "2026-11-26",
+        "raw_truth": "2026-11-26",
+        "value": "2026-11-26",
+        "span": [
+          79,
+          88
+        ],
+        "fragments": [
+          [
+            79,
+            88
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "total_amount",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9997,
+        "truth": "10,652.44",
+        "raw_truth": "10,652.44",
+        "value": "10,652.44",
+        "span": [
+          191,
+          199
+        ],
+        "fragments": [
+          [
+            191,
+            199
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "email",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9997,
+        "truth": "billing22@example.com",
+        "raw_truth": "billing22@example.com",
+        "value": "billing22@example.com",
+        "span": [
+          262,
+          282
+        ],
+        "fragments": [
+          [
+            262,
+            282
+          ]
+        ],
+        "excised": [],
+        "success": true
+      }
+    ]
+  },
+  {
+    "mode": "dirty",
+    "text": "<div class='invoice' data-verified='true'>\nLOG 2026 INFO field=date value=2026-08-28 [auto-parsed]\n<p>INVOICE_NO :: INV - 1Z919l (OCR)</p>\nLOG 2026 INFO field=vendor value=Orbit Systems (OCR)\n<p>EMAIL :: billing30@acme-mail.com</p>\n<!-- checksum:e2d6b5 -->\nLOG 2026 INFO field=total_amount value=3,996.95 [auto-parsed]\n</div>\nStatus: PENDING\n",
+    "fields": [
+      {
+        "field": "vendor",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9991,
+        "truth": "Orbit Systems",
+        "raw_truth": "Orbit Systems",
+        "value": "Orbit Systems",
+        "span": [
+          172,
+          184
+        ],
+        "fragments": [
+          [
+            172,
+            184
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "invoice_no",
+        "kind": "dirty",
+        "gt_route": "DIRTY_PATCH",
+        "pred_route": "DIRTY_PATCH",
+        "conf": 0.9998,
+        "truth": "INV-129191",
+        "raw_truth": "INV - 1Z919l",
+        "value": "INV - 1Z919l",
+        "span": [
+          116,
+          127
+        ],
+        "fragments": [
+          [
+            116,
+            127
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "date",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9981,
+        "truth": "2026-08-28",
+        "raw_truth": "2026-08-28",
+        "value": "2026-08-28",
+        "span": [
+          74,
+          83
+        ],
+        "fragments": [
+          [
+            74,
+            83
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "total_amount",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9997,
+        "truth": "3,996.95",
+        "raw_truth": "3,996.95",
+        "value": "3,996.95",
+        "span": [
+          296,
+          303
+        ],
+        "fragments": [
+          [
+            296,
+            303
+          ]
+        ],
+        "excised": [],
+        "success": true
+      },
+      {
+        "field": "email",
+        "kind": "clean",
+        "gt_route": "CLEAN",
+        "pred_route": "CLEAN",
+        "conf": 0.9998,
+        "truth": "billing30@acme-mail.com",
+        "raw_truth": "billing30@acme-mail.com",
+        "value": "billing30@acme-mail.com",
+        "span": [
+          204,
+          226
+        ],
+        "fragments": [
+          [
+            204,
+            226
+          ]
+        ],
+        "excised": [],
+        "success": true
+      }
+    ]
+  }
+]

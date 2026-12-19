@@ -1,0 +1,1075 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Scalpel 86K · 零生成指针 X-Ray</title>
+<style>
+:root{
+  --bg:#070b12; --bg2:#0a111d; --panel:#0d1624; --panel2:#111d2f; --panel3:#0a1320;
+  --line:#1d2f47; --line2:#284260; --text:#e9f1fb; --muted:#9fb2ca; --dim:#7f95b2;
+  --lime:#b8ff3d; --lime-dim:rgba(184,255,61,.14); --cyan:#38bdf8; --cyan-dim:rgba(56,189,248,.13);
+  --amber:#fbbf24; --amber-dim:rgba(251,191,36,.14); --red:#ff5f73; --red-dim:rgba(255,95,115,.13);
+  --violet:#a78bfa; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  --sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:14px;line-height:1.5}
+body{min-height:100vh;background:
+  radial-gradient(1100px 480px at 12% -8%,rgba(56,189,248,.10),transparent 60%),
+  radial-gradient(900px 430px at 92% -10%,rgba(184,255,61,.08),transparent 60%),
+  linear-gradient(180deg,#070b12 0%,#080e18 100%);}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(180deg,#000,transparent 82%)}
+a{color:var(--cyan);text-decoration:none}
+button,textarea{font-family:inherit}
+button{cursor:pointer}
+.wrap{max-width:1640px;margin:0 auto;padding:18px 22px 30px;position:relative;z-index:1}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:6px 2px 14px}
+.brand{display:flex;align-items:center;gap:14px}
+.mark{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-size:22px;background:linear-gradient(145deg,rgba(184,255,61,.22),rgba(56,189,248,.14));border:1px solid rgba(184,255,61,.45);box-shadow:0 0 28px rgba(184,255,61,.14);color:var(--lime)}
+.brand h1{margin:0;font-size:22px;letter-spacing:.02em;font-weight:800}
+.brand h1 span{color:var(--lime)}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.model-strip{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(13,22,36,.78);font-family:var(--mono);font-size:11.5px;color:#c5d5e8;white-space:nowrap}
+.chip b{color:var(--lime);font-weight:700}
+.chip.cyan b{color:var(--cyan)}
+.chip.amber b{color:var(--amber)}
+.chip.live{border-color:rgba(56,189,248,.45);background:rgba(56,189,248,.10)}
+.chip.live b{color:var(--cyan)}
+.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.toggle{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:rgba(13,22,36,.8);color:#b8c8dc;font-size:12px;user-select:none}
+.toggle input{accent-color:var(--lime);width:14px;height:14px;margin:0}
+.toggle.live{border-color:rgba(251,191,36,.3)}
+.toggle.live:has(input:checked){border-color:rgba(56,189,248,.65);background:rgba(56,189,248,.10);color:#d9f4ff;box-shadow:0 0 20px rgba(56,189,248,.12)}
+.toggle.live:has(input:checked) input{accent-color:var(--cyan)}
+.toggle.disabled{opacity:.45;cursor:not-allowed}
+.stat.sim.is-live::after{background:var(--cyan)}
+.stat.sim.is-live .v{color:var(--cyan)}
+.bar.live > i{background:linear-gradient(90deg,var(--cyan),var(--lime))}
+.btn{border:1px solid var(--line2);background:linear-gradient(180deg,#132238,#0e1a2b);color:var(--text);padding:8px 13px;border-radius:10px;font-size:12.5px;font-weight:650;transition:transform .12s,border-color .12s,background .12s}
+.btn:hover{border-color:var(--cyan);transform:translateY(-1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn.primary{border-color:rgba(184,255,61,.55);background:linear-gradient(180deg,rgba(184,255,61,.24),rgba(184,255,61,.10));color:#e6ffc2;box-shadow:0 0 22px rgba(184,255,61,.12)}
+.btn.primary:hover{border-color:var(--lime);background:linear-gradient(180deg,rgba(184,255,61,.32),rgba(184,255,61,.14))}
+.btn.danger{border-color:rgba(255,95,115,.35);color:#ffd2d8}
+.btn.amber{border-color:rgba(251,191,36,.35);color:#ffe8b0}
+.btn.ghost{padding:6px 10px;font-size:11.5px;background:rgba(10,19,32,.6)}
+.hud{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:4px 0 16px}
+.stat{position:relative;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:linear-gradient(180deg,rgba(17,29,47,.94),rgba(10,19,32,.94));overflow:hidden}
+.stat::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--line2)}
+.stat.real::after{background:var(--lime)}
+.stat.sim::after{background:var(--amber)}
+.stat.cool::after{background:var(--cyan)}
+.stat .k{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:6px}
+.stat .v{font-family:var(--mono);font-size:25px;font-weight:750;margin-top:3px;letter-spacing:-.01em}
+.stat .s{font-size:11px;color:var(--dim);margin-top:2px;min-height:16px}
+.stat.real .v{color:var(--lime)} .stat.sim .v{color:var(--amber)} .stat.cool .v{color:var(--cyan)}
+.tag-sim{font-size:9px;font-weight:800;letter-spacing:.08em;padding:2px 5px;border-radius:4px;background:var(--amber-dim);color:var(--amber);border:1px solid rgba(251,191,36,.35)}
+.tag-real{font-size:9px;font-weight:800;letter-spacing:.08em;padding:2px 5px;border-radius:4px;background:var(--lime-dim);color:var(--lime);border:1px solid rgba(184,255,61,.32)}
+.main-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.95fr) minmax(310px,.85fr);gap:14px;align-items:stretch}
+.panel{border:1px solid var(--line);border-radius:16px;background:linear-gradient(180deg,rgba(13,22,36,.96),rgba(9,17,29,.96));box-shadow:0 18px 44px rgba(0,0,0,.28);overflow:hidden;min-width:0;display:flex;flex-direction:column;height:100%}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);background:rgba(17,29,47,.55);flex-wrap:wrap}
+.panel-title{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#c5d4e6;font-weight:750;white-space:nowrap}
+.panel-title .num{font-family:var(--mono);color:var(--cyan);font-size:11px;border:1px solid rgba(56,189,248,.35);border-radius:6px;padding:1px 5px;background:var(--cyan-dim)}
+.panel-body{padding:13px 14px;flex:1;display:flex;flex-direction:column;min-height:0}
+.preset-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:11px}
+.preset-row .btn{font-size:11.5px;padding:7px 10px;border-color:var(--line2);background:linear-gradient(180deg,#122034,#0d1829);color:#d9e6f5}
+.preset-row .btn:hover{border-color:var(--cyan);background:linear-gradient(180deg,#172a43,#0f1d32)}
+.doc-legend{margin-top:auto;padding-top:13px}
+.case-toolbar{display:flex;flex-direction:column;gap:5px;margin-bottom:9px}
+.case-label{font-size:10.5px;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;font-weight:700}
+.case-chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%}
+.case-chip{font-size:11px;padding:6px 5px;border-color:var(--line2);background:linear-gradient(180deg,#122034,#0d1829);color:#d9e6f5;border-radius:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;min-width:0}
+.case-chip:hover{border-color:var(--cyan);background:linear-gradient(180deg,#172a43,#0f1d32)}
+.case-chip b{font-family:var(--mono);color:var(--cyan);font-weight:700;margin-right:3px}
+.case-chip.active{border-color:rgba(184,255,61,.7);background:linear-gradient(180deg,rgba(184,255,61,.18),rgba(184,255,61,.07));color:#eaffc9;box-shadow:0 0 16px rgba(184,255,61,.10)}
+.case-chip.active b{color:var(--lime)}
+.case-desc{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:rgba(7,13,22,.55);font-size:11.5px;color:#b3c4d8;line-height:1.65;margin-bottom:10px;min-height:50px;text-wrap:pretty}
+.case-desc b{color:#e6f0fb}
+.case-tag{display:inline-block;font-family:var(--mono);font-size:9.5px;color:var(--cyan);border:1px solid rgba(56,189,248,.32);background:var(--cyan-dim);padding:1px 5px;border-radius:4px;margin:0 4px 0 2px}
+.case-expect{display:block;color:#8fa4bf;margin-top:3px;font-size:11px}
+.legend-box{border:1px solid var(--line);border-radius:12px;padding:10px 11px;background:rgba(7,13,22,.55)}
+.legend-title{font-size:10px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);font-weight:750;margin-bottom:6px}
+.legend-row{display:flex;align-items:flex-start;gap:7px;font-size:11px;color:#aebfd4;line-height:1.55;margin-top:3px}
+.legend-dot{width:8px;height:8px;border-radius:50%;margin-top:4px;flex:none;background:var(--lime);box-shadow:0 0 8px rgba(184,255,61,.35)}
+.legend-dot.amber{background:var(--amber);box-shadow:0 0 8px rgba(251,191,36,.35)}
+.legend-dot.red{background:var(--red);box-shadow:0 0 8px rgba(255,95,115,.35)}
+.legend-dot.cyan{background:var(--cyan);box-shadow:0 0 8px rgba(56,189,248,.35)}
+.doc-meta{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-family:var(--mono);font-size:11px;margin-bottom:7px}
+.xray-wrap{position:relative;border:1px solid var(--line);border-radius:12px;background:#060b13;overflow:hidden}
+.xray-wrap.scanning::after{content:"";position:absolute;left:0;right:0;height:82px;top:-90px;pointer-events:none;background:linear-gradient(180deg,transparent,rgba(184,255,61,.16),rgba(56,189,248,.10),transparent);border-bottom:1px solid rgba(184,255,61,.55);animation:sweep .62s cubic-bezier(.2,.7,.2,1) 1 both;z-index:5}
+@keyframes sweep{from{transform:translateY(0)}to{transform:translateY(calc(100% + 260px))}}
+#xray{margin:0;padding:14px 15px 18px;font-family:var(--mono);font-size:12px;line-height:1.72;color:#b8c8db;white-space:pre-wrap;word-break:break-word;min-height:318px;max-height:520px;overflow:auto;tab-size:2}
+.src-editor{display:none;width:100%;min-height:318px;max-height:520px;border:0;outline:0;resize:vertical;padding:14px 15px;background:#060b13;color:#d7e5f6;font-family:var(--mono);font-size:12px;line-height:1.72}
+.xray-wrap.editing #xray{display:none}
+.xray-wrap.editing .src-editor{display:block}
+.xray-wrap.editing svg#arcs{display:none}
+svg#arcs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible}
+.hl{border-radius:4px;padding:1px 1px;margin:0 -1px;position:relative;transition:opacity .2s,background .2s;animation:bloom .42s ease both;animation-delay:calc(var(--i,0)*55ms)}
+@keyframes bloom{from{background:transparent;box-shadow:none}to{box-shadow:0 0 0 1px rgba(184,255,61,.12)}}
+.hl-clean{background:rgba(184,255,61,.15);box-shadow:inset 0 -1px 0 rgba(184,255,61,.65);color:#e5ffc6}
+.hl-dirty{background:rgba(251,191,36,.17);box-shadow:inset 0 -1px 0 rgba(251,191,36,.8);color:#ffe9b0}
+.hl-dirty.patched{background:rgba(56,189,248,.16);box-shadow:inset 0 -1px 0 rgba(56,189,248,.8);color:#c9f2ff}
+.gap{background:rgba(255,95,115,.08);color:#8195af;text-decoration:line-through;text-decoration-color:rgba(255,95,115,.65);border-radius:3px;opacity:.82}
+.xray-wrap[data-focus] .hl:not(.focus),.xray-wrap[data-focus] .gap:not(.focus){opacity:.2}
+.xray-wrap[data-focus] .focus{opacity:1}
+.arc-path{fill:none;stroke:var(--cyan);stroke-width:2.1;stroke-linecap:round;filter:drop-shadow(0 0 5px rgba(56,189,248,.55));stroke-dasharray:420;stroke-dashoffset:420;animation:drawArc .65s ease forwards}
+.arc-dot{fill:var(--cyan);filter:drop-shadow(0 0 4px rgba(56,189,248,.8))}
+@keyframes drawArc{to{stroke-dashoffset:0}}
+.editor-actions{display:flex;gap:8px;align-items:center;margin-top:10px;flex-wrap:wrap}
+.hint{color:var(--dim);font-size:11px;font-family:var(--mono)}
+.result-list{display:flex;flex-direction:column;gap:9px}
+.field-card{border:1px solid var(--line);border-radius:12px;padding:10px 11px 9px;background:linear-gradient(180deg,rgba(17,29,47,.72),rgba(10,19,32,.72));cursor:default;transition:border-color .15s,transform .15s,background .15s}
+.field-card:hover{border-color:var(--line2);background:rgba(17,29,47,.92)}
+.field-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.field-name{font-family:var(--mono);font-size:12px;font-weight:750;color:#d6e4f4;letter-spacing:.02em}
+.badge{font-family:var(--mono);font-size:9.5px;font-weight:800;letter-spacing:.07em;padding:2.5px 6px;border-radius:5px;border:1px solid transparent;white-space:nowrap}
+.badge.clean{color:var(--lime);background:var(--lime-dim);border-color:rgba(184,255,61,.35)}
+.badge.dirty{color:var(--amber);background:var(--amber-dim);border-color:rgba(251,191,36,.4)}
+.badge.null{color:#ffd2d8;background:var(--red-dim);border-color:rgba(255,95,115,.38)}
+.badge.patched{color:var(--cyan);background:var(--cyan-dim);border-color:rgba(56,189,248,.42)}
+.field-val{margin-top:7px;font-family:var(--mono);font-size:13px;line-height:1.45;word-break:break-all;min-height:20px}
+.field-val.clean{color:#e6ffc4}.field-val.dirty{color:#ffe7a8}.field-val.patched{color:#bdefff}.field-val.null{color:#8fa3bd;font-style:italic}
+.diff{margin-top:5px;font-family:var(--mono);font-size:10.5px;color:var(--muted);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.diff .old{color:#ffc2ca;background:rgba(255,95,115,.16);text-decoration:line-through;text-decoration-color:#ff7a8c;padding:1px 4px;border-radius:3px}
+.diff .arr{color:var(--cyan)}
+.diff .new{color:#d2f5ff;background:rgba(56,189,248,.16);padding:1px 4px;border-radius:3px}
+.diff .mode{font-size:9px;padding:1px 4px;border:1px solid var(--line2);border-radius:4px;color:var(--muted)}
+.field-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;color:#93a8c2;font-family:var(--mono);font-size:10px}
+.conf{display:flex;align-items:center;gap:6px;min-width:118px}
+.conf-bar{height:4px;flex:1;border-radius:99px;background:#16263b;overflow:hidden}
+.conf-fill{height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--lime));transition:width .45s ease}
+.json-box{margin-top:11px;border:1px solid var(--line);border-radius:12px;background:#060b13;overflow:hidden}
+.json-head{display:flex;align-items:center;justify-content:space-between;padding:8px 11px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+#jsonOut{margin:0;padding:11px 12px;font-family:var(--mono);font-size:11.5px;line-height:1.55;color:#c9d9eb;white-space:pre-wrap;word-break:break-word;max-height:220px;overflow:auto}
+.arena-row{border:1px solid var(--line);border-radius:12px;padding:10px 11px;background:rgba(10,19,32,.55);margin-bottom:9px}
+.arena-row .r-top{display:flex;justify-content:space-between;align-items:center;gap:4px 8px;font-size:11.5px;color:#c7d6e7;flex-wrap:wrap}
+.arena-row .r-top b{font-family:var(--mono);font-weight:700;white-space:nowrap;margin-left:auto}
+.arena-row .r-sub{font-size:10.5px;color:#8fa4bf;margin-top:2px}
+.bar{height:8px;border-radius:99px;background:#172a42;overflow:hidden;margin-top:8px}
+.bar > i{display:block;height:100%;width:0;border-radius:99px;transition:width .5s cubic-bezier(.2,.8,.2,1)}
+.bar.real > i{background:linear-gradient(90deg,var(--cyan),var(--lime))}
+.bar.sim > i{background:linear-gradient(90deg,#d97706,var(--amber))}
+.bar.ablate > i{background:linear-gradient(90deg,#38bdf8,#818cf8)}
+.stream-box{border:1px solid var(--line);border-radius:12px;background:#060b13;margin-top:9px;overflow:hidden}
+.stream-head{display:flex;align-items:center;justify-content:space-between;gap:4px 8px;padding:8px 10px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10px;color:var(--muted);flex-wrap:wrap}
+#streamTitle{white-space:nowrap}
+#simTokens{white-space:nowrap;margin-left:auto}
+#simStream{margin:0;padding:10px 11px;min-height:122px;max-height:190px;overflow:auto;font-family:var(--mono);font-size:11px;line-height:1.55;color:#ffd98a;white-space:pre-wrap;word-break:break-word}
+#simStream .caret{display:inline-block;width:7px;height:12px;background:var(--amber);vertical-align:-2px;animation:blink .8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.sim-note{font-size:10.5px;color:#98adc7;line-height:1.5;margin-top:7px}
+.batch-box{margin-top:11px;border:1px solid rgba(255,95,115,.22);border-radius:12px;padding:11px;background:linear-gradient(180deg,rgba(255,95,115,.06),rgba(10,19,32,.5))}
+.batch-box h3{margin:0 0 5px;font-size:12px;letter-spacing:.06em;color:#ffd4da;text-transform:uppercase}
+.batch-box p{margin:0 0 9px;color:var(--muted);font-size:11px;line-height:1.45}
+.batch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:9px}
+.batch-cell{border:1px solid var(--line);border-radius:8px;padding:7px 8px;background:rgba(7,12,20,.55)}
+.batch-cell .k{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.batch-cell .v{font-family:var(--mono);font-size:14px;color:#dbe9f9;margin-top:1px}
+.batch-cell .v.lime{color:var(--lime)} .batch-cell .v.amber{color:var(--amber)}
+.foot{margin-top:15px;color:#95a9c2;font-size:11px;line-height:1.65;display:flex;gap:14px;justify-content:space-between;flex-wrap:wrap;padding:0 2px}
+.foot .left{max-width:1100px}
+.toast{position:fixed;right:18px;bottom:18px;z-index:20;max-width:360px;padding:10px 13px;border-radius:11px;border:1px solid var(--line2);background:#0d1a2c;color:#d7e5f6;font-size:12px;box-shadow:0 14px 40px rgba(0,0,0,.4);opacity:0;transform:translateY(8px);transition:.22s;pointer-events:none}
+.toast.show{opacity:1;transform:translateY(0)}
+.toast.err{border-color:rgba(255,95,115,.55);color:#ffd2d8}
+.spinner{display:inline-block;width:12px;height:12px;border:2px solid rgba(255,255,255,.2);border-top-color:var(--lime);border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:1240px){.main-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.arena-panel{grid-column:1/-1}}
+@media (max-width:820px){.wrap{padding:12px 12px 24px}.hud{grid-template-columns:repeat(2,minmax(0,1fr))}.main-grid{grid-template-columns:1fr}.brand h1{font-size:19px}.stat .v{font-size:21px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark">✂</div>
+      <div>
+        <h1>Scalpel <span>86K</span> <span style="font-weight:400;color:var(--muted);font-size:14px">/ 零生成指针 X-Ray</span></h1>
+        <p>外框包络 · 内部镂空 · 三路路由 — 零 Token 生成的结构化抽取</p>
+      </div>
+    </div>
+    <div class="model-strip" id="modelStrip">
+      <span class="chip"><b>86,404</b> 参数</span>
+      <span class="chip cyan"><b>~318 KB</b> 权重</span>
+      <span class="chip">CPU · <b id="engineName">加载中…</b></span>
+      <span class="chip amber">混合集 ECE <b>0.0010</b></span>
+    </div>
+    <div class="controls">
+      <label class="toggle" title="Tier-1：本地 rule_demo，处理 OCR 数字、金额算式、可逆混淆邮箱（0 token）"><input type="checkbox" id="optPatch" checked/> 微创修复 <span style="color:var(--dim)">(rule_demo)</span></label>
+      <label class="toggle" title="LLM 整篇对照流：关 Live 时为模拟流；开 Live 时为真实 DeepSeek 流"><input type="checkbox" id="optBaseline" checked/> LLM 整篇对照</label>
+      <label class="toggle live" id="liveToggleLabel" title="切换到真实 DeepSeek OpenAI 兼容 API：Tier-2 短病灶局部补丁 + 整篇流式对照；失败自动回退模拟流"><input type="checkbox" id="optLive"/> Live API <span id="liveModelShort" style="color:var(--dim)">…</span></label>
+      <button class="btn primary" id="runBtn" title="Ctrl+Enter 或 R">▶ 运行抽取</button>
+    </div>
+  </header>
+
+  <section class="hud">
+    <div class="stat real"><div class="k">第一遍推理 <span class="tag-real">真实 CPU</span></div><div class="v" id="hudPass">—</div><div class="s" id="hudPassSub">等待运行</div></div>
+    <div class="stat cool"><div class="k">含微创修复 <span class="tag-real">真实</span></div><div class="v" id="hudPatch">—</div><div class="s" id="hudPatchSub">rule_demo 先跑（0 tok）· 必要时 Live LLM</div></div>
+    <div class="stat sim" id="hudLlmStat"><div class="k"><span id="hudLlmLabel">模拟 LLM 对照</span> <span class="tag-sim" id="hudLlmTag">SIMULATED</span></div><div class="v" id="hudSim">—</div><div class="s" id="hudSimSub">45 tok/s + 350ms TTFT · 不调用外部 API</div></div>
+    <div class="stat cool"><div class="k"><span id="hudSpeedLabel">相对模拟 LLM 加速</span></div><div class="v" id="hudSpeed">—</div><div class="s" id="hudSpeedSub">SIM 基线 vs 第一遍延迟</div></div>
+  </section>
+
+  <main class="main-grid">
+    <section class="panel doc-panel">
+      <div class="panel-head">
+        <div class="panel-title"><span class="num">01</span> 脏数据原文</div>
+        <button class="btn ghost" id="editToggle">✎ 编辑原文</button>
+      </div>
+      <div class="panel-body">
+        <div class="case-toolbar">
+          <span class="case-label">测试用例</span>
+          <div class="case-chips" id="caseChips"></div>
+        </div>
+        <div class="case-desc" id="caseDesc">正在加载测试用例…</div>
+        <div class="doc-meta"><span id="docMeta">文本长度：— · 字段：5 个</span><span id="scanState">空闲</span></div>
+        <div class="xray-wrap" id="xrayWrap">
+          <svg id="arcs" aria-hidden="true"></svg>
+          <pre id="xray" tabindex="0"></pre>
+          <textarea id="editor" class="src-editor" spellcheck="false" aria-label="可编辑原文"></textarea>
+        </div>
+        <div class="editor-actions">
+          <span class="hint" id="docHint">高亮 span 来自 86K 模型真实推理；红色删除线为 q_keep 挖除的噪声。原文保持英文 ASCII（模型字符词表限制），界面与用例说明为中文。</span>
+        </div>
+        <div class="doc-legend">
+          <div class="legend-box">
+            <div class="legend-title">图例：怎么看这块原文</div>
+            <div class="legend-row"><span class="legend-dot"></span><span><b>CLEAN 干净</b> — 原文直接切片或碎片缝合，零生成</span></div>
+            <div class="legend-row"><span class="legend-dot amber"></span><span><b>DIRTY_PATCH 脏数据</b> — 模型定位病灶 span；先由本地 <code>rule_demo</code> 修复（0 tok），仍无法处理才走 Live LLM</span></div>
+            <div class="legend-row"><span class="legend-dot cyan"></span><span><b>STITCH ARC 缝合弧线</b> — <code>q_keep</code> 保留两段、挖掉中间噪声</span></div>
+            <div class="legend-row"><span class="legend-dot red"></span><span><b>NULL 拒答</b> — 路由不发指针，诱饵被忽略</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel result-panel">
+      <div class="panel-head">
+        <div class="panel-title"><span class="num">02</span> 外科抽取结果</div>
+        <span class="chip" style="padding:3px 8px"><b id="routeSummary">—</b></span>
+      </div>
+      <div class="panel-body">
+        <div class="result-list" id="resultList"></div>
+        <div class="json-box">
+          <div class="json-head"><span>输出 JSON</span><button class="btn ghost" id="copyJson" style="padding:3px 7px;font-size:10px">复制</button></div>
+          <pre id="jsonOut">// 等待运行…</pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel arena-panel">
+      <div class="panel-head">
+        <div class="panel-title"><span class="num">03</span> 对照竞技场</div>
+        <span class="chip amber" id="arenaModeChip" style="padding:3px 8px"><b id="arenaModeBadge">SIM 模拟基线</b></span>
+      </div>
+      <div class="panel-body">
+        <div class="arena-row">
+          <div class="r-top"><span>Scalpel v2 · 第一遍推理 <span class="tag-real">真实</span></span><b id="arenaPass">—</b></div>
+          <div class="r-sub">86K 指针模型单次前向 + 外框/镂空解码（CPU）</div>
+          <div class="bar real"><i id="barPass"></i></div>
+        </div>
+        <div class="arena-row">
+          <div class="r-top"><span>Scalpel v2 · 含微创修复 <span class="tag-real">真实</span></span><b id="arenaPatch">—</b></div>
+          <div class="r-sub" id="arenaPatchSub">rule_demo 先跑（0 tok）· 只有 needs_llm 才调 Live LLM</div>
+          <div class="bar real"><i id="barPatch"></i></div>
+        </div>
+        <div class="arena-row">
+          <div class="r-top"><span>无镂空消融 No-Carve <span class="tag-real">真实</span></span><b id="arenaAblate">—</b></div>
+          <div class="r-sub">同一模型，不做 q_keep 挖空，直接切外框</div>
+          <div class="bar ablate"><i id="barAblate"></i></div>
+        </div>
+        <div class="arena-row">
+          <div class="r-top"><span><span id="arenaLlmLabel">模拟 LLM 流</span> <span class="tag-sim" id="arenaLlmTag">SIMULATED</span></span><b id="arenaSim">—</b></div>
+          <div class="r-sub" id="simSub">45 tok/s + 350 ms TTFT 视觉对照 · 不调用外部 API</div>
+          <div class="bar sim" id="simBar"><i id="barSim"></i></div>
+        </div>
+        <div class="stream-box">
+          <div class="stream-head"><span id="streamTitle">模拟 LLM JSON 流</span><span id="simTokens">0 tok</span></div>
+          <pre id="simStream">// 第一遍推理后开始输出对照流…</pre>
+        </div>
+        <div class="sim-note" id="llmNote">检测到 Live 配置时默认开启真实 LLM 对照；关闭 Live 或 API 失败时自动使用标注清楚的模拟流兜底。真实调用会记录 TTFT、输入/输出 token 与费用估算。</div>
+
+        <div class="batch-box">
+          <h3>🔥 1,000 篇批量基准</h3>
+          <p>在当前机器 CPU 上真实运行 86K 引擎处理 1,000 篇混合用例；不触发 LLM 调用。</p>
+          <button class="btn danger" id="batchBtn">▶ 运行 1,000 篇基准</button>
+          <div class="batch-grid" id="batchGrid" style="display:none">
+            <div class="batch-cell"><div class="k">真实总耗时</div><div class="v lime" id="bTotal">—</div></div>
+            <div class="batch-cell"><div class="k">吞吐</div><div class="v lime" id="bRate">—</div></div>
+            <div class="batch-cell"><div class="k">无需微创的文档</div><div class="v" id="bNoPatch">—</div></div>
+            <div class="batch-cell"><div class="k">脏字段 / 缺失字段</div><div class="v amber" id="bDirtyNull">—</div></div>
+          </div>
+          <div class="sim-note" id="batchNote" style="display:none"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="left">口径说明：所有原文均为合成 ASCII 英文发票（86K 字符模型词表 0–127，暂不支持中文原文）；界面、测试用例说明与预期为中文。86K 模型在留出合成测试集上报告 100% 混合字段成功率、ECE 0.0010。Tier-1 使用本地 <b>rule_demo</b>（0 tok）；Tier-2 只把未解决的短病灶 + 参考日期发给 Live DeepSeek；<code>date</code> 字段是开票日期（不是到期日），<code>Net 15 from receipt</code> 应取参考开票日期。整篇对照在 Live 开启时是真实流式调用并记录真实 TTFT/usage/费用估算，关闭或失败时为明确标注的模拟流。</div>
+    <div>HackFlows Labs · Scalpel v2 · <span id="footEngine">加载中</span></div>
+  </footer>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+const $ = (s) => document.querySelector(s);
+const $$ = (s) => Array.from(document.querySelectorAll(s));
+const FIELD_LABELS = {
+  vendor: "供应商 vendor", invoice_no: "发票号 invoice_no", date: "开票日期 date",
+  total_amount: "总金额 total_amount", email: "邮箱 email",
+};
+const state = {
+  fields: ["vendor", "invoice_no", "date", "total_amount", "email"],
+  routeNames: ["CLEAN", "DIRTY_PATCH", "NULL"],
+  meta: null, liveMeta: null, presets: {}, cases: [], activeCase: "kitchen",
+  baseText: "", currentText: "", editing: false,
+  controller: null, runSeq: 0, lastResult: null, lastNoCarve: null,
+  patched: {}, patchEvent: null, sim: null, running: false, batchRunning: false,
+  scanTimer: null,
+};
+
+function esc(s) {
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function fmtMs(ms) {
+  if (ms == null || !isFinite(ms)) return "—";
+  return (ms < 10 ? ms.toFixed(2) : ms.toFixed(1)) + " ms";
+}
+function fmtCny(c) {
+  if (c == null || !isFinite(c)) return "—";
+  return "¥" + Number(c).toFixed(5);
+}
+function llmModelName() {
+  const m = state.liveMeta;
+  return (m && (m.model_display || m.model)) || "DeepSeek-V4.1-Flash";
+}
+function setLlmLabels(kind) {
+  const isLive = kind === "live" || kind === "live-pending";
+  const isFallback = kind === "sim-fallback";
+  const isDisabled = kind === "disabled";
+  const hudTag = $("#hudLlmTag"), arenaTag = $("#arenaLlmTag");
+  $("#hudLlmStat").classList.toggle("is-live", isLive);
+  $("#hudLlmLabel").textContent = isLive ? "真实 LLM API" : "模拟 LLM 对照";
+  hudTag.className = isLive ? "tag-real" : "tag-sim";
+  hudTag.textContent = isDisabled ? "关闭" : isLive ? "LIVE API" : (isFallback ? "SIM · 回退" : "SIMULATED");
+  $("#arenaLlmLabel").textContent = isDisabled ? "LLM 对照流"
+    : isLive ? "DeepSeek 实时对照" : (isFallback ? "模拟兜底流" : "模拟 LLM 流");
+  arenaTag.className = isLive ? "tag-real" : "tag-sim";
+  arenaTag.textContent = hudTag.textContent;
+  $("#streamTitle").textContent = isDisabled ? "LLM 对照已关闭"
+    : isLive ? "DeepSeek 实时 JSON 流" : "模拟 LLM JSON 流";
+  $("#simBar").className = "bar " + (isLive ? "live" : "sim");
+  const modeChip = $("#arenaModeChip"), modeBadge = $("#arenaModeBadge");
+  if (modeChip && modeBadge) {
+    modeChip.className = "chip " + (isLive ? "live" : "amber");
+    modeBadge.textContent = isDisabled ? "LLM 对照已关闭"
+      : isLive ? "LIVE API · 真实 TTFT + usage"
+      : (isFallback ? "SIM 回退 · 已标注" : "SIM 模拟基线");
+  }
+  $("#hudSpeedLabel").textContent = isLive ? "相对真实 LLM 加速"
+    : (isFallback ? "相对模拟兜底加速" : "相对模拟 LLM 加速");
+}
+function setLlmNoteLive(done) {
+  const m = state.liveMeta || {};
+  const price = m.input_per_m_cny != null
+    ? `费用按官方 list price 估算（高峰、缓存未命中）：输入 ¥${m.input_per_m_cny}/M、输出 ¥${m.output_per_m_cny}/M；空闲时段约 ¥1/¥4，实际账单以 DeepSeek 平台为准。`
+    : "Token 数来自 API 返回的真实 usage；费用为 list price 估算。";
+  $("#llmNote").innerHTML = `LIVE API · ${esc(llmModelName())}（${esc(m.base_url || "")}）。` +
+    `Tier-2 只发送未解决的短病灶 + 参考开票日期；右侧真实流式抽取整篇，记录真实 TTFT、输入/输出 token 与费用估算。` +
+    `${price} ${done ? "调用已完成。" : "若 Live 失败，后端会自动回退到标注清楚的模拟流。"}`;
+}
+function showToast(msg, isErr) {
+  const el = $("#toast");
+  el.textContent = msg;
+  el.className = "toast show" + (isErr ? " err" : "");
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => { el.className = "toast"; }, 2600);
+}
+function setHud(id, txt) { $(id).textContent = txt; }
+
+async function readSSE(response, onEvent) {
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let buf = "";
+  while (true) {
+    const { value, done } = await reader.read();
+    if (done) break;
+    buf += decoder.decode(value, { stream: true }).replace(/\r\n/g, "\n");
+    let idx;
+    while ((idx = buf.indexOf("\n\n")) >= 0) {
+      const frame = buf.slice(0, idx);
+      buf = buf.slice(idx + 2);
+      let ev = "message";
+      const dataLines = [];
+      for (const line of frame.split("\n")) {
+        if (line.startsWith("event:")) ev = line.slice(6).trim();
+        else if (line.startsWith("data:")) dataLines.push(line.slice(5).trimStart());
+      }
+      if (!dataLines.length) continue;
+      try { onEvent(ev, JSON.parse(dataLines.join("\n"))); }
+      catch (err) { console.error("SSE parse error", err, frame); }
+    }
+  }
+}
+
+function computeJson(result, patched) {
+  const obj = {};
+  for (const f of state.fields) {
+    const row = result.fields[f];
+    if (row.route_name === "CLEAN") obj[f] = row.value;
+    else if (row.route_name === "NULL") obj[f] = null;
+    else {
+      const p = patched[f];
+      obj[f] = (p && p.value) ? p.value : row.value;
+    }
+  }
+  return obj;
+}
+
+function renderJson(result, patched) {
+  $("#jsonOut").textContent = JSON.stringify(computeJson(result, patched), null, 2);
+}
+
+function routeSummaryText(result) {
+  const counts = { CLEAN: 0, DIRTY_PATCH: 0, NULL: 0 };
+  for (const f of state.fields) counts[result.fields[f].route_name]++;
+  return `干净 ${counts.CLEAN} · 脏数据 ${counts.DIRTY_PATCH} · 拒答 ${counts.NULL}`;
+}
+
+function renderCards(result, patched) {
+  const list = $("#resultList");
+  const html = state.fields.map((f, idx) => {
+    const row = result.fields[f];
+    const r = row.route_name;
+    const p = patched[f];
+    const patchedOk = r === "DIRTY_PATCH" && p && p.value && !p.needs_llm;
+    const badgeCls = r === "CLEAN" ? "clean" : r === "DIRTY_PATCH" ? (patchedOk ? "patched" : "dirty") : "null";
+    const badgeTxt = r === "CLEAN" ? "干净 CLEAN" : r === "DIRTY_PATCH" ? (patchedOk ? "已修复 PATCHED ✓" : "脏数据 DIRTY_PATCH") : "拒答 NULL";
+    let valHtml = "";
+    const modeTxt = p ? ((p.mode || "rule_demo") + (p.tokens && p.tokens.total ? ` · ${p.tokens.total} tok` : "") + (p.cost_cny ? ` · ${fmtCny(p.cost_cny)}` : "")) : "rule_demo";
+    if (r === "CLEAN") {
+      valHtml = `<div class="field-val clean">${esc(row.value)}</div>`;
+    } else if (r === "DIRTY_PATCH") {
+      if (patchedOk) {
+        valHtml = `<div class="field-val patched">${esc(p.value)}</div>
+          <div class="diff"><span class="old">${esc(p.raw)}</span><span class="arr">→</span><span class="new">${esc(p.value)}</span><span class="mode">${esc(modeTxt)}</span></div>`;
+      } else if (p && p.needs_llm) {
+        const why = p.live_error ? "Live 调用失败" : "需要 LLM 微创";
+        valHtml = `<div class="field-val dirty">${esc(row.value)}</div>
+          <div class="diff"><span class="old">${esc(p.raw)}</span><span class="arr">→</span><span style="color:var(--amber)">${why}</span><span class="mode">${esc(p.mode || "rule_demo")}</span></div>`;
+      } else {
+        valHtml = `<div class="field-val dirty">${esc(row.value)}</div>
+          <div class="diff"><span class="mode">病灶已锁定 · 等待微创修复…</span></div>`;
+      }
+    } else {
+      valHtml = `<div class="field-val null">null</div>`;
+    }
+    const spanTxt = row.span ? `字节 ${row.span[0]}–${row.span[1]}` : "未输出指针";
+    const fragTxt = r === "NULL" ? "0 段" : `${row.fragments.length} 段${row.excised.length ? ` · 挖除 ${row.excised.length} 段` : ""}`;
+    const pct = Math.max(0, Math.min(100, row.confidence * 100)).toFixed(1);
+    return `<div class="field-card" data-field="${f}" style="animation:bloom .35s ease both;animation-delay:${idx * 42}ms">
+      <div class="field-top"><span class="field-name">${esc(FIELD_LABELS[f] || f)}</span><span class="badge ${badgeCls}">${badgeTxt}</span></div>
+      ${valHtml}
+      <div class="field-foot"><span>${spanTxt} · ${fragTxt}</span><span class="conf" title="字段级置信度"><span class="conf-bar"><span class="conf-fill" style="width:${pct}%"></span></span><span>${row.confidence.toFixed(3)}</span></span></div>
+    </div>`;
+  }).join("");
+  list.innerHTML = html;
+  $("#routeSummary").textContent = routeSummaryText(result);
+}
+
+function renderBootstrapMeta(meta, truth) {
+  state.meta = meta;
+  state.fields = meta.fields || state.fields;
+  state.routeNames = meta.route_names || state.routeNames;
+  $("#engineName").textContent = meta.engine;
+  $("#footEngine").textContent = `${meta.engine} · ${meta.params.toLocaleString()} 参数 · 基准 ${meta.bench_ms} ms`;
+  $("#modelStrip").innerHTML = `<span class="chip"><b>${meta.params.toLocaleString()}</b> 参数</span>
+    <span class="chip cyan"><b>${(meta.weights_bytes / 1024).toFixed(0)} KB</b> 权重</span>
+    <span class="chip">CPU · <b>${esc(meta.engine)}</b></span>
+    <span class="chip amber">混合集 ECE <b>0.0010</b></span>`;
+  $("#docMeta").textContent = `文本长度：${state.currentText.length} 字符 · 字段：${state.fields.length} 个`;
+  state.liveMeta = meta.live || { available: false };
+  const liveBox = $("#optLive"), liveLbl = $("#liveToggleLabel");
+  if (state.liveMeta.available) {
+    liveBox.disabled = false; liveBox.checked = true;
+    $("#optBaseline").checked = true;
+    liveLbl.classList.remove("disabled");
+    $("#liveModelShort").textContent = state.liveMeta.model_display || state.liveMeta.model || "live";
+    liveLbl.title = `实时 API：${llmModelName()} @ ${state.liveMeta.base_url || ""} — 短病灶微创 + 整篇真实流式对照`;
+  } else {
+    liveBox.disabled = true; liveBox.checked = false;
+    liveLbl.classList.add("disabled");
+    $("#liveModelShort").textContent = "不可用";
+    liveLbl.title = "未配置 Live API，只使用模拟/规则兜底";
+  }
+}
+
+function renderCases() {
+  const box = $("#caseChips");
+  if (!box) return;
+  box.innerHTML = state.cases.map((c, idx) => {
+    const num = c.title.split(" ")[0];
+    const name = c.title.replace(/^\d+\s*/, "");
+    return `<button class="btn case-chip${c.id === state.activeCase ? " active" : ""}" data-case="${esc(c.id)}" title="${esc(c.desc)}"><b>${esc(num)}</b>${esc(name)}</button>`;
+  }).join("");
+  const active = state.cases.find(c => c.id === state.activeCase) || state.cases[0];
+  if (active) {
+    $("#caseDesc").innerHTML = `<b>${esc(active.title)}</b><span class="case-tag">${esc(active.tag || "")}</span>${esc(active.desc || "")}` +
+      `<span class="case-expect">预期：${esc(active.expect || "")}</span>`;
+  }
+}
+
+function resetRunUI(text) {
+  const live = $("#optLive").checked && state.liveMeta && state.liveMeta.available;
+  const baselineOn = $("#optBaseline").checked;
+  setLlmLabels(!baselineOn ? "disabled" : (live ? "live-pending" : "sim"));
+  state.lastResult = null; state.lastNoCarve = null; state.patched = {}; state.patchEvent = null; state.sim = null;
+  $("#resultList").innerHTML = `<div style="padding:34px 12px;text-align:center;color:var(--muted);font-family:var(--mono);font-size:12px"><span class="spinner"></span>86K 指针引擎正在扫描 768 个字符槽…</div>`;
+  $("#jsonOut").textContent = "// 抽取中…";
+  $("#routeSummary").textContent = "—";
+  $("#hudPass").textContent = "…"; $("#hudPassSub").textContent = "正在运行真实 CPU 推理";
+  $("#hudPatch").textContent = "…"; $("#hudPatchSub").textContent = live ? "先 rule_demo（0 tok）；未解决病灶走 Live LLM" : "本地 rule_demo 微创 · 0 tok";
+  $("#hudSim").textContent = !baselineOn ? "关闭" : (live ? "等待第一遍推理…" : "…");
+  $("#hudSimSub").textContent = !baselineOn ? "LLM 整篇对照已关闭"
+    : live ? `真实 API · ${llmModelName()} · TTFT + usage` : "45 tok/s + 350ms TTFT · 不调用外部 API";
+  $("#hudSpeed").textContent = "—";
+  $("#hudSpeedSub").textContent = !baselineOn ? "LLM 对照已关闭"
+    : live ? "真实 LLM 总耗时 vs 第一遍延迟" : "SIM 基线 vs 第一遍延迟";
+  $("#arenaPass").textContent = "…"; $("#arenaPatch").textContent = "…"; $("#arenaAblate").textContent = "…"; $("#arenaSim").textContent = "…";
+  $("#arenaPatchSub").textContent = live ? "rule_demo 0 tok 先跑 · 只有 needs_llm 才调 Live LLM" : "真实服务端耗时 · rule_demo 0 tok";
+  ["#barPass", "#barPatch", "#barAblate", "#barSim"].forEach(id => { $(id).style.width = "0%"; });
+  $("#simStream").textContent = !baselineOn ? "// 本次运行关闭了 LLM 整篇对照"
+    : live ? "// 第一遍推理后开始真实 API 流式输出…" : "// 第一遍推理后开始模拟对照流…";
+  $("#simTokens").textContent = !baselineOn ? "关闭" : (live ? "等待 usage…" : "0 tok");
+  $("#simSub").textContent = !baselineOn ? "LLM 整篇对照已关闭"
+    : live ? `真实 API · ${llmModelName()} · 流式 TTFT + usage` : "45 tok/s + 350 ms TTFT 视觉对照 · 不调用外部 API";
+  if (baselineOn && live) setLlmNoteLive(false);
+  else if (baselineOn) $("#llmNote").innerHTML = `为什么默认有模拟流？为了离线/断网也能顺畅演示，Sim 留作兜底。打开 <b>Live API</b> 后会真实调用 DeepSeek-V4.1-Flash：Tier-2 处理未解决病灶，右侧整篇流式对照记录真实 TTFT 与 API usage；Live 失败会自动回退并标成模拟兜底。`;
+  $("#scanState").textContent = "扫描中…";
+  $("#arcs").innerHTML = "";
+  $("#xrayWrap").removeAttribute("data-focus");
+  if (text != null) {
+    $("#docMeta").textContent = `文本长度：${text.length} 字符 · 字段：5 个`;
+    $("#xray").textContent = text;
+  }
+}
+
+function renderXray(text, result) {
+  const items = [];
+  state.fields.forEach((f, fi) => {
+    const row = result.fields[f];
+    if (!row || row.route_name === "NULL") return;
+    row.excised.forEach(([a, b]) => items.push({ start: a, end: b + 1, type: "gap", field: f, fi }));
+    row.fragments.forEach(([a, b], k) => items.push({
+      start: a, end: b + 1, type: row.route_name === "DIRTY_PATCH" ? "dirty" : "clean",
+      field: f, fi, frag: k,
+    }));
+  });
+  items.sort((a, b) => (a.start - b.start) || ((a.type === "gap" ? 0 : 1) - (b.type === "gap" ? 0 : 1)));
+  let html = "", pos = 0;
+  for (const it of items) {
+    const s = Math.max(0, Math.min(text.length, it.start));
+    const e = Math.max(s, Math.min(text.length, it.end));
+    if (s < pos || e <= s) continue;
+    html += esc(text.slice(pos, s));
+    if (it.type === "gap") {
+      html += `<span class="gap field-${it.field}" data-field="${it.field}">${esc(text.slice(s, e))}</span>`;
+    } else {
+      html += `<span class="hl hl-${it.type} field-${it.field}" id="frag-${it.field}-${it.frag}" data-field="${it.field}" style="--i:${it.fi}">${esc(text.slice(s, e))}</span>`;
+    }
+    pos = e;
+  }
+  html += esc(text.slice(pos));
+  $("#xray").innerHTML = html || " ";
+  const wrap = $("#xrayWrap");
+  wrap.classList.remove("scanning");
+  void wrap.offsetWidth;
+  wrap.classList.add("scanning");
+  clearTimeout(state.scanTimer);
+  state.scanTimer = setTimeout(() => wrap.classList.remove("scanning"), 760);
+  requestAnimationFrame(() => requestAnimationFrame(drawArcs));
+}
+
+function drawArcs() {
+  const svg = $("#arcs");
+  svg.innerHTML = "";
+  if (state.editing || !state.lastResult) return;
+  const wrap = $("#xrayWrap");
+  const wr = wrap.getBoundingClientRect();
+  if (wr.width < 10 || wr.height < 10) return;
+  svg.setAttribute("viewBox", `0 0 ${wr.width} ${wr.height}`);
+  for (const f of state.fields) {
+    const row = state.lastResult.fields[f];
+    if (!row || row.fragments.length < 2) continue;
+    const els = row.fragments.map((_, k) => document.getElementById(`frag-${f}-${k}`)).filter(Boolean);
+    for (let i = 0; i + 1 < els.length; i++) {
+      const r1 = els[i].getBoundingClientRect(), r2 = els[i + 1].getBoundingClientRect();
+      if (!r1.width || !r2.width) continue;
+      const x1 = r1.right - wr.left, y1 = r1.top - wr.top + r1.height / 2;
+      const x2 = r2.left - wr.left, y2 = r2.top - wr.top + r2.height / 2;
+      if (!isFinite(x1 + y1 + x2 + y2)) continue;
+      const gapPx = x2 - x1;
+      const sameLine = (r2.top - r1.bottom) < 26 && gapPx > 4;
+      let d, endDot;
+      if (sameLine) {
+        const lift = Math.max(10, Math.min(24, 10 + gapPx * 0.07));
+        const dx = Math.max(8, Math.min(36, gapPx * 0.28));
+        d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} C ${(x1 + dx).toFixed(1)} ${(y1 - lift).toFixed(1)}, ${(x2 - dx).toFixed(1)} ${(y2 - lift).toFixed(1)}, ${x2.toFixed(1)} ${y2.toFixed(1)}`;
+        endDot = [x2, y2];
+      } else {
+        // Wrapped fragments: route a clean margin rail below the second line.
+        const railX = Math.max(x1 + 16, wr.width - 11);
+        const railY = (r2.bottom - wr.top) + 7;
+        const leftX = Math.max(10, (r2.left - wr.left) - 5);
+        d = `M ${x1.toFixed(1)} ${y1.toFixed(1)} L ${(railX - 8).toFixed(1)} ${y1.toFixed(1)} Q ${railX.toFixed(1)} ${y1.toFixed(1)} ${railX.toFixed(1)} ${(y1 + 8).toFixed(1)} L ${railX.toFixed(1)} ${(railY - 8).toFixed(1)} Q ${railX.toFixed(1)} ${railY.toFixed(1)} ${(railX - 8).toFixed(1)} ${railY.toFixed(1)} L ${(leftX - 4).toFixed(1)} ${railY.toFixed(1)} Q ${leftX.toFixed(1)} ${railY.toFixed(1)} ${leftX.toFixed(1)} ${(railY - 6).toFixed(1)} L ${leftX.toFixed(1)} ${y2.toFixed(1)}`;
+        endDot = [leftX, y2];
+      }
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", d);
+      path.setAttribute("class", "arc-path");
+      path.style.animationDelay = `${180 + i * 90}ms`;
+      svg.appendChild(path);
+      for (const [cx, cy] of [[x1, y1], endDot]) {
+        const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        dot.setAttribute("cx", cx.toFixed(1)); dot.setAttribute("cy", cy.toFixed(1));
+        dot.setAttribute("r", "2.3"); dot.setAttribute("class", "arc-dot");
+        svg.appendChild(dot);
+      }
+    }
+  }
+}
+
+function focusField(field) {
+  const wrap = $("#xrayWrap");
+  if (!field) { wrap.removeAttribute("data-focus"); return; }
+  const spans = wrap.querySelectorAll(`.hl[data-field="${field}"]`);
+  if (!spans.length) { wrap.removeAttribute("data-focus"); return; }
+  wrap.dataset.focus = "1";
+  wrap.querySelectorAll(".hl, .gap").forEach(el => el.classList.toggle("focus", el.dataset.field === field));
+}
+
+let resizeTimer = null;
+window.addEventListener("resize", () => {
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(drawArcs, 120);
+});
+
+function updateBars() {
+  const pass = state.lastResult ? state.lastResult.latency_ms : 0;
+  const ablate = state.lastNoCarve ? state.lastNoCarve.latency_ms : 0;
+  let patch = state.patchEvent ? state.patchEvent.elapsed_ms : (state.lastResult && !state.patchEvent ? pass : 0);
+  let sim = state.sim ? (state.sim.simMs || state.sim.total_ms || 0) : 0;
+  const max = Math.max(pass, ablate, patch, sim, 1);
+  const pct = v => Math.max(v > 0 ? 3 : 0, Math.min(100, 100 * v / max));
+  $("#barPass").style.width = pct(pass) + "%";
+  $("#barAblate").style.width = pct(ablate) + "%";
+  $("#barPatch").style.width = pct(patch) + "%";
+  if (state.sim && state.sim.active && !state.sim.done) {
+    if (state.sim.kind === "live") {
+      $("#barSim").style.width = "38%";
+    } else {
+      const prog = state.sim.total ? state.sim.tokens / state.sim.total : 0;
+      $("#barSim").style.width = Math.max(3, 100 * (state.sim.simMs || 0) / max * prog) + "%";
+    }
+  } else {
+    $("#barSim").style.width = pct(sim) + "%";
+  }
+}
+
+function handleRaceEvent(ev, data, text) {
+  if (ev === "meta") {
+    if (data.meta) {
+      state.meta = data.meta;
+      if (data.meta.live) state.liveMeta = data.meta.live;
+      $("#engineName").textContent = data.meta.engine;
+    }
+    return;
+  }
+  if (ev === "scalpel_pass1") {
+    const result = data.result;
+    const live = $("#optLive").checked && state.liveMeta && state.liveMeta.available;
+    state.lastResult = result; state.lastNoCarve = data.no_carve.result;
+    state.patched = {}; state.patchEvent = null;
+    renderCards(result, {});
+    renderJson(result, {});
+    renderXray(text, result);
+    $("#routeSummary").textContent = routeSummaryText(result);
+    $("#hudPass").textContent = fmtMs(result.latency_ms);
+    $("#hudPassSub").textContent = `${state.meta.params.toLocaleString()} 参数 · ${text.length} 字符${result.truncated ? " · 已截断到 768" : ""}`;
+    $("#arenaPass").textContent = fmtMs(result.latency_ms);
+    $("#arenaAblate").textContent = fmtMs(data.no_carve.result.latency_ms);
+    const dirtyCount = state.fields.filter(f => result.fields[f].route_name === "DIRTY_PATCH").length;
+    if (dirtyCount === 0) {
+      $("#hudPatch").textContent = fmtMs(result.latency_ms);
+      $("#hudPatchSub").textContent = "0 个脏字段 · 无需微创";
+      $("#arenaPatch").textContent = fmtMs(result.latency_ms) + " · 无需微创";
+      $("#arenaPatchSub").textContent = "0 个 DIRTY_PATCH 字段 · 0 tok";
+    } else if (!$("#optPatch").checked) {
+      $("#hudPatch").textContent = "已跳过";
+      $("#hudPatchSub").textContent = `${dirtyCount} 个脏字段 · 已关闭微创`;
+      $("#arenaPatch").textContent = "已跳过";
+      $("#arenaPatchSub").textContent = "已关闭微创";
+    } else {
+      $("#hudPatch").textContent = "修复中…";
+      $("#hudPatchSub").textContent = live
+        ? `${dirtyCount} 个脏字段 · 先 rule_demo，未解决再走 Live LLM`
+        : `${dirtyCount} 个脏字段 · 交给本地 rule_demo`;
+      $("#arenaPatch").textContent = "修复中…";
+      $("#arenaPatchSub").textContent = live
+        ? "rule_demo 0 tok → 仅 needs_llm 调用 Live LLM"
+        : "真实服务端耗时 · rule_demo 0 tok";
+    }
+    if (!$("#optBaseline").checked) {
+      $("#hudSim").textContent = "关闭";
+      $("#hudSimSub").textContent = "LLM 整篇对照已关闭";
+      $("#arenaSim").textContent = "已关闭";
+      $("#simStream").textContent = "// 本次运行关闭了 LLM 整篇对照";
+    }
+    $("#scanState").textContent = `X-Ray 就绪 · ${dirtyCount} 个病灶`;
+    updateBars();
+    return;
+  }
+  if (ev === "scalpel_patch_done") {
+    state.patched = data.patched_fields || {};
+    state.patchEvent = data;
+    if (state.lastResult) {
+      renderCards(state.lastResult, state.patched);
+      renderJson(state.lastResult, state.patched);
+      for (const [f, p] of Object.entries(state.patched)) {
+        if (p && p.value && !p.needs_llm) {
+          document.querySelectorAll(`.hl-dirty[data-field="${f}"]`).forEach(el => el.classList.add("patched"));
+        }
+      }
+    }
+    const lt = data.live_totals || {};
+    const liveUsed = data.live_used || 0;
+    $("#hudPatch").textContent = fmtMs(data.elapsed_ms);
+    $("#hudPatchSub").textContent = liveUsed
+      ? `rule_demo 0 tok + Live ${lt.total_tokens || 0} tok · ${fmtCny(lt.cost_cny || 0)}`
+      : `微创 ${fmtMs(data.patch_ms)} · rule_demo 0 tok`;
+    $("#arenaPatch").textContent = fmtMs(data.elapsed_ms) + (liveUsed ? " · Live" : " · 规则");
+    $("#arenaPatchSub").textContent = liveUsed
+      ? `真实耗时 · rule_demo 0 tok + Live ${lt.total_tokens || 0} tok（${data.live_model || "live"}）`
+      : "真实耗时 · rule_demo 0 tok";
+    if (liveUsed > 0) showToast(`Live 局部微创成功 · ${lt.total_tokens || 0} tok · ${fmtCny(lt.cost_cny || 0)}`);
+    updateBars();
+    return;
+  }
+  if (ev === "baseline_start") {
+    const fb = !!data.fallback;
+    setLlmLabels(fb ? "sim-fallback" : "sim");
+    state.sim = { kind: "sim", fallback: fb, total: data.total_tokens_estimate,
+                  simMs: data.simulated_total_ms, tokens: 0, active: true, done: false };
+    $("#simStream").textContent = "";
+    $("#simTokens").textContent = `估算 ${data.total_tokens_estimate} tok`;
+    $("#arenaSim").textContent = "流式输出中…";
+    $("#hudSim").textContent = "流式输出中…";
+    $("#hudSimSub").textContent = fb ? "模拟回退 · Live 失败 · 45 tok/s"
+      : "模拟 · 45 tok/s + 350ms TTFT";
+    $("#simSub").textContent = fb ? `模拟回退 · 估算 ${data.total_tokens_estimate} tok · 未调用 API`
+      : `模拟 · 估算 ${data.total_tokens_estimate} tok · 未调用 API`;
+    if (fb) {
+      $("#llmNote").innerHTML = "真实 API 调用失败 —— 当前右侧是<b>明确标注的模拟回退流</b>（45 tok/s + 350 ms TTFT，不调用 API）。网络/API 恢复后可切回 Live 重试。";
+    }
+    updateBars();
+    return;
+  }
+  if (ev === "baseline_chunk") {
+    if (!state.sim) state.sim = { kind: "sim", fallback: !!data.fallback, total: data.tokens_so_far, simMs: 0, tokens: 0, active: true, done: false };
+    state.sim.tokens = data.tokens_so_far;
+    state.sim.total = Math.max(state.sim.total || 1, data.tokens_so_far);
+    const box = $("#simStream");
+    box.textContent += data.delta;
+    box.scrollTop = box.scrollHeight;
+    $("#simTokens").textContent = `${data.tokens_so_far} tok · ${Math.round(data.elapsed_ms)} ms`;
+    $("#arenaSim").textContent = `${data.tokens_so_far} tok…`;
+    $("#hudSim").textContent = `${data.tokens_so_far} tok…`;
+    updateBars();
+    return;
+  }
+  if (ev === "baseline_done") {
+    if (!state.sim) state.sim = { kind: "sim", fallback: !!data.fallback, total: data.total_tokens_estimate, simMs: data.simulated_total_ms, active: true, done: false };
+    const fb = !!data.fallback || !!state.sim.fallback;
+    state.sim.simMs = data.simulated_total_ms; state.sim.active = false; state.sim.done = true;
+    setLlmLabels(fb ? "sim-fallback" : "sim");
+    const tokens = data.total_tokens_estimate;
+    $("#simStream").textContent += "\n// [模拟流结束 — 未调用外部 LLM API]";
+    $("#simTokens").textContent = `${tokens} tok · ${fb ? "模拟回退" : "模拟"}`;
+    $("#simSub").textContent = `${fb ? "模拟回退" : "模拟"} · ${tokens} tok · 估算 ${fmtMs(data.simulated_total_ms)}`;
+    $("#arenaSim").textContent = fmtMs(data.simulated_total_ms) + (fb ? " SIM-回退" : " SIM");
+    $("#hudSim").textContent = fmtMs(data.simulated_total_ms);
+    $("#hudSimSub").textContent = `${fb ? "模拟回退" : "模拟"} · ${tokens} tok @45 tok/s + 350ms TTFT`;
+    if (state.lastResult) {
+      const speed = data.simulated_total_ms / Math.max(state.lastResult.latency_ms, 0.001);
+      $("#hudSpeed").textContent = speed.toFixed(speed >= 100 ? 0 : 1) + "×";
+      $("#hudSpeedSub").textContent = `${fb ? "模拟回退" : "模拟 LLM"} vs 第一遍 ${fmtMs(state.lastResult.latency_ms)}`;
+    }
+    updateBars();
+    return;
+  }
+  if (ev === "live_baseline_start") {
+    setLlmLabels("live");
+    state.sim = { kind: "live", active: true, done: false, total: null, tokens: 0, simMs: 0,
+                  model: data.model_display || data.model || llmModelName() };
+    $("#simStream").textContent = "";
+    $("#simTokens").textContent = "等待 API usage…";
+    $("#arenaSim").textContent = "等待 TTFT…";
+    $("#hudSim").textContent = "流式生成中…";
+    $("#hudSimSub").textContent = `真实 API · ${state.sim.model} · TTFT + usage`;
+    $("#simSub").textContent = `真实 API · ${state.sim.model} · 流式输出`;
+    $("#hudSpeed").textContent = "—";
+    $("#hudSpeedSub").textContent = "真实 LLM 总耗时 vs 第一遍延迟";
+    setLlmNoteLive(false);
+    updateBars();
+    return;
+  }
+  if (ev === "live_baseline_chunk") {
+    if (!state.sim || state.sim.kind !== "live") state.sim = { kind: "live", active: true, done: false, total: null, tokens: 0, model: llmModelName() };
+    const box = $("#simStream");
+    box.textContent += data.delta;
+    box.scrollTop = box.scrollHeight;
+    $("#simTokens").textContent = `${box.textContent.length} 字符 · ${fmtMs(data.elapsed_ms)}`;
+    $("#arenaSim").textContent = `${fmtMs(data.elapsed_ms)} · 输出中…`;
+    if (data.ttft_ms != null) {
+      $("#hudSim").textContent = `TTFT ${fmtMs(data.ttft_ms)}`;
+      $("#hudSimSub").textContent = `真实 · ${state.sim.model} · 已流式 ${(data.elapsed_ms / 1000).toFixed(2)}s`;
+    }
+    updateBars();
+    return;
+  }
+  if (ev === "live_baseline_done") {
+    const tok = data.tokens || { prompt: 0, completion: 0, total: 0 };
+    const cost = Number(data.cost_cny || 0);
+    const model = data.model_display || data.model || llmModelName();
+    state.sim = { kind: "live", active: false, done: true, simMs: data.total_ms, total_ms: data.total_ms,
+                  ttft_ms: data.ttft_ms, tokens: tok.total, model, usage: data.usage, parsed: data.parsed };
+    setLlmLabels("live");
+    if (data.content) $("#simStream").textContent = data.content;
+    $("#simTokens").textContent = `${tok.total} tok · ${tok.prompt}+${tok.completion} · ${fmtCny(cost)}`;
+    $("#simSub").textContent = `真实 API · ${model} · TTFT ${fmtMs(data.ttft_ms)} · 真实 usage`;
+    $("#arenaSim").textContent = `${fmtMs(data.total_ms)} · ${tok.total} tok`;
+    $("#hudSim").textContent = fmtMs(data.total_ms);
+    $("#hudSimSub").textContent = `真实 API · TTFT ${fmtMs(data.ttft_ms)} · ${tok.total} tok · ${fmtCny(cost)}`;
+    setLlmNoteLive(true);
+    if (state.lastResult) {
+      const speed = data.total_ms / Math.max(state.lastResult.latency_ms, 0.001);
+      $("#hudSpeed").textContent = speed.toFixed(speed >= 100 ? 0 : 1) + "×";
+      $("#hudSpeedSub").textContent = `真实 LLM 总耗时 vs 第一遍 ${fmtMs(state.lastResult.latency_ms)}`;
+    }
+    if (data.parsed) showToast(`真实 LLM 对照完成 · TTFT ${fmtMs(data.ttft_ms)} · ${tok.total} tok · ${fmtMs(data.total_ms)}`);
+    else showToast("真实 API 返回非 JSON —— 请检查输出流", true);
+    updateBars();
+    return;
+  }
+  if (ev === "live_baseline_error") {
+    const detail = data.detail || ("HTTP " + (data.status || "error"));
+    $("#simSub").textContent = `真实 API 失败：${detail.slice(0, 70)} · 若开启回退则切模拟流…`;
+    showToast("真实 LLM 对照失败：" + detail.slice(0, 120), true);
+    return;
+  }
+  if (ev === "live_error") {
+    const detail = data.detail || data.error || "unknown";
+    if (data.stage === "config") {
+      setLlmLabels("sim-fallback");
+      showToast(detail, true);
+    } else {
+      showToast(`Live ${data.stage || "call"} 失败：${detail.slice(0, 120)}`, true);
+    }
+    return;
+  }
+  if (ev === "error") {
+    showToast("后端错误：" + (data.detail || "unknown"), true);
+    $("#scanState").textContent = "出错";
+    return;
+  }
+  if (ev === "done") {
+    state.running = false;
+    $("#runBtn").disabled = false;
+    $("#scanState").textContent = "完成 · 真实 span 已锁定";
+  }
+}
+
+async function runRace(label) {
+  const text = state.editing ? $("#editor").value : state.currentText;
+  if (!text || !text.trim()) { showToast("原文为空，无法抽取", true); return; }
+  state.currentText = text;
+  if (state.editing) setEditing(false);
+  if (state.controller) state.controller.abort();
+  const controller = new AbortController();
+  state.controller = controller;
+  const seq = ++state.runSeq;
+  state.running = true;
+  $("#runBtn").disabled = true;
+  resetRunUI(text);
+  try {
+    const live = $("#optLive").checked && state.liveMeta && state.liveMeta.available;
+    const resp = await fetch("/api/scalpel/race", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        text, patch: $("#optPatch").checked, baseline: $("#optBaseline").checked,
+        mode: live ? "live" : "sim", sim_fallback: true,
+      }),
+      signal: controller.signal,
+    });
+    if (!resp.ok) {
+      let detail = "HTTP " + resp.status;
+      try { detail = (await resp.json()).detail || detail; } catch (_) {}
+      throw new Error(detail);
+    }
+    await readSSE(resp, (ev, data) => {
+      if (seq !== state.runSeq) return;
+      handleRaceEvent(ev, data, text);
+    });
+    if (seq === state.runSeq) { state.running = false; $("#runBtn").disabled = false; }
+  } catch (err) {
+    if (err && err.name === "AbortError") return;
+    state.running = false; $("#runBtn").disabled = false;
+    $("#scanState").textContent = "出错";
+    showToast(err.message || String(err), true);
+  }
+}
+
+function loadCase(id) {
+  const c = state.cases.find(x => x.id === id);
+  const text = c ? c.text : state.presets[id];
+  if (!text) { showToast("测试用例未加载：" + id, true); return; }
+  if ((id === "relative" || id === "kitchen") && state.liveMeta) {
+    if (state.liveMeta.available) {
+      if (!$("#optLive").checked) {
+        $("#optLive").checked = true;
+        $("#optBaseline").checked = true;
+        showToast("已开启 Live LLM → " + llmModelName());
+      }
+    } else {
+      showToast("Live API 不可用 —— rule_demo 将把相对日期标记为 needs_llm", true);
+    }
+  }
+  state.activeCase = id;
+  state.currentText = text;
+  $("#editor").value = text;
+  renderCases();
+  setEditing(false);
+  runRace(id);
+}
+
+function setEditing(on) {
+  state.editing = !!on;
+  $("#xrayWrap").classList.toggle("editing", state.editing);
+  $("#editToggle").textContent = state.editing ? "✓ 返回 X-Ray" : "✎ 编辑原文";
+  if (state.editing) {
+    $("#editor").value = state.currentText;
+    $("#docMeta").textContent = `文本长度：${state.currentText.length} 字符 · 字段：5 个 · 编辑中`;
+    $("#editor").focus();
+  } else {
+    if (state.lastResult) {
+      renderXray(state.currentText, state.lastResult);
+    } else {
+      $("#xray").textContent = state.currentText;
+    }
+    $("#docMeta").textContent = `文本长度：${state.currentText.length} 字符 · 字段：5 个`;
+  }
+}
+
+async function runBatch() {
+  if (state.batchRunning) return;
+  state.batchRunning = true;
+  const btn = $("#batchBtn");
+  const old = btn.innerHTML;
+  btn.disabled = true;
+  btn.innerHTML = `<span class="spinner"></span>正在 CPU 上运行 1,000 篇…`;
+  $("#batchGrid").style.display = "none";
+  $("#batchNote").style.display = "none";
+  try {
+    const resp = await fetch("/api/scalpel/batch", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ count: 1000, preset: "mixed" }),
+    });
+    const data = await resp.json();
+    if (!resp.ok) throw new Error(data.detail || ("HTTP " + resp.status));
+    $("#batchGrid").style.display = "grid";
+    $("#bTotal").textContent = fmtMs(data.total_ms);
+    $("#bRate").textContent = data.docs_per_sec.toLocaleString() + " 篇/秒";
+    $("#bNoPatch").textContent = `${data.docs_without_patch} / ${data.count}`;
+    $("#bDirtyNull").textContent = `${data.dirty_fields} / ${data.null_fields}`;
+    const simPerDocMs = 350 + (35 / 45) * 1000;
+    const simTotalMs = data.count * simPerDocMs;
+    $("#batchNote").style.display = "block";
+    $("#batchNote").innerHTML = `真实引擎：平均 ${data.mean_ms_per_doc} ms/篇，${data.llm_calls_in_this_benchmark} 次 LLM 调用。<b>SIM 估算</b>：同一批若走整篇序列化 LLM 约需 ${(simTotalMs / 60000).toFixed(1)} 分钟（35 tok/篇 @45 tok/s + 350 ms TTFT；仅模拟，不调用 API）。`;
+  } catch (err) {
+    showToast("批量基准运行失败：" + (err.message || err), true);
+  } finally {
+    state.batchRunning = false; btn.disabled = false; btn.innerHTML = old;
+  }
+}
+
+function bindEvents() {
+  $("#runBtn").addEventListener("click", () => runRace("manual"));
+  $("#caseChips").addEventListener("click", e => {
+    const btn = e.target.closest("[data-case]");
+    if (btn) loadCase(btn.dataset.case);
+  });
+  $("#editToggle").addEventListener("click", () => setEditing(!state.editing));
+  $("#optLive").addEventListener("change", () => {
+    const on = $("#optLive").checked && state.liveMeta && state.liveMeta.available;
+    if (on) {
+      $("#optBaseline").checked = true;
+      showToast(`Live LLM 已开启 → ${llmModelName()}`);
+    } else {
+      showToast("已切回 Sim 模拟兜底");
+    }
+    if (!on && state.liveMeta && !state.liveMeta.available) $("#optLive").checked = false;
+    const text = state.editing ? $("#editor").value : state.currentText;
+    if (text && text.trim()) runRace("live-toggle");
+  });
+  $("#editor").addEventListener("input", () => {
+    $("#docMeta").textContent = `文本长度：${$("#editor").value.length} 字符 · 字段：5 个 · 编辑中`;
+  });
+  $("#batchBtn").addEventListener("click", runBatch);
+  $("#copyJson").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText($("#jsonOut").textContent); showToast("JSON 已复制"); }
+    catch (_) { showToast("剪贴板不可用", true); }
+  });
+  const list = $("#resultList");
+  list.addEventListener("mouseover", e => {
+    const card = e.target.closest(".field-card");
+    if (card) focusField(card.dataset.field);
+  });
+  list.addEventListener("mouseleave", () => focusField(null));
+  document.addEventListener("keydown", e => {
+    const tag = (e.target && e.target.tagName || "").toLowerCase();
+    const typing = tag === "textarea" || tag === "input" || (e.target && e.target.isContentEditable);
+    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); runRace("shortcut"); }
+    else if (!typing && e.key.toLowerCase() === "r") { e.preventDefault(); runRace("shortcut"); }
+  });
+}
+
+async function init() {
+  try {
+    const resp = await fetch("/api/scalpel/bootstrap", { cache: "no-store" });
+    if (!resp.ok) throw new Error("HTTP " + resp.status);
+    const data = await resp.json();
+    state.presets = data.presets || {};
+    state.cases = data.cases || [];
+    state.baseText = data.base_text || "";
+    const def = state.cases.find(c => c.id === "kitchen") || state.cases[0];
+    state.activeCase = def ? def.id : "kitchen";
+    state.currentText = def ? def.text : (state.presets.kitchen || state.baseText);
+    renderBootstrapMeta(data.meta, data.base_truth || {});
+    renderCases();
+    $("#editor").value = state.currentText;
+    await runRace(state.activeCase);
+  } catch (err) {
+    console.error(err);
+    $("#xray").textContent = "后端不可用。请先在仓库根目录运行 python app.py，再打开 http://127.0.0.1:8787/scalpel —— 本页需要同源的 86K 推理 API（直接双击本地 HTML 文件没有后端）。";
+    $("#scanState").textContent = "离线";
+    showToast("初始化失败：" + (err.message || err), true);
+  }
+}
+
+bindEvents();
+init();
+</script>
+</body>
+</html>

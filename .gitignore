@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.DS_Store
+Thumbs.db
+scalpel/*.so
+scalpel/*.dll
+scalpel/*.dylib
+scalpel_live.json
+*.log
+out/
